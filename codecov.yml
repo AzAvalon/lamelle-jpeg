@@ -1,0 +1,6 @@
+# The coverage of the decoder's tests (coverage.yml). The benchmark, the fuzz targets and the
+# tools are not measured.
+ignore:
+  - "bench/**"
+  - "fuzz/**"
+  - "tools/**"

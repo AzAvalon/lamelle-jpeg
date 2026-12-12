@@ -1,0 +1,49 @@
+name: Bug report
+description: The decoder fails on an image, returns wrong pixels, or misbehaves.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for the report. A crash, hang or huge allocation on a crafted file may be a
+        security issue: report it privately instead (Security → Report a vulnerability).
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens
+      description: What you did, what you expected, what happened instead (error, panic, wrong pixels).
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How to reproduce
+      description: The smallest code that shows it.
+      render: rust
+  - type: input
+    id: crate
+    attributes:
+      label: Version
+      placeholder: "0.1.0, or a commit of develop"
+    validations:
+      required: true
+  - type: input
+    id: sample
+    attributes:
+      label: Where the image can be downloaded
+      description: The most useful thing you can share. Leave empty if it cannot be shared.
+  - type: dropdown
+    id: reference
+    attributes:
+      label: Does libjpeg-turbo read it correctly?
+      options: ["Yes", "No", "Not tried"]
+  - type: input
+    id: platform
+    attributes:
+      label: Platform and CPU
+      placeholder: "Linux x86-64 (AVX2), macOS arm64, wasm32 with simd128..."
+  - type: input
+    id: features
+    attributes:
+      label: Cargo features and LAMELLE_JPEG_SIMD
+      placeholder: "default features; LAMELLE_JPEG_SIMD unset"

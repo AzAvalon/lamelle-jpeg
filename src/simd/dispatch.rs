@@ -1,0 +1,33 @@
+//! Calls a kernel with the instruction set at hand.
+
+/// Defines `$name`, which calls the generic kernel `$kernel` with the vector type of the current
+/// instruction set (an AVX2 kernel through a `target_feature` function), or returns `$none`.
+macro_rules! dispatch {
+    ($(#[$doc:meta])* $vis:vis fn $name:ident($($arg:ident: $ty:ty),* $(,)?) -> $ret:ty = $kernel:ident or $none:expr) => {
+        $(#[$doc])*
+        $vis fn $name($($arg: $ty),*) -> $ret {
+            #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+            #[target_feature(enable = "avx2")]
+            fn avx2(s: $crate::simd::vector::Avx2, $($arg: $ty),*) -> $ret {
+                $kernel(s, $($arg),*)
+            }
+            match $crate::simd::isa::Isa::current() {
+                #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+                $crate::simd::isa::Isa::Avx2 => match $crate::simd::vector::Avx2::detect() {
+                    // SAFETY: the processor has AVX2 (`Avx2::detect`).
+                    Some(s) => unsafe { avx2(s, $($arg),*) },
+                    None => $none,
+                },
+                #[cfg(all(any(target_arch = "x86", target_arch = "x86_64"), target_feature = "sse2"))]
+                $crate::simd::isa::Isa::Sse2 => $kernel($crate::simd::vector::Sse2, $($arg),*),
+                #[cfg(target_arch = "aarch64")]
+                $crate::simd::isa::Isa::Neon => $kernel($crate::simd::vector::Neon, $($arg),*),
+                #[cfg(all(target_arch = "wasm32", target_feature = "simd128"))]
+                $crate::simd::isa::Isa::Simd128 => $kernel($crate::simd::vector::Wasm, $($arg),*),
+                _ => $none,
+            }
+        }
+    };
+}
+
+pub(crate) use dispatch;

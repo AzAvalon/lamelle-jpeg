@@ -1,0 +1,26 @@
+[package]
+name = "lamelle-jpeg-bench"
+version = "0.0.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Speed and parity of lamelle-jpeg against other JPEG decoders"
+# The comparison libraries (libjpeg-turbo in C among them) are dependencies of this crate only,
+# never of the decoder.
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+lamelle-jpeg = { path = ".." }
+# lamelle's pure-Rust default back-end today
+zune-core = { version = "0.5", default-features = false, features = ["std"] }
+zune-jpeg = { version = "0.5", default-features = false, features = ["std", "x86", "neon"] }
+# petunia's pure-Rust decoder (MPL-2.0, a dependency of this unpublished crate only: deny.toml)
+petunia-jpeg = { version = "0.1" }
+
+# libjpeg-turbo, built from source as lamelle builds it (cmake, nasm): the reference. Not on
+# WebAssembly, where the bench binary only answers the native harness (`external`).
+[target.'cfg(not(target_family = "wasm"))'.dependencies]
+turbojpeg = { version = "1", default-features = false, features = ["cmake", "require-simd"] }

@@ -1,0 +1,70 @@
+# The decoder (this package, published) and its benchmark (bench/, not published) in one
+# workspace. The fuzz targets (fuzz/, nightly) are a workspace of their own.
+[workspace]
+members = ["bench"]
+resolver = "3"
+
+# what the benchmark inherits
+[workspace.package]
+edition = "2024"
+rust-version = "1.99"
+license = "MIT OR Apache-2.0"
+
+[package]
+name = "lamelle-jpeg"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+description = "Pure-Rust JPEG decoder, byte-exact with libjpeg-turbo, for whole-slide image tiles"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/AzAvalon/lamelle-jpeg"
+homepage = "https://github.com/AzAvalon/lamelle-jpeg"
+documentation = "https://docs.rs/lamelle-jpeg"
+readme = "README.md"
+keywords = ["jpeg", "decoder", "image", "wsi", "pathology"]
+categories = ["multimedia::images", "parser-implementations"]
+# What crates.io gets: the sources, the README and the licences (not bench/, fuzz/, tests/).
+include = ["/src/**/*.rs", "/README.md", "/LICENSE-APACHE", "/LICENSE-MIT", "/NOTICE.md", "/licenses/*"]
+
+[lints]
+workspace = true
+
+[features]
+# Vector kernels (SSE2, AVX2, NEON, WebAssembly SIMD), the only code with `unsafe`. On by default,
+# the one exception to minimal defaults: it changes no output, only the speed. Without it, the
+# crate has no unsafe code at all.
+simd = []
+# `lamelle_jpeg::fuzzing`: entry points of the fuzz targets, not part of the API.
+fuzzing = []
+default = ["simd"]
+
+[dependencies]
+
+[profile.release]
+debug = 1
+codegen-units = 1
+lto = "thin"
+
+# the release-mode tests (parity with libjpeg-turbo on real tiles): optimised like release, built in
+# a fraction of its time
+[profile.ci]
+inherits = "release"
+lto = false
+codegen-units = 16
+debug = 0
+
+[profile.bench]
+debug = 1
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+unused_qualifications = "warn"
+
+[workspace.lints.clippy]
+# a range check before a cast is a `try_from`
+checked_conversions = "warn"
+# widening casts through `From`: they stop compiling if a type ever narrows or changes sign
+cast_lossless = "warn"
+# every unsafe block says why it is sound, for one unsafe operation
+undocumented_unsafe_blocks = "warn"
+multiple_unsafe_ops_per_block = "warn"

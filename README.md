@@ -6,7 +6,9 @@
 lamelle-jpeg is a JPEG decoder written in Rust. It gives the same pixels as libjpeg-turbo, byte
 for byte. It is made for the tiles of whole-slide images, as [lamelle](https://github.com/AzAvalon/lamelle)
 reads them: many small images, each decoded into a buffer that you own, by a decoder that keeps its
-tables and its memory from one tile to the next.
+tables and its memory from one tile to the next. What it keeps is bounded: `Limits::max_retained`
+(256 MiB by default) is the most it holds after an image, a decode that leaves more or fails frees
+it, `Decoder::shrink` frees it on demand and `Decoder::retained_bytes` tells what is held.
 
 ```rust,no_run
 use lamelle_jpeg::{DecodeOptions, Decoder, PixelFormat};
@@ -36,9 +38,12 @@ is a lossless YCbCr image decoded into pixels (its planes do decode).
 - `set_tables` takes the tables that TIFF stores apart from its tiles (`JPEGTABLES`).
 - The colour transform comes from the file's markers, as in libjpeg, or from you:
   `ColorTransform::None` takes three components as R, G and B, as Aperio's RGB tiles need.
-- `decode_into_u16` decodes images of more than 8 bits a sample, as DICOM stores them (12-bit DCT,
-  lossless of 9 to 16 bits), into the values of libjpeg-turbo's `tj3Decompress12` and
-  `tj3Decompress16`.
+- `decode_into_u16` writes `u16` samples of an image of any precision, in the image's own range
+  (0 to `2^precision - 1`, not scaled to 16 bits). Images of more than 8 bits, as DICOM stores them
+  (12-bit DCT, lossless of 9 to 16 bits), give the values of libjpeg-turbo's `tj3Decompress12` and
+  `tj3Decompress16`, at full size. An 8-bit image gives `decode_into`'s samples widened to `u16`,
+  in every format and at every scale that `decode_into` takes. `decode_into` refuses an image of
+  more than 8 bits (`Error::WrongSampleType`).
 - `decode_planes_into` gives the components as coded, without upsampling or colour conversion, as
   TurboJPEG's `tj3DecompressToYUVPlanes8`.
 

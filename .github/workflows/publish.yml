@@ -1,0 +1,44 @@
+name: Publish
+
+# crates.io (the `lamelle-jpeg` crate) when release.yml publishes a GitHub release, through
+# AzAvalon/workflows' reusable workflow. On develop, on pull requests that touch packaging and by
+# hand, the crate is packaged and checked, nothing is uploaded.
+#
+# Setup: the GitHub App (variable CI_APP_CLIENT_ID, secret CI_APP_PRIVATE_KEY); the environment
+# `crates-io`, with a required reviewer, the environment of the crates.io trusted publisher (this
+# repository, workflow publish.yml, that environment). crates.io creates a trusted publisher on an
+# existing crate only: the first version is published with the repository secret
+# CARGO_REGISTRY_TOKEN (a reusable workflow's job cannot take an environment's secrets), deleted
+# once the trusted publisher exists. The environment gates the upload only: the dry runs of
+# develop and pull requests run without it.
+
+on:
+  release:
+    types: [published]
+  push:
+    branches: [develop]
+  pull_request:
+    branches: [develop]
+    paths:
+      - .github/workflows/publish.yml
+      - Cargo.toml
+  # by hand: a dry run, nothing uploaded
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  crate:
+    uses: AzAvalon/workflows/.github/workflows/_publish_cargo.yml@bbfcbaf84ef58b75527d98616f71e59183017ab2 # 0.5.0
+    permissions:
+      contents: read
+      id-token: write  # crates.io trusted publishing, when no token is set
+    with:
+      package: lamelle-jpeg
+      dry-run: ${{ github.event_name != 'release' }}
+      environment: ${{ github.event_name == 'release' && 'crates-io' || '' }}
+      github-client-id: ${{ vars.CI_APP_CLIENT_ID }}
+    secrets:
+      github-private-key: ${{ secrets.CI_APP_PRIVATE_KEY }}
+      cargo-registry-token: ${{ secrets.CARGO_REGISTRY_TOKEN }}

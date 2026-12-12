@@ -1,0 +1,21 @@
+# cargo-nextest: every test in a process of its own (doc tests: `cargo test --doc`).
+[profile.default]
+# a test still running after a minute is reported, and killed after five: a hang fails the run
+# instead of blocking it
+slow-timeout = { period = "60s", terminate-after = 5 }
+
+# AddressSanitizer (make asan): an unoptimised, instrumented build, a few times slower than the
+# debug one, on every input
+[profile.asan]
+slow-timeout = { period = "60s", terminate-after = 20 }
+
+# MemorySanitizer (make msan): an unoptimised build with origin tracking, ~50x slower. The
+# integration tests take fewer inputs there (LAMELLE_TEST_REDUCED); the heaviest unit tests take
+# up to 11 minutes on a GitHub runner, under the limit of 20
+[profile.msan]
+slow-timeout = { period = "60s", terminate-after = 20 }
+
+# Miri (make miri): the unit tests interpreted, a few hundred times slower; the heaviest (the fuzz
+# seeds replay) takes about 5 minutes on a GitHub runner
+[profile.miri]
+slow-timeout = { period = "60s", terminate-after = 20 }

@@ -1,0 +1,1076 @@
+# file	sha256	size	source (a slide of the test-slide bucket, or a DICOM test file)
+bif/bif_000219.jpg	7715f9b7d9f02357d0209675237e599c516036c239007c18b5e619cc2b97c807	230766	fmt/bif0.bif level 2 tile
+bif/bif_000321.jpg	d341c0418fc5ac0947d1e59de598edf13b6cd2fbcdd54e6bfca26ab591cea8d5	355897	fmt/bif0.bif level 2 tile
+bif/bif_001123.jpg	263082cac842541fa7311d2ae5951f565d466f67632da3c7377c63142bf162a1	292216	fmt/bif0.bif level 2 tile
+bif/bif_001183.jpg	cbd3533277317c2d55a77697198b75639c2a988d6efd90fcf7f00835de6322af	346323	fmt/bif0.bif level 2 tile
+bif/bif_001311.jpg	582cfe05a5f5aadcdfc67f25abcb72cd73062509ecbffe67f258b09ab183a2db	327406	fmt/bif0.bif level 2 tile
+bif/bif_001313.jpg	620dc7c91dbde2d96f4bbbbdc26b6860f276b2dd3efd70dc0215227d3e6707b5	309201	fmt/bif0.bif level 2 tile
+bif/bif_002009.jpg	f690a64161ffbbfb46fa051795da1f8ace5616ee53aad6b71b1e1f3ca900125e	27809	fmt/bif0.bif level 2 tile
+bif/bif_002210.jpg	52adc32e2623a3edc535c7a01b8f96e305dff9006e645b101469dbeb17aa6c43	358270	fmt/bif0.bif level 2 tile
+bif/bif_002446.jpg	bd08d79db0b2a6ab241ceffceb26c64dae32e0524de6e6fae83ab3a74c2ba1b0	402909	fmt/bif0.bif level 2 tile
+bif/bif_002555.jpg	2600680ee315cbf08243692d5b9d99facf54dafc634c91402ec9577dfc3035c5	430218	fmt/bif0.bif level 2 tile
+bif/bif_002590.jpg	a757e7bbd48973840484bfa50fd453b483ffe4b16a6bd2a9f54157230046c76b	388779	fmt/bif0.bif level 2 tile
+bif/bif_002641.jpg	f690a64161ffbbfb46fa051795da1f8ace5616ee53aad6b71b1e1f3ca900125e	27809	fmt/bif0.bif level 2 tile
+bif/bif_002841.jpg	89cb9413a5bb4d8ec2e0d7aa719a3fa39d182afa1de93d0360e0cec13777a781	344938	fmt/bif0.bif level 2 tile
+bif/bif_002901.jpg	f690a64161ffbbfb46fa051795da1f8ace5616ee53aad6b71b1e1f3ca900125e	27809	fmt/bif0.bif level 2 tile
+bif/bif_002915.jpg	9418336e13c519150e90060d9c16574bcd9f227e3feddd35a1dee3e35b5a503d	315241	fmt/bif0.bif level 2 tile
+bif/bif_003064.jpg	1044a93bf134cc462812a810abb23bd7613f5c49cecf8198e5a9460cb90b21a8	411774	fmt/bif0.bif level 2 tile
+bif/bif_003172.jpg	7560e4a9f5befe85638e6f097c950c7024a2352e61556049ac2feea89780edfb	460017	fmt/bif0.bif level 2 tile
+bif/bif_003212.jpg	e91a24f75deeb1d38c3ca60b9d9662744e5d989f9ec45830ca387d1886b6c2f5	320486	fmt/bif0.bif level 2 tile
+bif/bif_003521.jpg	f690a64161ffbbfb46fa051795da1f8ace5616ee53aad6b71b1e1f3ca900125e	27809	fmt/bif0.bif level 2 tile
+bif/bif_003750.jpg	2287fbe2517d79d8f25d88ae6bbd51955da9312c4dcc6a8991f07cb5ef9cbe7b	290105	fmt/bif0.bif level 2 tile
+bif/bif_004078.jpg	eb965fa7ede6ce733e65cb332f0494a2c93ed91ff4aeb34a5b9335baa5136e6a	451582	fmt/bif0.bif level 2 tile
+bif/bif_004651.jpg	f690a64161ffbbfb46fa051795da1f8ace5616ee53aad6b71b1e1f3ca900125e	27809	fmt/bif0.bif level 2 tile
+bif/bif_004919.jpg	a835bc5f4915c178d4a47691a9ed58ad37140cf3b6884efa7581cc15bdc72dab	318570	fmt/bif0.bif level 2 tile
+bif/bif_004921.jpg	58d7cbd178f72a2217e8547052212f7920d8d4830658db85d1a90afb64aa15ad	320159	fmt/bif0.bif level 2 tile
+bif/bif_004972.jpg	ac512b887eda290bdfa1901541cdfcce9fd4e050f901c261725cd6e955919c17	376552	fmt/bif0.bif level 2 tile
+bif/bif_005138.jpg	f690a64161ffbbfb46fa051795da1f8ace5616ee53aad6b71b1e1f3ca900125e	27809	fmt/bif0.bif level 2 tile
+bif/bif_005499.jpg	39de85e85a75c53b334b4d294b7563e16502641c61f33d888bdd855ee0590483	291475	fmt/bif0.bif level 2 tile
+bif/bif_005561.jpg	9a60fa20625783cd821a26ac2b5201a0d1b427ec90cc18270dd7e19a4876d245	363932	fmt/bif0.bif level 2 tile
+bif/bif_005652.jpg	f690a64161ffbbfb46fa051795da1f8ace5616ee53aad6b71b1e1f3ca900125e	27809	fmt/bif0.bif level 2 tile
+bif/bif_005658.jpg	86f25cf9239e25bee02594da16ed416aea28c3a7b4a3e279f22639081fa94bb4	305253	fmt/bif0.bif level 2 tile
+bif/bif_006267.jpg	f690a64161ffbbfb46fa051795da1f8ace5616ee53aad6b71b1e1f3ca900125e	27809	fmt/bif0.bif level 2 tile
+bif/bif_006286.jpg	a437470dc83df50fda1e6db9f3ad9a9c0271ab9785b2c2bf470fae22c8590635	310797	fmt/bif0.bif level 2 tile
+bif/bif_006524.jpg	f690a64161ffbbfb46fa051795da1f8ace5616ee53aad6b71b1e1f3ca900125e	27809	fmt/bif0.bif level 2 tile
+bif/bif_006767.jpg	f690a64161ffbbfb46fa051795da1f8ace5616ee53aad6b71b1e1f3ca900125e	27809	fmt/bif0.bif level 2 tile
+bif/bif_006833.jpg	8dc79738a30029a968d96d04fbe1cc318cb0de18c809616d8b84b05a44d55574	480795	fmt/bif0.bif level 2 tile
+bif/bif_006833_full.ppm	a7ff9d3aa5248f3bdfa1a5bb27ab8649a9305e07d7b090cc4d08233910e71698	4177937	fmt/bif0.bif level 2 tile
+bif/bif_006894.jpg	f690a64161ffbbfb46fa051795da1f8ace5616ee53aad6b71b1e1f3ca900125e	27809	fmt/bif0.bif level 2 tile
+bif/bif_007069.jpg	5b44c64b2b4eaebe7423c190aa6b5d5a7be0221289fb16055f87e01f0256e396	306250	fmt/bif0.bif level 2 tile
+bif/bif_007076.jpg	33ccb3bf7a294b893ec4c822a38c330ae175dfe4b0e9fdeb6193b5d58a2c4281	293854	fmt/bif0.bif level 2 tile
+bif/bif_007373.jpg	ac72cddacab4349a1232adf780993f708ab7f91769fbf280cc926eb5cdd920af	291228	fmt/bif0.bif level 2 tile
+bif/bif_007481.jpg	14c2fa10e9d1f1ddcd81d741b790347144600b4b786f0a6a2c6b6d038a3d7f97	290879	fmt/bif0.bif level 2 tile
+dicom-dct12/JPEGExtended_1s_1f_u_16_12.jpg	67e0b20e1ce4c4a1dcbc4cfa1a8e1eced3eb36c27fb79f5142685969b82cdfdc	6829	pylibjpeg-data ljdata/ds/JPEGExtended (MIT), DICOM frame 1 JPEG stream
+dicom-ll12/JPEGLossless_1s_1f_u_16_12.jpg	85d3fc5d4310afab9594d511ebfccffe5a3b75fa3ab9b1f96630e7c4b8026b3f	718923	pylibjpeg-data ljdata/ds/JPEGLossless (MIT), DICOM frame 1 JPEG stream
+dicom-ll16/532_JPEGLossless_VOI.jpg	18b0dc08ba8cd77c8258eb038bb2ed27410e492977ff519bc8192029a8140284	4083257	pylibjpeg-data ljdata/ds/JPEGLosslessSV1 (MIT), DICOM frame 1 JPEG stream
+dicom-ll16/JPEGLosslessP14SV1_1s_1f_u_16_16.jpg	5324d358f571704a01460ba0a7079e2d611971fb3e6287187dd404d8a402abdd	678793	pylibjpeg-data ljdata/ds/JPEGLosslessSV1 (MIT), DICOM frame 1 JPEG stream
+gray/philips_000733-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_000766-gray.jpg	c5b7ba55e8a883be2d3cbf2cd14a55a8d12c6495e913945455db0420b81f68a0	25563	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_000956-gray.jpg	f8a62a2cf3afc9a3fe8bca34876365c4c6dcb205052d4e248acd30c818a83590	24868	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_001877-gray.jpg	6de494b69fc5c8f352016ddea49da060afe26844561edbdfe14499b6dc62451b	24999	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_002169-gray.jpg	9199c52a441521206962666eeffcaab5bd9ccc469f7888bd8fc0785264bebded	26660	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_003113-gray.jpg	db117eacae2dfc88e024ec18edd4d8c5aca0f5b1391454589f274893ed5950cb	21666	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_003686-gray.jpg	c8396d61763e67d415a2c4a3750d8828edf8ba25fa80d8a3eb640b4395138b39	16504	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_003800-gray.jpg	137800fcc18f881b4d48c33ba8ed671a66ad26fe0b45bfcdce723d18583a472a	22340	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_003948-gray.jpg	d7908fd44da3fc6550780dd8097bb57d89bd1cc16dcdd59fb45f21fc91c2a91a	24914	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_006226-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_009585-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_010802-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_012095-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_012150-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_012888-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_014214-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_014552-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_015628-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_015882-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_016332-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_016830-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_017472-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_019835-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_020384-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_020796-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_022440-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_023069-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_026426-gray.jpg	fb2b6cfc64ece6ad7edd2a83c67428460355072c5c5509b1fcd0e9f3409b4514	28343	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_026742-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_027540-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_027943-gray.jpg	ffa51ec23ba07366e5361cda976116124be6c17b1ee06f72c4065b8c8e61a721	29325	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_028228-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_028569-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_030130-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_030205-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_031304-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_032654-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_032665-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_032824-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_032934-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_034370-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_034912-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_036212-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_036697-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_037023-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_037462-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_039611-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_039809-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_040174-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_041250-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_042959-gray.jpg	bb40febc7d4d55c898510ac348dc0e20e703beb6ef03c23005091dc205e494e5	29869	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_043042-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_043555-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_048106-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_048231-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_048512-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_050442-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_051086-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_051428-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_051553-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_052127-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_052389-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_052631-gray.jpg	0d437a6f8cb3d6a8af796324ddf8957823700709ad2fc75acbc3cd4ccc1d5e68	6858	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_052893-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_054096-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_055248-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_055312-gray.jpg	aa3e52321d5bd2b34ebb872238d8e7a3b2694296d8726136fb248cc9334e6107	19992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_055657-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_056195-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_056478-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_057692-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_058224-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_058554-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_059061-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_060142-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_061021-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_062496-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_062559-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_062824-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_063248-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_064646-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_065807-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_066117-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_066873-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_067223-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_067701-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_067912-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_070409-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_070805-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_073362-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_073562-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_073687-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_073724-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_073854-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_074212-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_074752-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_074814-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_076158-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_076288-gray.jpg	4d8b526a1c6d3fa21d7cc828bbfa04c9edc748daa827cd568699a6403d550d38	3404	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+gray/philips_079885-gray.jpg	37fd65c2144a213c22ddb0bac56ef31b8eac7939812c3c77b19d1c1b16cd507a	23378	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -grayscale (lossless)
+ndpi/ndpi_00018_03.jpg	537529ac499e2fb615a7e97533ad99c85d42c1caf5081c5dbeb5c475eece840e	50300	hamamatsu/OS-1.ndpi level 0, 32 restart intervals stacked, SOF height rewritten
+ndpi/ndpi_00351_18.jpg	1fd6b44323cba308c307d5922492ba4e041a6b3010072f7d2a6aea10c83c5d8e	41185	hamamatsu/OS-1.ndpi level 0, 32 restart intervals stacked, SOF height rewritten
+ndpi/ndpi_00758_24.jpg	02d646ec26ae2c508b108a2c136778a3aa027961a875e3b0cd4e56f7ae9f9971	40561	hamamatsu/OS-1.ndpi level 0, 32 restart intervals stacked, SOF height rewritten
+ndpi/ndpi_01051_06.jpg	c897cae18c5bea67051aae5ee28d61d1f6d225f9ba5360e8295412f60c952832	92933	hamamatsu/OS-1.ndpi level 0, 32 restart intervals stacked, SOF height rewritten
+ndpi/ndpi_01597_04.jpg	7b409fd4482bb0612d1f0e0a688dbfa2ccc5fccaccd8381c17e346678120d1f7	68672	hamamatsu/OS-1.ndpi level 0, 32 restart intervals stacked, SOF height rewritten
+ndpi/ndpi_02050_11.jpg	55bcfa9f1c52a8cfef14674056daba6250780ae5da51e9960883f57971f5f57c	76691	hamamatsu/OS-1.ndpi level 0, 32 restart intervals stacked, SOF height rewritten
+ndpi/ndpi_03042_17.jpg	150e42ef674a610dcb2e304ab6048cfba173692823f321c761557dddfb1d58e0	278675	hamamatsu/OS-1.ndpi level 0, 32 restart intervals stacked, SOF height rewritten
+ndpi/ndpi_03693_19.jpg	f9413fc11be82a19ec75ce617d87b91df21b4cb4bfecc6efaa1a63e2eb58f1e7	313507	hamamatsu/OS-1.ndpi level 0, 32 restart intervals stacked, SOF height rewritten
+ndpi/ndpi_03745_28.jpg	3b264322ed2db66ba7012906e235d5377e17c1407e6212b44840051b8bb7c9a0	57948	hamamatsu/OS-1.ndpi level 0, 32 restart intervals stacked, SOF height rewritten
+ndpi/ndpi_05087_11.jpg	2bbf495a5d34fcaa24eb783132b9e8e86efff8767ec67fecabc9a921e6c488f4	182695	hamamatsu/OS-1.ndpi level 0, 32 restart intervals stacked, SOF height rewritten
+ndpi/ndpi_05160_12.jpg	2aa188a1f01f17c267813a915c58571626bd1c2d2b1720f28004444f5d4033bc	130110	hamamatsu/OS-1.ndpi level 0, 32 restart intervals stacked, SOF height rewritten
+ndpi/ndpi_05522_08.jpg	24888dc5850b6367f9a401d11475b5144fdee769abec73119afaa0f70a788932	101081	hamamatsu/OS-1.ndpi level 0, 32 restart intervals stacked, SOF height rewritten
+ndpi/ndpi_06022_07.jpg	a95bbda36323a33c831b52369f20d40834d4d392f17a5681e784f5c7d0803ede	92979	hamamatsu/OS-1.ndpi level 0, 32 restart intervals stacked, SOF height rewritten
+ndpi/ndpi_06708_15.jpg	3f51aa82d65eca708bf843b60cc008e5f15232522a665578e8cc999461ad2c68	278693	hamamatsu/OS-1.ndpi level 0, 32 restart intervals stacked, SOF height rewritten
+ndpi/ndpi_06806_10.jpg	c2dcfaa2f5ed5fcfc1ebe04ff99bd37538f23689a2121e175358cc47125ccbde	273855	hamamatsu/OS-1.ndpi level 0, 32 restart intervals stacked, SOF height rewritten
+ndpi/ndpi_07639_24.jpg	5d88928f3df0bd9f66454b5f9756cd59db05d7597eaa9a0f8d813f5f0d7e1ab3	120701	hamamatsu/OS-1.ndpi level 0, 32 restart intervals stacked, SOF height rewritten
+ndpi/ndpi_08054_09.jpg	54e4de279c73e43ffed3d6afe709102bedca3e119077c8893b0c5c48e6e526e7	138363	hamamatsu/OS-1.ndpi level 0, 32 restart intervals stacked, SOF height rewritten
+ndpi/ndpi_08173_14.jpg	624480d011063fef6e12a9c2e166d463de25fa6f4ae19b1d145432de0ce1fe13	196759	hamamatsu/OS-1.ndpi level 0, 32 restart intervals stacked, SOF height rewritten
+ndpi/ndpi_08326_10.jpg	b95e3d14cbd5ee4110937062fce49269328ce55c11acc2f56d6d9e87a959904a	147383	hamamatsu/OS-1.ndpi level 0, 32 restart intervals stacked, SOF height rewritten
+ndpi/ndpi_08969_04.jpg	a6f7ff5c06d12625144997fd152e6da32f7aa1face6423e4115b0ca1a3c1ec6d	73486	hamamatsu/OS-1.ndpi level 0, 32 restart intervals stacked, SOF height rewritten
+ndpi/ndpi_09628_07.jpg	24e8d38a8996e077bf0b36dd39e936cd7598be3489a73841e41f8ab601b738dc	47810	hamamatsu/OS-1.ndpi level 0, 32 restart intervals stacked, SOF height rewritten
+ndpi/ndpi_10050_18.jpg	017233c9d252bf1d9e7b4aa6908fb3118856679c38f65c983d25d0378188e8ee	322684	hamamatsu/OS-1.ndpi level 0, 32 restart intervals stacked, SOF height rewritten
+ndpi/ndpi_10085_08.jpg	0faa6112bd6cc765c778e6f7780c05bddf08b90885d75cafc6ce56dd30f1397d	48152	hamamatsu/OS-1.ndpi level 0, 32 restart intervals stacked, SOF height rewritten
+ndpi/ndpi_10689_17.jpg	769c555a74b57929360ebbc94edcd3b7c818d78d4ed31e3af926b07e91ac0f72	68288	hamamatsu/OS-1.ndpi level 0, 32 restart intervals stacked, SOF height rewritten
+ndpi/ndpi_10798_06.jpg	f687ee08cf57d79425b648575cd13aaadeaad462946ced2f283e799a10684b2e	45567	hamamatsu/OS-1.ndpi level 0, 32 restart intervals stacked, SOF height rewritten
+ndpi/ndpi_11336_00.jpg	80193890933bc4f78c7a7250b72cf6a3e0d4c533d8a1e43c73c524a73f85e73a	53502	hamamatsu/OS-1.ndpi level 0, 32 restart intervals stacked, SOF height rewritten
+ndpi/ndpi_11589_21.jpg	6d26ad1136f141cfaf9deb9a8bf2029585dec969fe4c1dd12335371c9d2b8172	46676	hamamatsu/OS-1.ndpi level 0, 32 restart intervals stacked, SOF height rewritten
+ndpi/ndpi_12364_03.jpg	85c0915b32724cf86511ff7c119f92a01dd9a1ddf03c30ac7a369f495b829ab3	51724	hamamatsu/OS-1.ndpi level 0, 32 restart intervals stacked, SOF height rewritten
+ndpi/ndpi_12793_12.jpg	f44f6451ba35d780f5af006258ce53f53f438a550b9acfaaef39945dd23cf932	54824	hamamatsu/OS-1.ndpi level 0, 32 restart intervals stacked, SOF height rewritten
+ndpi/ndpi_13554_19.jpg	7a0fbb3aa9fbb72fc46860e5694304fced90d082e18a1afa4e77f718aef475f7	58098	hamamatsu/OS-1.ndpi level 0, 32 restart intervals stacked, SOF height rewritten
+philips/philips_000733.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_000766.jpg	e3236071093b3009dfb1d8bc373bcacc8757d5d730020c9ae8a58d4e470f1a8a	29262	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_000956.jpg	4bd2b693a7867879eca49ba5615ee062aa17e2dca7a0e734486e82569a93f07a	28462	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_001877.jpg	798b3752e1d1b52f510d12f241bd09b9a0d629f1aa5686e8e6e544e5ba334b04	28501	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_002169.jpg	725c6eb980d86334b86ec333841cb0429a7d20b1fd49d6b5c21ffb485eea2eaa	31025	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_003113.jpg	a17c86c1382930687e228d59b788c688ee754c519fce979ab6cd815f0947bed7	25054	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_003686.jpg	7b0c00e12aef3d50c4ce476a35561f3de5ff39068f9246e9606ef09dfbb908fc	18827	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_003800.jpg	0f3a26cac2e230b6f507153cbe8e2bceb1898792e88a1138a29eeb8966af70e3	25559	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_003948.jpg	349f45f0d6ee940f98f5c94677816d1dc98839fc85c7b0c9f93d4c7cb2617a72	28554	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_006226.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_009585.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_010802.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_012095.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_012150.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_012888.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_014214.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_014552.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_015628.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_015882.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_016332.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_016830.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_017472.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_019835.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_020384.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_020796.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_022440.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_023069.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_026426.jpg	7a2d244a062b7942a1451470004a316f443bab24d466eca88856e7bf340e06e0	33005	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_026742.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_027540.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_027943.jpg	9853b8c4deb1f42de4793f71ff39b780dfe2a28cb2b51015f45c5eadcfdc0ba0	35120	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_028228.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_028569.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_030130.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_030205.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_031304.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_032654.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_032665.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_032824.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_032934.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_034370.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_034912.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_036212.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_036697.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_037023.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_037462.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_039611.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_039809.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_040174.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_041250.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_042959.jpg	4905cc1cd40ac47f60f6e3c31f141b8724809e30ef4db5715179b7720f0d0b65	35406	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_043042.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_043555.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_048106.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_048231.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_048512.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_050442.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_051086.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_051428.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_051553.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_052127.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_052389.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_052631.jpg	3427a6f24c2746f3159514700c10c142b2780b52e0acdc8f19518cc49f991836	8950	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_052893.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_054096.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_055248.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_055312.jpg	1484a24147cdcadd58f96f6eac65e8341e50dfe2a0ed9c8145db69d9b6df5920	23916	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_055657.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_056195.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_056478.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_057692.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_058224.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_058554.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_059061.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_060142.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_061021.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_062496.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_062559.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_062824.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_063248.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_064646.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_065807.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_066117.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_066873.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_067223.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_067701.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_067912.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_070409.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_070805.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_073362.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_073562.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_073687.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_073724.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_073854.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_074212.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_074752.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_074814.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_076158.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_076288.jpg	f4918fb7f842b83d42d9625696c7b112b497894784a702e5f2e2a522da8cd14a	5217	philips-tiff/Philips-2.tiff level 0 tile
+philips/philips_079885.jpg	62b376e8e03c718d1d66ec743efb577a813b00832e605c70b2d01fe2e2e204fc	26690	philips-tiff/Philips-2.tiff level 0 tile
+progressive/philips_000733-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_000766-progressive.jpg	dfe1688fcb648685224ff952b41c66893792e826ef5a1e808867d823e6eed5fd	25017	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_000956-progressive.jpg	98a4a6c4840a358c35d42ecf031f2b8f1eb118417064aa8b29e5c6f9cf1e8b9d	24232	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_001877-progressive.jpg	f4c1a6dd74e871841aa932f90245841f8711ff4af3a83e51a7d3ed729cc37cd2	24254	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_002169-progressive.jpg	e6a07d277a6917d9c6c75987c0ffb238ad0bbb17ea48de6ece934369ad6e708a	27459	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_003113-progressive.jpg	f0bfc766a1a9618fbd60415e69608d3601470868e71adb884937e12ac8ce7c9d	21454	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_003686-progressive.jpg	4341fa1fad11645fa75b4a44d5a7bf2543a3a477c9491811a4c6153d9c51c22c	15166	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_003800-progressive.jpg	7d1d17edeba3fc3cc4cac108d5bedd2f42b61b1110d0a8f49188f885353fa240	21669	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_003948-progressive.jpg	44ce6f66acdf48cf0ee908e3c7ad7c3d5bd8ae5b1c8408813094288e5e2350f4	24874	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_006226-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_009585-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_010802-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_012095-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_012150-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_012888-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_014214-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_014552-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_015628-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_015882-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_016332-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_016830-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_017472-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_019835-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_020384-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_020796-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_022440-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_023069-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_026426-progressive.jpg	98030536bc80e3bc98be7b5dd0541c24b6860a1dd88771a498085131a7ae3e02	29533	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_026742-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_027540-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_027943-progressive.jpg	c1fdf0d51711288f8a01e7465302d1370762f7348ee8eaf490a0ba7e89d51b55	32430	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_028228-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_028569-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_030130-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_030205-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_031304-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_032654-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_032665-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_032824-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_032934-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_034370-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_034912-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_036212-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_036697-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_037023-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_037462-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_039611-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_039809-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_040174-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_041250-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_042959-progressive.jpg	dc2d13c685d80edbd0ed6eb18f1515e840d5faa79e998223742a7ddcd9e816fe	32341	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_043042-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_043555-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_048106-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_048231-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_048512-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_050442-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_051086-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_051428-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_051553-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_052127-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_052389-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_052631-progressive.jpg	bd9a647de78905116a675c66138a2c72a8b26de3bff7a4998c338fbf0e011f9f	6127	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_052893-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_054096-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_055248-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_055312-progressive.jpg	00397a253b15fde5b2725ad599533a8ba84bee3e9e1895f20eef8fcecf6f3cf1	21044	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_055657-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_056195-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_056478-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_057692-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_058224-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_058554-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_059061-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_060142-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_061021-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_062496-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_062559-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_062824-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_063248-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_064646-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_065807-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_066117-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_066873-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_067223-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_067701-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_067912-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_070409-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_070805-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_073362-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_073562-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_073687-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_073724-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_073854-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_074212-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_074752-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_074814-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_076158-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_076288-progressive.jpg	7a35eb00d9c4f7369032234421e1bcdeab8495556915e72bd7acf26062e9bc3f	1992	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+progressive/philips_079885-progressive.jpg	37b2c0607dcf68563e8cf0bd670b814ceebc59dfe68577d791e2d10ef5fa679d	24973	philips-tiff/Philips-2.tiff level 0 tile, jpegtran -progressive (lossless)
+rgb/philips-rgb_000733.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_000766.jpg	b75c5f9481cec077a5d20e8ff6d7dcd70a4c07da0ab182309ac053914203d27e	29278	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_000956.jpg	28f787c1756a0852ad96227ea5f2579a1d8d4916d6372e42b232ba61acdc6732	28478	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_001877.jpg	08d02bb912a8d0460fc8b200bd536d7f8933933a596fbd2e10928779fa68c1cc	28517	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_002169.jpg	61a479232269724b780fab5b0b2c40ed1300d9da25a150c236e0e001b772920c	31041	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_003113.jpg	693987c84d4b4f43a0867de911334ab8a27326a4ae7dc94f6cfe9ffa93bd5446	25070	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_003686.jpg	3905cf6b05f53573cef56dba4faf939c20b7db2bef53a9ff7249de7c75ffc788	18843	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_003800.jpg	854184e39acd57eea7c6b111ee9cad0be83e8be484ca778e7289fbc1fc02a73a	25575	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_003948.jpg	4fb3b8edd2e0be6e4ca056b8ab2a86834394527c5e18acc43a13cb07261b3648	28570	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_006226.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_009585.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_010802.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_012095.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_012150.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_012888.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_014214.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_014552.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_015628.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_015882.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_016332.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_016830.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_017472.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_019835.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_020384.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_020796.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_022440.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_023069.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_026426.jpg	6d7b9b9b82196349633fb3bd3f21c796b017b58262feaed15f72f5f328810035	33021	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_026742.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_027540.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_027943.jpg	f0e58abfc8cf2f72285ff7517527bfae6024a42450e80af418adba06e235bbbb	35136	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_028228.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_028569.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_030130.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_030205.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_031304.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_032654.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_032665.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_032824.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_032934.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_034370.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_034912.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_036212.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_036697.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_037023.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_037462.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_039611.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_039809.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_040174.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_041250.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_042959.jpg	9e746a2067a561488705160b1077aea3dfcb34679be394c9a784273a5db7ae6a	35422	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_043042.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_043555.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_048106.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_048231.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_048512.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_050442.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_051086.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_051428.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_051553.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_052127.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_052389.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_052631.jpg	562ba488140ede50f7ed90667ae54bddd6855af6f60cb6a2d65385bf29c6d8da	8966	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_052893.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_054096.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_055248.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_055312.jpg	1a85e0d935f7f198b6adb0c7bb24596692eb3a779fbdd5be5de6a4487ce9452a	23932	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_055657.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_056195.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_056478.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_057692.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_058224.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_058554.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_059061.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_060142.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_061021.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_062496.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_062559.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_062824.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_063248.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_064646.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_065807.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_066117.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_066873.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_067223.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_067701.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_067912.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_070409.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_070805.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_073362.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_073562.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_073687.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_073724.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_073854.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_074212.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_074752.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_074814.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_076158.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_076288.jpg	e49956d8511584c7cb3740d2bf7bff8c3a387ef2b8cdfe02b1ec036d261ad44f	5233	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/philips-rgb_079885.jpg	f7d08ed6ea0f9877d035c72732f80c0b6f0beb6cbea2d719fc9614ccfc0e5f0e	26706	philips-tiff/Philips-2.tiff level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_000133.jpg	d8781cdbb1c765586f95ed28596435a17bb42f19692d4068737b75b45f625875	2699	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_000208.jpg	99610aec17223cbb387dcdb324e92d02ad07a8ff0a8b6c3954775b8c9c44effb	2652	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_000218.jpg	44b4639364f7f80f61ed54f125b034ddbf43670f3b406c4c746ce4a65f2b8d05	2892	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_000226.jpg	d8481fb97b7cc54e97e9c7f1a690856dfdf2f51315d3f3ae264155d207e8e7c8	2835	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_000437.jpg	7fbf28120d9947bd2b040540a016e8ae80917b7bf4eddc53ce1328f30fcf6d40	2663	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_000613.jpg	e98215ce00316ff7d24dd1110e14b5510b4834ee343c03f08a7f7749f8137da4	2716	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_000666.jpg	771ef634259a04ef307ec513510b17f9dae7fbb943b2de06d4a7977e1f181e73	2661	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_000767.jpg	1a135fe7705216aa16e11c9b26cc491fa097ed5a1449e6212834679bfc69de03	2677	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_000841.jpg	92e2fdff81633ba8043cf056c53fc55a73e6ca6d0d5b604c069ff186e71c2e18	2997	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_000905.jpg	6b269853837e05efdab37e025844b92443529606df8d569c38720e6965d23023	3015	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_000908.jpg	cd6db4c20a75223088db1b16ee311a2c93186a6a42170948338c5c9d278fc33b	3031	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_000947.jpg	4d892e5753c1ca052ebf90ebdd551226b81ade68e0a19a85ad4e335818df896b	2689	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_000997.jpg	e2df650a4e329f4e8a46b3597cf37a9efc9afc715b91a43f6a36d412f817c1c2	2832	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_001116.jpg	29f3ef5ffaf91965e3b52c8e3b794e3b8d0f0e24a9aa6ef7b625b32dbbbedb5c	2660	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_001541.jpg	0f5ff98996accc30df57514126e6a651ca3208b708cf8b40a5ec3ce55321fb77	2655	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_001610.jpg	1a3634846fd20fc40e5e3ced6f157a5456a23ddcfd992d2e2e5f2720a1512b21	2708	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_001760.jpg	0dc9e0da447ee63e8622465f8b15817933ed13c65bc6b141d3d3162a71e8e3ca	2986	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_001787.jpg	be7cfe142a6b967c7870fbf1544394b6fdd4dba8474fd30f609c11a91ad49b29	3022	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_001792.jpg	d21b95d2138889b3edd7b59166d8d716c80dec2c14acecd06f3f3d10325b9bb6	2786	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_001923.jpg	b713767588431f6e661a9d17d68f60154865a143f2f4795cb0373be99c3c708e	2669	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_002005.jpg	28f4dd0c0010cf6efbc26b372f32f5f8905d27b6ded2ee4c7abe9a18734f62f9	3084	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_002066.jpg	a66a42fdf3774e401eafc4942b6c4ad11d0932181af87b49098f8d2bd507607d	2978	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_002179.jpg	24e7c8263f4c05ebad4f9bc210a03c51eb1df8c733d466cf437502f5f7d5036c	2647	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_002315.jpg	94347b00ab65987de3e93a7708faf6ba6de966c474de76d7fe36e4d643e7e59e	3078	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_002491.jpg	503ba7fb8188638cfe2c5306b5de8dbdf0fb55ccc4eb652be6eb192fc602d7ab	2652	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_002637.jpg	4790e5b2d2da1efcbcbad8c2d3688dd63311ad5dc1990886d80ee30f414a63a5	2806	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_002651.jpg	e61ff5b664843986edc0b75eb45508954dadcf22b54813d6a094f6282cb8c925	2976	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_002674.jpg	b9481f17ac2aed68dd1f96823a1523010f5f6e8f08ea3855339894da0ac7a714	3056	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_002722.jpg	06ddef706c867f558dcb720adf5a0357ce60cc0ff56fc3212a9b88b77293d734	2853	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_002886.jpg	679d7dd644caebe8d046f3d8982227092fb6e08e6307d8572900e239c7573f39	2750	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_002997.jpg	97f9091d9395d2c1f45677f9af17f0ca23fed065dc3064f7e500c8bdff4cf9e9	2976	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_003232.jpg	7b2a4b9819e63f6ee2448b8c06044766e4ad1451062f06885c11866a8f178183	2740	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_003300.jpg	5b54ea91c0011cb87ec077423d2dd46c27f3a2c8aa2c07acf4ca44bbb77580ae	2974	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_003356.jpg	d83460a1ae8dbf613a106f5c6c08a4e86443e3340db02690c060b455dd0e64a1	2764	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_003717.jpg	abdccf48ce16e88ed58f491a71e229ed5d938aa152ec6ec9ef166fbf58c2c617	2869	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_003859.jpg	9d68a290487d09336b7e3c0820df106801625ba664c43425b53254d7ecbaf872	2815	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_003879.jpg	bcd798717ffb80f3b29cb5f3b76528dd08bcf7b199651cf7ffb786b4a36c586c	2930	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_003990.jpg	3104ba3408811592250beb8483f6900ee79def56bedb755bb52cf4e934175ca0	2678	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_004032.jpg	328328d5719f17b0a1994e08c93715398e3da0d8a15124362a6dd7b374e26dd7	29782	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_004333.jpg	ff492aebc5a22f47370ca5f62943af1d1a0b5a00d02feff1bd30c06594cd2085	27292	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_004437.jpg	1971d25e4f5e67b2e8a0dfec9e97be4e8380a60214190d0ac5f680aeb5ca5530	2747	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_004453.jpg	c69079c819d53e38e80c3511d4fd2cb8353f0c5f41df80793dd1193286c6819b	2874	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_004571.jpg	2a44a65e5c2ac19c188e42e5a88727e865c512a326b0c79e8c6c3c075e2dd76c	2946	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_004798.jpg	abbb913a8560b8addd24971fff54cac4dd3c05e66d0a301031f075245395e387	2978	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_004946.jpg	a2e05f42649754820e6b21bb120b0d4210b769b7d088a1644cb29462b3e51be5	32473	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_005101.jpg	d259fbf48c8265e45281dc369df3834f19016807dad6df01ac81c639bf1f1d39	3044	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_005148.jpg	71363c47786aa473ecc078a69000585e0411a7de44a5154d5d486879d5fa9f80	2901	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_005245.jpg	12d400b7da723c80bf4841da361d72ea745815605fb94d8883516f06b50d7a55	28451	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_005364.jpg	c2122f9500fd84c088aad53de40d3aca79a35b9c8b59d144af29b5582066724a	2927	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_005448.jpg	3e237c740f74d17382c007aea0b9dc16eb2b9763947447ab304130352ac250ab	2998	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_005937.jpg	d93710c157558d0bd07c1aee9f7a32d15d411d0736351b1167ad01d3214d9751	2793	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_005983.jpg	19533157066850816bdad4b63277531e0af8fe2438cc8f878dd29b2575d8743b	2868	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_006014.jpg	33e9d7702761f035798b72ac0d9038f4d89de4568d67bc9bc271a9429b538cd0	2935	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_006159.jpg	ed9ac56a3ce29ca7cf18a5d8bbf415ef9167ca9a333aa34f64d16736738eed40	32194	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_006190.jpg	62269b5a5b677c995aac519c7d1e408b01a32dd5abb896c8a9f1e1552f5fa7be	30164	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_006283.jpg	cbeea1d28dbc3caa28fb2215b8e8a3d8789fcbe2fc696427354761931365c5c9	2699	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_006318.jpg	7da70d5a803085e47ebe9beea009f52772bbf7eebffca0d92a68c13ab6a4ce3d	2816	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_006321.jpg	14b01d99dfd1729bc33b41bee653b33a480a53dcc5392b880a2c5591d63da10b	2760	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_006520.jpg	5d69b0baa9581f2b8f49907ab77b767e272532174ab0a7718f6c4127035a5248	2671	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_006528.jpg	19c7b4d65f3a02f973fdc443d0c7a95401e20284ae8a67c6e4d7cabe86c141c2	2664	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_006939.jpg	231f8f1932e145eb9cdddd65cdcb5653d0a7c14a594621aa42b16b9accf935b0	2750	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_007049.jpg	1e31d47976d8a37d80ebfff1c58257c86b732ae6d49fb63c7ed23fce830470b4	26684	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_007197.jpg	3fb84b47ed457a7ad9b6314c4990683b28e4e5d4e411efece6d9db9682700451	2686	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_007278.jpg	e369938ea76762678acc24ba9c22a8c013d6f6f377165da4c6d8422e2f90593d	2656	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_007449.jpg	afd35df7e73f1b3bea6e85047b5b42dbc6771144db1b8abf0d27f13177ea3395	2799	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_007778.jpg	9e73f0dff0b71b29158b7113d7a03d27d9a2de5a2c4a7dd6ed19a5c795819f91	2657	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_007823.jpg	d005162ff4b90524982337f586da977f6d78126bb2db3e9036d9266a03811a1c	2740	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_007851.jpg	411c5eae8e04112df75dddfdb7d72597a35d47a5f727e129cdc519feef885aa1	24548	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_007873.jpg	77ea6b86b07c1afcf3d6c5ddcf42b1952c90e84b566c86c731b802c38faf541f	24671	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_007962.jpg	952ea9e4c6331b6a9158178bea0ae4d3f03eeccb7a053ce5126dfc65e9c828a6	27237	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_008015.jpg	3341a18b8e060f91a9f06058cfcd04bb0872110d1a0c0f7a0ce95c0c746ee9d0	11946	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_008143.jpg	1697307d7dbebb4decbdf41fd47fba0641a8a7c35e5ca77a97e55b8274879e34	11335	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_008215.jpg	12398cd6ae22ec2569b8dc532ce306fef68427bb95ef71987bba60a78cdbacb1	2985	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_008222.jpg	ef3a713b831f4e154eb7da73ab46693b07a0e752df7a64fe6a255ad89be4e0cd	3030	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_008511.jpg	6d23a8ebab9418bdd61a6c3f556e62c78a082fcfe171f3e4b90798c918a138c6	3298	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_008849.jpg	a03059ac946598eb57080ab238341e8edfc0dad532ec689f6069e197fb6bade8	2654	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_008917.jpg	f2e3b7f00b2fe65c29bb0a94dae186b6f7b0f9fb5e2e2d4adebc158c6e3eeaf5	11700	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_009361.jpg	ff2e70187f2d152fd1b6c96207eef93e1d06e173e2975680db61a1cb65cbcf5d	26591	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_009603.jpg	0c7b8ef7b013cabeb38cc9c7cb52058f53b7530dc3effdeb2e318f291b6c76f4	2724	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_009708.jpg	04c1a86644bd798bda606056b06dff58c4c4a311306508652aa565515575dcee	27696	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_009733.jpg	a83ba24d5214f14ae49063b48f329a275c590c849b93489dbbea126f18b21344	2895	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_009808.jpg	9580b19c2d05450a32ea949808f0ba9323a66f3468dec50d9e5299d80e971ed1	30344	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_009823.jpg	131566169312db576ea630fc0903c7cd1fa4ceb6104aefe749ef3e871faa2e54	24141	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_009839.jpg	a85e6fee20a93e18f0b584a7a89d9fceebdd51200b8eda0d7cb5921a8bfd6d15	27461	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_009848.jpg	4ebdc9c56fad5d716594f17ba84b21e7a3c92561075bce74ea53625676aa4006	23914	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_009935.jpg	c924098e2772549a285fd2b32c0cfcc8298ef77724ef251177a4ae183ed92490	3093	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_010234.jpg	cdc438df97851a34fe05ee6e58b041439b3c78e44fe859f2628dd6ef351b65f6	2751	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_010287.jpg	6e8a20ae5e27d4eeb637430c50ce23c9e3b81ed5249fca920dc0f513c2fab8a6	30260	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_010379.jpg	a81fc8f2c364474dd82287262441b067ef97bffbaecf7e0588b9e6842a7ecf5d	2659	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_010445.jpg	18583c4cfe48aba27583b9d7a3691a67993d921f6b7257e924ac495aa54814ae	21120	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_010520.jpg	6865d3d306ee63f092880f81a2e2e22666c72537fdcc57ca18d581896d5f5102	2994	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_010596.jpg	1a369c245f0268571e07295e6febc77ff061e1b3a021db2f5c631fa5b5188ba3	26935	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_010625.jpg	1ddbea1dd5c2bd9f608f8425c95bc783bb92ae866593157ffa41eacb3cb5f034	5072	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_010666.jpg	e0233be3e79d6dec15d3294fdca68acabef2b7dd50639e7405a898d05f8ccb56	2956	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_010717.jpg	ef43e2989ab0b624fe68b1932653149969bf4680c5295930ea3a0c52aa7f33ca	31744	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_010728.jpg	565186b5706622e4b34501cd78bc48904aef2c001036ad5e433b7ead999a3983	11782	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_010735.jpg	3cc4608ea18427c24f144c537c001cd79566a572c7d49267d387c6afb1b8a248	19127	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_010756.jpg	055351faee5135070464165d78885b311e616e5411e57b3174b5eae6cf410eca	18630	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_010810.jpg	9a188b658bdcfc2c08cd8d0334fa052fc5940c779d1b966ed669510bbc3bc8a2	2865	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_010916.jpg	6df0d3fd266bf35429e25fbcb86e07353aea66a4b213194c38fffbddab0c652c	27905	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_011410.jpg	164f40272a8592026adc5efb77cccd14ef9e8429288cee2ff50612fa998bb824	2840	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_011425.jpg	6e2542b0f6194c205644c95b55bb39564f70089297be48dcc1072ef34b7ce6db	2693	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_011531.jpg	2a41b1e1f1bb5043faf80666a59bd19b0eb37004749d44cc5ce887863554c5ca	23416	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_011655.jpg	332ba4105d3c546f579d6da2a7e354211db804bae3f4cdac73f3007eacf3b77e	13093	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_011664.jpg	909e9f92a654d6719793c0ea7d79a39b315a7f0af3b58f55fe1a7bed3a02bad7	13049	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_011722.jpg	b1a2dbd4fbfa1e052478abcebdc4f0a67f29784634877530e4ba89fe19ba490a	2683	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_011762.jpg	c4cd8df077f5d6f8239482f3c60071a6e990cb38f0d97f7e910ae14996e0617c	2961	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_011823.jpg	265c0efb30fe1133ca5ad43e26de7240a774e28fec4d1bec2c8aa7bb112401d4	25862	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_011904.jpg	0f49bfc381debf84e662a5384a521df9ec79de589283a47259b6c1e6175f6366	2748	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_011916.jpg	ddc8a8834d3e59629cc61f35c37cde2778991b8e234812d95d078683becfdc32	2714	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_011923.jpg	9393b675b16c65f7963e7f2ae99d74e2b918567a71e1cbc87f1730e9c7a83bae	2771	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_012079.jpg	9175755ecccdbdcf18f693467af407ac12b7477dda9535181c4b0fdbc6ac36e0	2710	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_012114.jpg	aa86938dab9e6c63b9d3aa106ace01c5b30b5539ab13d595bb5eae34e88ac556	28150	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_012178.jpg	bd4413eac465d83b5804cc7f42af3160b77ba98dc6d490e55b1d2f0b06da39d5	2944	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_012242.jpg	8eec7ac9bd74ca4b5b8c2d22aa5edae979d3a0481e6e5409682ea1ff5d8b6445	15746	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_012317.jpg	7d2cbc2ed5e05e7df690faac162b5765d5425f98c16e6073ec9256fecd301298	2652	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_012433.jpg	c1134a729ab89cb0bb4422c14d1daa1deb41b9b5e1229470c0a75b59329bdf47	27398	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_012449.jpg	28aacb5abc8000e8fa2a46cd3ec3bcbb22be9c335809ba4d2081c0fa3862b883	9860	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_012691.jpg	5828e5ef11257cd1f9c1c6dab6e5d5019ddaa501ff06c24c44b29e28ff4b4206	4047	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_012774.jpg	42bf766fc6adfeb5c2a32e87f53a87e170d14aad546134e750d4a737b584e78f	2728	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_012783.jpg	72986ebb3873ec5d95203b99d9ffee99004194d3bce84b5ba50dbcdb4ca89e4d	2792	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_013166.jpg	b05a8f02a706a98dd6f428fe4d4b136c9b776aa2f3ec7ae13a9910b18cb82331	2775	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_013211.jpg	9479a65553635a051a64692afb35760dbf28a50e514e42137379ba79bd68a048	23656	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_013231.jpg	04a6b284cd7366bf07be32bc07b874d5b326c746ed8fdd1248948e4ed1b14ce5	2649	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_013320.jpg	2c6fa6527479e4dd2f0f48f2a7d1447662672996b13fcb3586e04d40c5990743	25753	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_013481.jpg	cb603660a194f67e8abda78783e7493f5da2fb12570a2caea61aad3fcbcc65f7	17312	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_013517.jpg	6b387df532913874a6fb22f61fa06f99450c3253f3820af801840867d8cd670c	32443	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_013587.jpg	6acd5360dbb3fec256faedc604a28a46bdd27626e5f0071c10f98f2c77d6c547	2697	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_013662.jpg	5beff56080c9dd8fa0fa670265ea2a220d0158d4c6fd6c8faa8be0c0ee14efa8	13653	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_013667.jpg	818af031519023b87c7c74b91e3d6b1d5ad80f245722fb21ee0253c0ba4c793a	14578	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_013997.jpg	688245355433fb9123b720ac282ef77e8080c38c8fbbd25c426f1a8d80bf43ad	28891	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_014016.jpg	0f17515f2be8f877c83c9105944396f1b535f49679f34fcededdcb7612390ed1	2934	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_014113.jpg	348a225fae8c43e457980c5bb51af587ac851fa50a82ee4e8a5bd0a3b8307d82	17043	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_014180.jpg	339702d7ead5a4796c9438243945e2030c45f4e6ec64f7e2ca52b76ecf4f9fcb	2836	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_014187.jpg	9918a90b9cd0f51018e6b305c4ea2f07f5c71426f5b811be7f51acf7dcdf891d	2753	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_014394.jpg	4d967326cd7b25bf09e6ecd26b69ee78eccfe4f8a8aeaa9f29178a2055f0e097	23350	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_014421.jpg	5a92d3609442d153f30725cd1aac10857655ead2caaf7e3eae03708a7c2f8562	25647	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_014556.jpg	915eac7068c773566c1eb1603be09e0aaba8af3e5456a49e28ddb25ff38ae88b	13514	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_014766.jpg	889acba251c5e4b6d40c592ef58fba018d673687c28cee9678eb26d2b5f53107	2659	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_015015.jpg	5494e9e7677fdc646948affdc0804587fa6649b384c144d9a031f0d9251ab15f	23987	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_015115.jpg	0ed59df351e27dffda8c05d78c6ef479d42031e0efbf029a931531c86720f5dd	2750	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_015220.jpg	2131aabd185ae0c9f723a0a14cfc94ff532896aa8e4e731b1e868f220f57ec9c	28405	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_015224.jpg	cc757939f568ebb1b14fa44ad61886e43d9c5abace8a641aa04504707b1f16f6	4576	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_015245.jpg	186f6f0761f23779a81972c30e95a3f214f6a7dfc77892e831a700698b417364	2881	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_015285.jpg	b4dc9e8643284ef90e5d91e22aa9c91ec40af560d71488b573f586c9d5a47e68	2658	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_015447.jpg	f14e0ffd92200fe3a3010fb95d809dd2fb562d7464ff2c8bd5d9a02bd7cb2058	30664	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_015817.jpg	317fc5c08e1a92c74951f47b368060cfabd5ab66f32970b03ebad1e79443ee4c	25755	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_015839.jpg	d1138933bb890a547630c590b45b4a8ecab734e5207e4f6819a700ba0c2afe1d	2689	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_015942.jpg	d3b3c421192add3a4323d164ad686e3a19728acb139e016f822262f9700dc64e	30782	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_016314.jpg	453501825720f75b649050c7f32eb18a1abe09168495cd08387e1bca740ff9de	2965	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_016890.jpg	e69518caefe9d324745a3ad37c5e800ee03080348e2a79435d30656af5179997	34715	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_016983.jpg	53f9467dda36056a40127cedcc57919516802e9cefe46c450a3279f37f9fa0cb	20075	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_017035.jpg	a753174f78aa22409c949d073bf9505081e4a90b62e779f6210ed8ad0c61e7a3	28921	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_017110.jpg	58723ec02039a17c33cecf50ae7fba41681eca3ca71336b13ef5c8245a7857f4	2699	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_017319.jpg	03aad5f33891d0feea1fb0822bc7020ff127d44f39dcef786d8dd09f2913379c	16023	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_017323.jpg	b57d99e6681c367a5ab97ae97d5f601dfddbd44c15c231e08c3ba2668d3fb054	2675	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_017375.jpg	1d10bf502040d53f6b6658314546d0ec1d9f97bdfe56dbb32dd5365c6d0bc0c0	2676	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_017383.jpg	7d924b0f6f94d92fc5bf17fff337466f40b332c52eae27e975685e55afaca629	2767	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_017710.jpg	6b9d1027931705d219fb67bc005f58e35d422d31c9c6f78892cad8c176e501a4	2681	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_017866.jpg	4a56b7095e60635242f3b77b9dd456fba91a548b7e54d7e6cf3da9e4d131e6c1	2666	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_018017.jpg	b6c8cf4c768f34d82b89dc1ddd1bd65b0f87385c7d5316efa11a2feb3106d912	2664	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_018194.jpg	ad2e4ecc487dc6f254a4905319c1817db48466c695c640d97a7d7d61f3be289a	15408	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_018619.jpg	923b27626b7c92eb50774932486d56d22a894a81e9069cc1f4aa4c03caed360d	2653	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_018780.jpg	af336442607b09b19a0ebc076136e67de75c6d29ab26257e0c4709cfb1286016	2935	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_018893.jpg	1d92edd71462702949d1e471162217c0b311078edab635368eb6a7243a801636	2767	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_019156.jpg	e9dae067ab6d4950c96d8f708ae5e65dd4b5f669be4f1270a0ce14564794e140	29107	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_019560.jpg	e893f0da23c3e2e163b96382d18caa4f42430dc94746d1c4a7cc366ff05fdb94	27901	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_019571.jpg	b55cf6ea5b589d2286c996b4f0f4a5a7c3026d39e23e227d54a91c6942f1a3ec	28507	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_019670.jpg	f54040c175ff6a5f2dff52671b0ae496bf1b6063103a91d22e2aa8fa9582d12a	2716	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_019716.jpg	218443c942b8f32efe6527a2b0a07f6305bc011a1f03bda7fd7354f3468af675	2729	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_019747.jpg	3d57c01366481d394891f31cd1d729f15548d1b8a7f917955b44eb4bcd80992a	26281	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_020087.jpg	92ef6ecb650eff434c817411598438c9ff90d0420a919a59a5080f5bab6f31e3	27428	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_020136.jpg	ffc982921f80014ebb4d3c747cb90ad14fdd60f8341612590f057a423e987325	2696	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_020240.jpg	df26cdc4a616715fc5c6dd01539cd3b72609d522f2344ae30d8e6bdf3e252c45	19267	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_020437.jpg	b6d1befc76938110cfede8f521b1772ae7daa3a941238ea6da438ea59f836ca2	2720	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_020527.jpg	298c1a48b4e620ccae6b3589d10619f52d83a7d00bffde2e5b3864b5ee55f982	25852	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_020663.jpg	94fd9daf4406575083b5962f2d8398e263df024ad5fffa63d1bd905381f958a2	30767	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_020906.jpg	9166ed64cf266a33f03993168d4f1e96b5722d0eb53ac1cc6794eade2a1760ba	2918	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_020921.jpg	a591953c30be7cbed712f154f36029e3845cdfa2e4af6849141422a0d5e722ca	2994	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_020928.jpg	1ad5a9f5e34f5c3b914fe40cb67d18c3c0764287de687fb14dd7f4ecc22762ac	2799	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_021105.jpg	dd8cb667191dabcd730729e1e59673f6749db9887298eaedb23afef2debdb016	28558	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_021217.jpg	22730dad9e5e0e11ca17a9df210c9d6ee773eac7b7cbfa0ca3da08a65f7dad44	2988	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_021296.jpg	bd7c7b98802e6a7bb7286d688232cb0cd225a4694b9b0b94f960941c073ab509	24497	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_021322.jpg	d475c14825f11bebdb13c21c57a99dfbf812df6a55ac616c612bed72320f760a	27720	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_021349.jpg	6c6c7f58d99d01adc3901e439911863fd9cbcb2ed353329ddb78b4dc166046f7	2837	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_021595.jpg	b52c4ac5a7dcb31e7d678d1fbfaca1b60e20efc457205085b54a98d150b1bde9	29125	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_021619.jpg	c11ecc1b85e742a92bfb431e441f7efedf5095767337b01dbd927abe8fcdd17b	22272	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_021645.jpg	202b29f2c8894776757e3e5878c2b573fea5a5a06080844104b9bd01c0f0ae28	2751	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_021657.jpg	303f9af326adc366f62d33eb4f134f84716d2e205dfa36953e6450a3ae037de7	2681	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_021812.jpg	9fdc58400735f9f8d091907731bd1bd81e8b6a8b32a2d3965a6457aea785f047	2951	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_021990.jpg	105dac164c75a803b143df5dbb95c2e6eb65fe7151c87c3d99f0ab818e5c30a6	26276	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_022250.jpg	d39fc8fcae0f36c633d144246f3e4a3c7d093d493c47ba7d45093acdcb073435	2729	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_022349.jpg	779deaafc51d2fc3b4378f7b13b1fc85e89dc7e7fee19cfdfe20b9d7db31d90b	34967	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_022384.jpg	85f844077bd496e74c22afc96637573ba3f5390530e0029a5918564bab37e713	2665	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_022411.jpg	a8e3011fcf80cbcd8d2482bbe506b5e19c53c385b3c3aab36f94cf7c022037bb	2893	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_022614.jpg	7af7b784be5085ab8de253880191733fef8a9435d6b0282a9c59aeb3d59c4fdc	29524	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_022880.jpg	96fed0713f8cc4bfd77cd2eb6c867a03952e2fe28d8cac64146b388308da9818	2685	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_022919.jpg	980d82e22ae3e3d01c55e8b8ddb34fd6be825418d7287f1014f94a9e2ddbfc3c	30237	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_023168.jpg	04407af57a653897a2d0a4acf6f49fbff64a07b2e3d4220f1098ff8cef2d5733	2650	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_023258.jpg	2fdb99967bcf79d585105bf1edf33ec86acc711fb78ee6ef0e5d1e2cbd0f8db8	22206	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_023520.jpg	035507cc48ae7b17b04ae9b401fb66bc3266dc89ef4724bffe0bcc96e8f48a6a	22064	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_023852.jpg	2cd4fcc9918fb72a67a241dda5017a0c162adb09b58d7e65a7239eb5c5a788c8	20315	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_023873.jpg	e40ec9377c3167187e929d2e0392169c85ed67e045d3e5521135abb23e426e68	16576	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_024101.jpg	1c7cc2eb366e0e98db1b54b72e785be4023027bef4379db08b7feb2b362656a0	2762	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_024143.jpg	d0fcf463d2f1e532774c7f532dd830f1af2e2699bdb511f0ac3643f3281baa28	29014	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_024144.jpg	529e184b9301e8556ea5d6d96ec0b9c29fb25adeba2f61860a946d857d9d303a	16436	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_024162.jpg	68b83e8dd6212d8776827ae70c3b3ac3a27633571206719fdffc38087a9d2aa9	15955	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_024328.jpg	1c46b1d1e69dbfe4d56a3372fec69f9368b2e6ab9a839bc30d063d0102be9ee8	22006	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_024363.jpg	35f6fd11d9915905802c8e584c36e50d214f16dfd17528d9caeab7a5d06a25b8	14047	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_024439.jpg	7f449c11931ca073f617070c6ce1af83ea4b5274e8eb40ac94d48552b98b2e33	20712	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_024449.jpg	51fb8fc5abe2d237583e6bb67b2138e48d839c6672bc0a33ca830ab370b40b84	20696	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_024576.jpg	d068185840b54d0007222df095068ea04175cc13b40a080e21be80b3fcba186e	3024	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_024885.jpg	665bef666aa330a1820deaf9b87724ebc162d47d4e57ed82d3ddba6c85c4e997	3000	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_025113.jpg	735d09eb858bab444ba0aaf62c6b50cc135ac51f46cacab87500cb0456b1a46e	26213	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_025297.jpg	1f1e85173f977de254ab31277c00ad3ea16a55ecda3fef81d5934c25833e5964	2720	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_025434.jpg	36e8589854315987918cdf076adefb94208545a2dcbbd039861d6db59a72a80d	2836	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_025446.jpg	17cfb79b25182e4867f0fbf65389c5e3c77aa85964cf36c73f1b913d9614095a	2753	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_025456.jpg	a6fc8122c53cb53f5414d2e39a8557f4128e4d35367391199427e5e5ed2ce399	2924	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_025524.jpg	57e1792ebbf284241e9105e34d743ed23610f48d3b8f2e75cd4dd7f9196b28c7	27607	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_025699.jpg	fceba29b77c096096757ad83c293805d877bf427d9dc709fa4fb944b642a0252	33601	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_025871.jpg	545534ae6fe9d057a6b22c3683ab510e8ab1a3877243d32fa6a073afe59e4d05	26380	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_026014.jpg	51ee271132f63bc7068950ffb9db4b879c9a3c32d3e8691eecfc63fea5b5a86d	30958	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_026331.jpg	ca93ccb365c64386c5cd35b3656b094564a0a0dfbb370f9c3210ba562d8fe25a	19882	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_026616.jpg	ae177d8ea0791b2b4d396256399d4e51561d7a2d417f1a8323c2df22a1865c75	38425	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_026878.jpg	6d078b029183d17976cc8809e7522f076659cac334a62c06bf60b948bd8c7997	17622	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_027008.jpg	1220f1cd6c82cb26538b4d658f597d243a3dd5c74b31649bfd49ff5f82afc61a	2903	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_027082.jpg	4b41b96da4800a9c5e85e3689b37cbba9febee4f115b4ff9950287202c2cc59f	22031	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_027166.jpg	605b76e4029ef2288b801121fc89d0bd3f619baa70a0c821c5045ac8b875b1f7	2726	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_027170.jpg	7dbe9b81c3d5cde3d4e0d1d8acf4302d2291f04df9d69722ca4520e90f559833	2727	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_027228.jpg	44b0b6875d9ec75876a19583e8ef3fb8471c0c283c2e729f6c59bc17953773ab	16199	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_027303.jpg	7510f7540a01f34c78ae618c08b086e9b76a1020206528d978985e7ee10b94f6	3181	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_027310.jpg	98c268116b9b31eea862351bfcbc641126c7739dcd750118a9e370b120aa217a	2855	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_027363.jpg	9c1917ec0eff6b136bf714d07dbe972b8614a86e3207c9dcd8dd2e57206efe7c	22476	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_027476.jpg	0c6cc41286ec943771b0c9b6cf8c087444bc6c3196db10bb8141ab4bf14bf70b	2657	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_027579.jpg	dcf9ab6dc8d3dcf0bf56a219a36fe4e8545bea730338e4a53cb4ea7835666470	2757	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_027745.jpg	54d14cb11779c445b73a7a49d84b57156b187fca50336ca56254c483838775f3	2665	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_027806.jpg	21ca077faca9a4e3330b73fe440e3456fb0be99bf7e954d0bd6f192bc4ebaf3d	9661	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_027975.jpg	904b783a4cb5c11477d3f7ffb9f1f2b9020f185cbc03ff7c6ddb5eacb4c8e032	25787	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_028372.jpg	3dd8ef66640ea9317fac7089f7145fe17fc40dd5d7778311d08a747003daed2f	2808	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_028421.jpg	0d7bd3cb65f5d23a87ebf1a33346eea874da45e1697d5a210d114d1b71975baf	32560	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_028588.jpg	40ff69c6c3a3429c4598ca52b3d298e3c2a4cf43a65649d9c30974ad268dd819	23980	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_028681.jpg	496e356e71a3a41bbf0cc9baa505ba2bb0c1212280ff06fe924a2ff3fb8b2630	2661	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_028810.jpg	09267f1e4ef17cd6620666a26aef4e976923b2462e4ee65784a938411ca03701	3029	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_029103.jpg	e52249545cf8b9ec92c77b5c4cccdc225e691ef36b42431a92ef0ad488d956a1	2889	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_029170.jpg	cb062bdca5274832e931b909abbeee0f90c537e2e377ac6993d19cb7cc92d33f	2910	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_029200.jpg	b1bc099d6fe38245f8370fead12ff74b849e262478ba8e8fc59c5b36177ee984	34990	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_029436.jpg	87cceb17a4ffc4dee5b65f2c0867fe852c97117a1666d2a9d71bcbaa1f86b1ec	2805	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_029848.jpg	b17bc96dc0cefbfb2e1407af7f878bceca3bf58147a5aa402fd085fd036e6daf	31000	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_029981.jpg	de6118596664e970672fa130bb155c8490296cff524a29eaf86e630ac000ea55	2702	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_030070.jpg	e22b996fd814411c3ad10fdce8f0542c350c4dcbc5e32cdaef92f7692286e2ac	2695	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_030175.jpg	41a52c64a7020fe28b6b0bc9d64fcea644daa14cc1c072b30f4a161435d5801d	2894	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_030179.jpg	673af11ad8bf6b13c4345af813e30c1a47ebb34255cdd8be5ec046589c562793	2847	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_030203.jpg	283b7d5ff55aa7faa324b614f574f17350c359155c0d0328a079499d9be9b0d3	2763	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_030742.jpg	7cfa177c7f9238c476cec94fe4ef5446bb2523acc7754f09abfd4e1ec4866f1e	16531	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_030817.jpg	ec219105d7fec87546583613aded0b9a9fdf4055c47c9bc6594900cea908e8eb	2665	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_030904.jpg	61b13cc1355b382e5836ea93fb7d5af5b2b87e0d6271c7d18332fb6a31f5cfc7	2792	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_031483.jpg	b354509528f454e4e4d65b135d86c140a4679c713180743322700515e4e82890	2779	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_031508.jpg	530fdfdc135753409f241a1639ff754f88c245a71ca4427a3ef280ddb8364a3b	2918	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_031761.jpg	39d3a0275341ee50c95e706d8926b91885b43212a097f292aa284c7dee202e50	2709	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_031861.jpg	16ae5b59e4c7b45d1d36c69ad2748c658bf173e3ee456eca3fcac19c1ce91cac	2938	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_032147.jpg	77271c8ad51f7130df8724f5bc21e7e1c4d43138f6527b4627c59ce55fc28c98	3005	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_032230.jpg	a952d31e09065623ad050afbaa2f628278820f3726caf8de60117ab1034f4536	2936	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_032276.jpg	1dc6497e768e1feeb9cff7e4743ae29e21c6a27289f8e694f4581058150b362f	10566	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_032433.jpg	dcb0dee47d97614f8eb528c7bec9d8b1704eac0fd720d1e24f1805af71c3b1c0	2936	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_032510.jpg	d8ec911694e4ff100a2c62cbf622a095c1b3212172e3ac14a067e02faf95e81d	2669	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_032615.jpg	328f29e7b39054f11f5d111daf2ca4db2637a98715318baf92f1e88795c26a2d	2919	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_032717.jpg	2b1bc6da2bd2b1b6d9f7ef08d952591ad82ed9606b09dfa07e7cbb5cc1e9e3a8	2970	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_032719.jpg	a2d91907d42f20c9d22d947c51b445d3e8d5b5e9e25f4c04077e1e798a205a4f	2980	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_033025.jpg	76bc6fc8de6243adbcc0b8081b17dde1156d4c42616a5b96fe62368a1f9b004d	3000	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_033043.jpg	8e1c461e636a74c62199109dec0cc122a7aba75e68c5c6f98323e13f7e206a13	2928	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_033106.jpg	274286b59f6f03ffa9bd3a50ffdff680936c5228ce2dfc8d6c3258db5ce7f4b4	2732	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_033444.jpg	28165a8c757a6c74e67ca777d46d5dc24262844400143f149d0547ea227dfd62	2811	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_033469.jpg	b26d853c60968756b8c300c75d247559f198153a9e147c2e30156034c97eed9a	12023	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_033588.jpg	85fb5de35c97c39e881739341a2802cd437b9f1284f405eb720f9bf76928f3f2	2722	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_033633.jpg	194af7315993a986ead91c08df61c2bdcc06fdb3349c04ade3e0e4aeb8ce12a5	3018	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_033685.jpg	272f00a526c29f78f43799ec032acabe4b326fdd034aadf1b54b6f915ebca47e	3112	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_033861.jpg	fb20c17d4bd71e7ba7d968d55df59e0172268ae3b5b4a73b2126ebf9e36a3d62	2701	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_033963.jpg	94e827e8966498e573bcbccdf76ec77a1ee765d7750d68e1d86abd011d23938e	2960	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_033965.jpg	8d31eff576ad0a56548c31c70de5deb8d58b2d3e000e044e356ed02713feb91c	2842	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_034053.jpg	274efb31346d68efde5d177c1971297be13c311ae20677d4e622c9d55c7863bb	2663	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_034078.jpg	0f7dbecd7925a40ae9e9b34e6651971e92ae61220e5681d365fd7721d71c8d00	2940	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_034314.jpg	e4fb6e0d3eaca0720cf42acb1d268dc7251e146a0c19c8c873beea39eb32cba9	2942	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_034340.jpg	114ffd1bbd032598068ac9af7b29f8b518cd2ca95c5a0cd561bf632cb2eec7d6	2839	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_034411.jpg	5f493a73844df1c3e9f88aee319e06fedb96fab300b2ae4d97e9330797d9d099	2697	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_034577.jpg	126d610d09ee20aefe8ecca9b4d7e2ea0b2ba4af514164c746e49d5a51345fa3	2946	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_034797.jpg	97028440bda2cb549a99ff2c8c4778a4303d82f11f0cb00695d0f7fcfb8e728d	2732	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_034802.jpg	a87212c2583bfbaedbda10f3662fdce22cef85d4e96182d39d4c303a7dfb9779	2692	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_034840.jpg	95ec64e7267a7d4b81683b93f7fa6c46c6e004ecc960ab51fc10c467817b4036	3068	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_034888.jpg	02b41c1706b6167db8cd81ffd302dcb73a4c46b90b3b4eab775003e5185c49d3	2774	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_035120.jpg	d55bf9fca61006a3b86d824ccacf209777708c3c2a0b64552be9fe6d43d77968	2856	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_035200.jpg	d68be0e99d4d87fa8f212dd7bd980a2a8fde08836fd4ae08459df4b327140835	2756	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_035275.jpg	2fe8880d41ddb2ef63d0f7e0f9eaa6e4d511aa7fd0a032a4344f841e62864485	2981	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_035332.jpg	97a2eaf85a35e3c41aead7c8fc4f304ddb17bbfe87ec13bf77b9ebb083434d8b	2690	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_035449.jpg	dbcb3b8ace3252cc48bfb1fce88b3122f8517582469d27b771a790228343d26f	2932	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_035604.jpg	550d02d28a20e1c139c94cb6b457af0680fa0ccc76821cf01d596d14224be5c3	2907	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_036010.jpg	617d2864ca57beca6e220b2cb8c03ee0e8d2f5962d2a4ef8a15ff311ccccbf0e	2738	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_036032.jpg	b935848a6ba12963635146aaaa2000a6fe6893aef7db071013caf8d421ceb055	2798	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_036120.jpg	83cc50ce21cca20989a72402edd0e13fa8abdaaa0db80edb8c58f90910ac4c61	2856	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_036255.jpg	a406b8593612f9a7a35551325e561cbd101d05f1fd698302aeb579192638334b	2739	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+rgb/svs-rgb_036286.jpg	566f0efd3df1f76ae13f6b11f8f325ea3733ceddb5ac04ec8f640a2d5b767c6a	2950	aperio/CMU-2.svs level 0 tile, Adobe APP14 transform 0 inserted
+svs/svs_000133.jpg	d01e4a0906afdd22d6347ff59add074607659bbdda9d75df604c03a1d732af4e	2683	aperio/CMU-2.svs level 0 tile
+svs/svs_000208.jpg	77c1c151af36755e6d922841f3196f8ce5cdfce2585df1c36b76986ad4145d6f	2636	aperio/CMU-2.svs level 0 tile
+svs/svs_000218.jpg	647d78bd64331f6a5781f6c10ac29eb0dde4c46989a924cf6c6101014a6c2abb	2876	aperio/CMU-2.svs level 0 tile
+svs/svs_000226.jpg	d41ebf0cd203f46c42889a9641759ef2d41a60cb5043f27ddbdc73ee606823c4	2819	aperio/CMU-2.svs level 0 tile
+svs/svs_000437.jpg	a51008bd413e6de36d80f385c6780f353cb5aae8d5e8b5108682413e94abd7bd	2647	aperio/CMU-2.svs level 0 tile
+svs/svs_000613.jpg	ac2700d337ae29aa9a55266a9c299991f8309af35290cbc7d80579b535d85aab	2700	aperio/CMU-2.svs level 0 tile
+svs/svs_000666.jpg	1f59e8af538b259c71e655a5c3581aa9269529e47b5e270cfc0b4b0ae6830726	2645	aperio/CMU-2.svs level 0 tile
+svs/svs_000767.jpg	ece19c55ad5babc2566c231e10059835f3d63ed69700645d1667df3af88b192d	2661	aperio/CMU-2.svs level 0 tile
+svs/svs_000841.jpg	52fe37afc8f8224d600dc28e270b7335e518070899626452026090bb0f0ec28d	2981	aperio/CMU-2.svs level 0 tile
+svs/svs_000905.jpg	1dc0afc79d086252f8269fd5d74b8c026dcd3e6c0a19488303bb67796ff3ed27	2999	aperio/CMU-2.svs level 0 tile
+svs/svs_000908.jpg	64510211e2178718d29c95b928aa4703028413b09a8bf98341282c67fc56b801	3015	aperio/CMU-2.svs level 0 tile
+svs/svs_000947.jpg	1626441ef56082524b4efb65016d31054ff9f4761b569ca9ee31d27a972ed431	2673	aperio/CMU-2.svs level 0 tile
+svs/svs_000997.jpg	192da2b3d33b4776aa2706d54153c08b7bd7a8c37fbc0309a7ec049067cffb03	2816	aperio/CMU-2.svs level 0 tile
+svs/svs_001116.jpg	8b1a74ee9a0d261a857cea4d8ff91b5afe5108863f8d8b19c79c894c32bc55a7	2644	aperio/CMU-2.svs level 0 tile
+svs/svs_001541.jpg	34c6a8883b803bdcd3056a1ddbe7fa41e1bea32aa5c0909914d6252edc6bace2	2639	aperio/CMU-2.svs level 0 tile
+svs/svs_001610.jpg	3ebe31c4b7cabcfbafd47f1472527190b57a5461d9fd98bb78f35282a5098d81	2692	aperio/CMU-2.svs level 0 tile
+svs/svs_001760.jpg	0348852a9da95da497ba7a71f6a803af6c5c84d8a352fc37b6fdb163671329cd	2970	aperio/CMU-2.svs level 0 tile
+svs/svs_001787.jpg	f8e100a00cfc431e8e0974419efdc593faf23d160d5b7abb4574739c48cec8bd	3006	aperio/CMU-2.svs level 0 tile
+svs/svs_001792.jpg	aaf08939045747e259388b7b125fb7c5c8d352b15ade3db2de870d6ea7f752b5	2770	aperio/CMU-2.svs level 0 tile
+svs/svs_001923.jpg	48fdee8108392d2e4fe88123d90c05c204d220aa9b3613a7e9eb550e05f1f197	2653	aperio/CMU-2.svs level 0 tile
+svs/svs_002005.jpg	bd4af90f235a41854524ed8aed5dc57f7f3f613ae9ed7872852405420e321ed1	3068	aperio/CMU-2.svs level 0 tile
+svs/svs_002066.jpg	199bcfe7fc6ea7fc9bb28132382d0d03226457d0bdb62c0413ca76d65cbd9163	2962	aperio/CMU-2.svs level 0 tile
+svs/svs_002179.jpg	797cd7fddb4c60d5151521f3391395e96cf5f9b40c0cdcdf255b32d89cd2e94c	2631	aperio/CMU-2.svs level 0 tile
+svs/svs_002315.jpg	518ea2316b174656634f59f9a3ea857ef4617c531d695d19dc9406e663151cd4	3062	aperio/CMU-2.svs level 0 tile
+svs/svs_002491.jpg	e50fb39cfd7526a73e17b2059ad3b8bcd75076c7d10def6061c1b9268fbc72ef	2636	aperio/CMU-2.svs level 0 tile
+svs/svs_002637.jpg	abb27464e9e2201fb82db5af005b3cb6840ffecff2aff8347534778a8519bcf0	2790	aperio/CMU-2.svs level 0 tile
+svs/svs_002651.jpg	a163bfb131ddca34d71ed2714b954adc7979b732f3bb2a5fc83a204b3ef48391	2960	aperio/CMU-2.svs level 0 tile
+svs/svs_002674.jpg	e81b331ac13bfe3a21690c0da77099ee645c65591e3781ac0330c0f629ce4b12	3040	aperio/CMU-2.svs level 0 tile
+svs/svs_002722.jpg	c422d95f516138ddb2e38e22d7d8b6ef9c3712b24ad1f1de8ea48912f268d001	2837	aperio/CMU-2.svs level 0 tile
+svs/svs_002886.jpg	871b887aab4266a5991fbd8591866c2a480b1910d26c0303b05000c71ad2964c	2734	aperio/CMU-2.svs level 0 tile
+svs/svs_002997.jpg	397a934ea43828cc83e2998bd4915160b57f9799c9a4fd28dbac44219a2ee024	2960	aperio/CMU-2.svs level 0 tile
+svs/svs_003232.jpg	d189313b2505afbe45c4dbaddbbaf7525b112254d939bf66ed44dec7da6d7284	2724	aperio/CMU-2.svs level 0 tile
+svs/svs_003300.jpg	c0fabf8833e4d13ff7046f7abe98f5b271ca10bde2e716974ea812c8e817b1cd	2958	aperio/CMU-2.svs level 0 tile
+svs/svs_003356.jpg	7d6910e9e27abe71af0c870a0ef43732fed99d602d3314cea843a2ce1df0316a	2748	aperio/CMU-2.svs level 0 tile
+svs/svs_003717.jpg	7a91a907b526d41565519b9b8e8843fe80d503634c800e2134194f5c016b4499	2853	aperio/CMU-2.svs level 0 tile
+svs/svs_003859.jpg	bcce6c945045fc13e803a9d89bc1fad73b7704f8a08ae84a3f4646054aca528c	2799	aperio/CMU-2.svs level 0 tile
+svs/svs_003879.jpg	6aa525680cb4b802dcde162e4cdd475c542e9f3e2da072b72ad5da8f0601cd02	2914	aperio/CMU-2.svs level 0 tile
+svs/svs_003990.jpg	998ee9102c54f58b44aaaa091b866a3a432b9718c3cc781d1666d2dcce2fa708	2662	aperio/CMU-2.svs level 0 tile
+svs/svs_004032.jpg	25905bf5a22d873dc39d2c13beeffd0df04c6ffa911879ef9f00f99930071947	29766	aperio/CMU-2.svs level 0 tile
+svs/svs_004333.jpg	4d2fb6b7864fd53549e4cdcaa0e359e87087ec99a33ab92b223ab0de1400325d	27276	aperio/CMU-2.svs level 0 tile
+svs/svs_004437.jpg	9510c3021f01266453e161b875b7fb2ff108539eef4f5865fd863b38f97c0ce9	2731	aperio/CMU-2.svs level 0 tile
+svs/svs_004453.jpg	6f30cf3fe836f1f8825513656d405a709e0a9e513e8de87bf7b9b7d23a14606a	2858	aperio/CMU-2.svs level 0 tile
+svs/svs_004571.jpg	4de5bd9e757a85b198245da78bd0da53b59fbd8f14851f57e417874334c98a79	2930	aperio/CMU-2.svs level 0 tile
+svs/svs_004798.jpg	cfeb85291efdb1fa64f25070ac1375766278373943b5246675be0bc83023a292	2962	aperio/CMU-2.svs level 0 tile
+svs/svs_004946.jpg	44e238887c14ff1830af201bfa99a6100b595f46832f6c860a5c91e699d52bd7	32457	aperio/CMU-2.svs level 0 tile
+svs/svs_005101.jpg	3de3923eb5f014f12f4777a3dd2a59f5a817dac55aeb28f70f8dcd5eeea1b181	3028	aperio/CMU-2.svs level 0 tile
+svs/svs_005148.jpg	d025405f9e6cae93768235e17025559a1f48b7440ecd205d5297c64f3e3c543a	2885	aperio/CMU-2.svs level 0 tile
+svs/svs_005245.jpg	6e72c66e705fed233c5ca4f510d5d17fc95fba294989d1fc36f50235a2de78af	28435	aperio/CMU-2.svs level 0 tile
+svs/svs_005364.jpg	9a21cecb7de02913ce565f3921098278379d0571d2a057e95ea6ded98fc4855e	2911	aperio/CMU-2.svs level 0 tile
+svs/svs_005448.jpg	27635c93f67d3311e2184193c2ee602e8492df9aca9af5b52ca577523e70bbad	2982	aperio/CMU-2.svs level 0 tile
+svs/svs_005937.jpg	e2eec97d788b621c605b15c79a1ffa31da3f0c243349ace9b435daaa6d522a53	2777	aperio/CMU-2.svs level 0 tile
+svs/svs_005983.jpg	cbf6d3b124736df591d914ed9246f0b8e561c15874d0cd4df86ad9663fb487e3	2852	aperio/CMU-2.svs level 0 tile
+svs/svs_006014.jpg	57314c7853c8d8695626bc2b660f2f581fb3e2b55a89b86fbc53b2a26a56ee0e	2919	aperio/CMU-2.svs level 0 tile
+svs/svs_006159.jpg	8c09e2da7b050a035411dd5581a46cbd5839ce6f97fee22bc24f8d71de52c839	32178	aperio/CMU-2.svs level 0 tile
+svs/svs_006190.jpg	376dbaef904007029b54795fffc26597b22ab92f6fd40052b3ec8ad0dfdf57ea	30148	aperio/CMU-2.svs level 0 tile
+svs/svs_006283.jpg	6016a430f1b8f845f138359321bac00194d6fc3eaaf5c19ad541e6eff5272731	2683	aperio/CMU-2.svs level 0 tile
+svs/svs_006318.jpg	7765e355feb72fb95ee0b36b63ca05f933b5294139589b699be9534d28f0ad6b	2800	aperio/CMU-2.svs level 0 tile
+svs/svs_006321.jpg	3f872ce7186471e2d75ec234a9eaaff20197cde8abb3dbe34984cc2e744e6222	2744	aperio/CMU-2.svs level 0 tile
+svs/svs_006520.jpg	5b99304c430853e63d4d5672f2374ae46e4e32db098cef8340ce98c72fed853c	2655	aperio/CMU-2.svs level 0 tile
+svs/svs_006528.jpg	efbc3072a96fe53c91628cb893d3a7793f63f3adb979aa16d385518bb7868f09	2648	aperio/CMU-2.svs level 0 tile
+svs/svs_006939.jpg	40d8a7d2d7dff5c03ab843888080f1d7c8328e6345d96106bfb5b5d52011d872	2734	aperio/CMU-2.svs level 0 tile
+svs/svs_007049.jpg	2b29f7c6abe47c9e48e8d1d6b21e7a4ddb9a6a73d68da0acfd66c59291f63346	26668	aperio/CMU-2.svs level 0 tile
+svs/svs_007197.jpg	53e0abac0e28230eb249e0b5525fffb6dfa68a364c3bf36c60f58f0bc17f027f	2670	aperio/CMU-2.svs level 0 tile
+svs/svs_007278.jpg	ff3a9477739d06de24727729ae12e687d36da48a3d68cb3ea814b645b4c381b8	2640	aperio/CMU-2.svs level 0 tile
+svs/svs_007449.jpg	84b905247372b621c6e1c0ece9586d32616bddc406672562360ee2cbe4918586	2783	aperio/CMU-2.svs level 0 tile
+svs/svs_007778.jpg	e4bc5b7eb063913fabb7984882eb3868150f04da7c70cac074e0b55913d820f1	2641	aperio/CMU-2.svs level 0 tile
+svs/svs_007823.jpg	c7226e9a1d0791ff3e956f9a53b31d456f2026e355c584cb127184c23d7aa112	2724	aperio/CMU-2.svs level 0 tile
+svs/svs_007851.jpg	49b1d8b2b16917b2e5dca2e9f23ba9bfa48a414123b2e4722395c6efd777eb5b	24532	aperio/CMU-2.svs level 0 tile
+svs/svs_007873.jpg	4fb481d5e68f4190a7baa4574d2f4ae27a0a2520417dd80c9386919a4ce34f78	24655	aperio/CMU-2.svs level 0 tile
+svs/svs_007962.jpg	588e9f002f2f98aba93e199e93748c00d8ee1e56fd7bf58c2a4de117c3925210	27221	aperio/CMU-2.svs level 0 tile
+svs/svs_008015.jpg	ee18211b74b4fc05461a802a6db45b02231d4d13d1c6a272d62ebf6ea2bfccba	11930	aperio/CMU-2.svs level 0 tile
+svs/svs_008143.jpg	ac5d8bb6efefe249a9c057e54b40dc8572a9dee415122e9c766e4f7f1ac4b59a	11319	aperio/CMU-2.svs level 0 tile
+svs/svs_008215.jpg	d8f1a359ed806b5531d713dd560556bd2c920d93a39d2b465bd01477e61b2c98	2969	aperio/CMU-2.svs level 0 tile
+svs/svs_008222.jpg	2bfcc3ee38388370a8cc80b20d9c50fcdedf8f89e31b6a4ef0a7f6ceb8b9fc5c	3014	aperio/CMU-2.svs level 0 tile
+svs/svs_008511.jpg	e918c2be344dd3010e3d8d2a3fd79c1fa30c6158cb143925688540eb6f914dc9	3282	aperio/CMU-2.svs level 0 tile
+svs/svs_008849.jpg	24e058a7c929bbe199365451968646a1b64fbbd4c5f90c9471012b2120bfdaf2	2638	aperio/CMU-2.svs level 0 tile
+svs/svs_008917.jpg	1511178c4031596cd216487015b1530f9c4303c5c67b164685122c8e9fd9da7f	11684	aperio/CMU-2.svs level 0 tile
+svs/svs_009361.jpg	04c709aee9365f71788666c88c2572b12a7174c9529dc3b4d90aecabf5db8f89	26575	aperio/CMU-2.svs level 0 tile
+svs/svs_009603.jpg	36158af32866cfcced6016218871450232f34099f95c2468e7697b662d638457	2708	aperio/CMU-2.svs level 0 tile
+svs/svs_009708.jpg	472e1dec6f3259fcb0332d740cb7cc5b2eb95c71bdc8ffdbd33f015bcaeefbff	27680	aperio/CMU-2.svs level 0 tile
+svs/svs_009733.jpg	01f3ded0c0b611a85059c70c65ceb6e54f1c8d142824fded728e2d00f830c2de	2879	aperio/CMU-2.svs level 0 tile
+svs/svs_009808.jpg	21864e66a352d583503c0dda5afc56a4db41addad547f5a1aaf51e0e6e6eddca	30328	aperio/CMU-2.svs level 0 tile
+svs/svs_009823.jpg	624e8e3501b4074398a9ad6adbd94ad367ed08bf211dc48c0f35fb2eebf8d4e3	24125	aperio/CMU-2.svs level 0 tile
+svs/svs_009839.jpg	fd41f2a9ba2d66e50245c7554057a91cd85f9a90808ccfc0537f6851ba47c383	27445	aperio/CMU-2.svs level 0 tile
+svs/svs_009848.jpg	51cfaae5de18e2d6a6ecdd689bdc40b9eacfd238c152c036a5b2d3864a15fd43	23898	aperio/CMU-2.svs level 0 tile
+svs/svs_009935.jpg	2d07f218c1c6eebd8f3e83c01f8810bed1e6bc3bedc7ca671b91438a999cb039	3077	aperio/CMU-2.svs level 0 tile
+svs/svs_010234.jpg	56a2b8d37347018ef3a08f16b01de2a94d8c7e4acc051687f101455d5c8a0f68	2735	aperio/CMU-2.svs level 0 tile
+svs/svs_010287.jpg	d6520075d8d582a8036bccc9391720632173f2fcb0ced22d0f502d3fa7f597a0	30244	aperio/CMU-2.svs level 0 tile
+svs/svs_010379.jpg	42dcc1be8bd5711a54b84ef9c8ecff246ba5f69a8281e8db5c04c56a94786287	2643	aperio/CMU-2.svs level 0 tile
+svs/svs_010445.jpg	69a46d2429d1ece36adf66df15dde7b0f52c15ecbd93d190caf851f64ce0f3b2	21104	aperio/CMU-2.svs level 0 tile
+svs/svs_010520.jpg	ab94f579c44b324fc7e912d6f791315cb28cfb7d2b9b0eab8bc17d8777181e78	2978	aperio/CMU-2.svs level 0 tile
+svs/svs_010596.jpg	dc7547fac681f77badf48fa4fb4c8dd79371c84992ea9ecb6265a51b286ba7f7	26919	aperio/CMU-2.svs level 0 tile
+svs/svs_010625.jpg	aa6c45e417a52e4cc7b3881347370e97edc2ea8f8696c44dd16e66e20b3a7ec4	5056	aperio/CMU-2.svs level 0 tile
+svs/svs_010666.jpg	745f6b59e748c8236318d68d779760c82f96eb2643124ab49f7105d51e78c76c	2940	aperio/CMU-2.svs level 0 tile
+svs/svs_010717.jpg	bd11d966f9dd4e5c207dee7b6ae67b43e08d47c92646dfcd62a2daa917d6bef9	31728	aperio/CMU-2.svs level 0 tile
+svs/svs_010728.jpg	c97e5e773645920253319fc4573d9af1dfc40d6296b36d40e911a6f12a5800c6	11766	aperio/CMU-2.svs level 0 tile
+svs/svs_010735.jpg	6ecf07e9eb940d9807ad5499f68cf2cff377d501005a46f118927821de01f303	19111	aperio/CMU-2.svs level 0 tile
+svs/svs_010756.jpg	4304505a561cc8f584c9ffb5dc806ebd215c19caa3ca36b354ddacba0fdb0979	18614	aperio/CMU-2.svs level 0 tile
+svs/svs_010810.jpg	5c9d0ae5a80237439ad03be8bdd4c8df6d42b3e8d2a50c011f51547d130eae6d	2849	aperio/CMU-2.svs level 0 tile
+svs/svs_010916.jpg	dd34dc8387fd124d0d5d148b56de0ba0d91307c1def93d2858d1b70bc364ba0d	27889	aperio/CMU-2.svs level 0 tile
+svs/svs_011410.jpg	5dcd9ae256cc1d96dc86abe8a91272dcbefd747ab2ad1de715860155f17df0f4	2824	aperio/CMU-2.svs level 0 tile
+svs/svs_011425.jpg	e84d4e8ea237543bf490e40c3729961d3d195d74c4d4753032444f700d3896fb	2677	aperio/CMU-2.svs level 0 tile
+svs/svs_011531.jpg	b42570ca2b39b6c5fe05174065b88e702972d384776bdb88f7f01e8176a12844	23400	aperio/CMU-2.svs level 0 tile
+svs/svs_011655.jpg	9a78eb5b44187f004cf0e2ca133ad22254f21585569024d45cf7fb5eab61beca	13077	aperio/CMU-2.svs level 0 tile
+svs/svs_011664.jpg	97bd6395d628cc7b8dd7efa77d36061c85561f23129fed46bbddcc6bec58c06a	13033	aperio/CMU-2.svs level 0 tile
+svs/svs_011722.jpg	e3689aa6d3b1d8a8e7022fbcd99492142a7c9e95b55f6192a500693489d7680e	2667	aperio/CMU-2.svs level 0 tile
+svs/svs_011762.jpg	2e5dafaa43524d338b1317dbf86715503aa89d8a76312085a03846d7e30dfc18	2945	aperio/CMU-2.svs level 0 tile
+svs/svs_011823.jpg	ea73ccb5244223c33b3994389ddc111a05b9ad6f661f32ae77b2ef15d2dc6b60	25846	aperio/CMU-2.svs level 0 tile
+svs/svs_011904.jpg	e0168d4002f3fdf517bbec19f9f50f2743ef12073115861ca832c8e690726585	2732	aperio/CMU-2.svs level 0 tile
+svs/svs_011916.jpg	32b99bad2ad258632f032f689f6d9db6acb87f7f49403610fe95ecc8a62704d7	2698	aperio/CMU-2.svs level 0 tile
+svs/svs_011923.jpg	baf3573b2e21ee6d0a694c2019913cc8a2f4ee35e76fc636c0f09b2cf15bcbb4	2755	aperio/CMU-2.svs level 0 tile
+svs/svs_012079.jpg	a66c840ad878762705b8042a53c9901a126db066945f14bb75b42bd4c036ea9d	2694	aperio/CMU-2.svs level 0 tile
+svs/svs_012114.jpg	f209a6f437c23c4cd75adce3aeffcebf740d6c3fd7f6649adc16662f4e5bc722	28134	aperio/CMU-2.svs level 0 tile
+svs/svs_012178.jpg	4e03fd4371cdc750cfdafa246f8fdb9780f8f7b5809ec0677e9b55905120d075	2928	aperio/CMU-2.svs level 0 tile
+svs/svs_012242.jpg	a9b2519faabb426124db67cc575ed395dbe72c9aaf8a6cb0e9bbd1a54b6ad0ab	15730	aperio/CMU-2.svs level 0 tile
+svs/svs_012317.jpg	a16393c7bade55276cfb608dc7beee3373626ec430313904df8103aa515dcf55	2636	aperio/CMU-2.svs level 0 tile
+svs/svs_012433.jpg	c5ddb88cb54a432497cf6984ac1de21a97068d1ae56d4ebc09b4f967d19d75e6	27382	aperio/CMU-2.svs level 0 tile
+svs/svs_012449.jpg	4f989667ec44b31e76a7baffec13bff6cbf3775279e051be698b52fec11576be	9844	aperio/CMU-2.svs level 0 tile
+svs/svs_012691.jpg	ee185561bc8b315dc3d36c7bd62954cf6ae9496153515cfd3167a8aad89fd2f1	4031	aperio/CMU-2.svs level 0 tile
+svs/svs_012774.jpg	b0773e8d0887f5530b281c0a097bd6645173665eb7d338f94c5105ebb3753b7c	2712	aperio/CMU-2.svs level 0 tile
+svs/svs_012783.jpg	4124d9c42220da7a681947684e6c2d91aa1eaa540288c5d24311cc1e45409810	2776	aperio/CMU-2.svs level 0 tile
+svs/svs_013166.jpg	3231af4de54af00306e5d0158b038f45e9a88cad4cf54a886240d4f5d2f46d9a	2759	aperio/CMU-2.svs level 0 tile
+svs/svs_013211.jpg	fc9662ceb01df20cd7b095b53729435ba884ce31531aa9a1efd81f565a10e066	23640	aperio/CMU-2.svs level 0 tile
+svs/svs_013231.jpg	60262f7be4c4b396c174ce3303743e67043d08823333c7875136fc65bfe30678	2633	aperio/CMU-2.svs level 0 tile
+svs/svs_013320.jpg	84449136fbd9f724cc30af13833756c6dff9334c99801138b1610f38114d9484	25737	aperio/CMU-2.svs level 0 tile
+svs/svs_013481.jpg	e6a8fcff4cb41034212bf34c10520cbedde1c9e4d236099a1ad30e1b3fd16788	17296	aperio/CMU-2.svs level 0 tile
+svs/svs_013517.jpg	efd1aba26a61a05e47d197d7951d18fce92fd1867451a92375bf9a772d3b0590	32427	aperio/CMU-2.svs level 0 tile
+svs/svs_013587.jpg	409e821b794e43f44e45763d68b4dcd6e58964cf8bbd24a2b95d3e941c02a198	2681	aperio/CMU-2.svs level 0 tile
+svs/svs_013662.jpg	dd941f9a1372cdbf062ee0e6b750226b3c0fe7a5391b703648a708587d57475d	13637	aperio/CMU-2.svs level 0 tile
+svs/svs_013667.jpg	8f983ae84ce2997ce967b3e21be3dda94e011107ace74b07fbdab24709d88afc	14562	aperio/CMU-2.svs level 0 tile
+svs/svs_013997.jpg	2798e54112eebbba3da0cd98fab5c2b469b3e51234bb6ce5c9e133e3c7dfb343	28875	aperio/CMU-2.svs level 0 tile
+svs/svs_014016.jpg	a2306e82b176fac92f94f35b334e755ed6a361cb09f418f03b3432bb8c986afe	2918	aperio/CMU-2.svs level 0 tile
+svs/svs_014113.jpg	9556658852d857e22e97053786037fc5fcfd9435a748c60f7ac88ac464ad4096	17027	aperio/CMU-2.svs level 0 tile
+svs/svs_014180.jpg	186b3e50d0953a719f77e75c0c32d185525ca2c12cbc2f9cd2df5f6a88493366	2820	aperio/CMU-2.svs level 0 tile
+svs/svs_014187.jpg	69d0bbd7dc22f617efeba040e5a01436bebe9e154d1a16c983530d578353bcec	2737	aperio/CMU-2.svs level 0 tile
+svs/svs_014394.jpg	7bafb0c9d6743226a5d8023a6d0016e16ad8489944324bbfb4ff9b422e320a89	23334	aperio/CMU-2.svs level 0 tile
+svs/svs_014421.jpg	41b73d01fed85fd0207c5ee6c224c277a2da31e820726734d8810705c47db774	25631	aperio/CMU-2.svs level 0 tile
+svs/svs_014556.jpg	868721526aed9c237606805b3dd135908c2fc1b6786f4bf5e4a508101b94eee7	13498	aperio/CMU-2.svs level 0 tile
+svs/svs_014766.jpg	54e4ecba60f592ff19341424d62b22a28f2c66db209f1f80bc9b103cdbe5d6c7	2643	aperio/CMU-2.svs level 0 tile
+svs/svs_015015.jpg	ea0360502f25b72706cdd4e548e44b9b909f941433a3f3b20fb09808273a92f9	23971	aperio/CMU-2.svs level 0 tile
+svs/svs_015115.jpg	9c9a12236d7f646583ee8bb9d592f8d47573f70e8e0d985320a7f1368239d0ac	2734	aperio/CMU-2.svs level 0 tile
+svs/svs_015220.jpg	e876164c9ccaf5eff4bc0c1cf2e1813d1e7248b3737ada9de212b9d21d2f7c03	28389	aperio/CMU-2.svs level 0 tile
+svs/svs_015224.jpg	9281e5fd5c0bad38523c9ca49e641794dd0e8c5b7ba64bf69c6d3d0321e5f0cc	4560	aperio/CMU-2.svs level 0 tile
+svs/svs_015245.jpg	85520726e55d1d9e8372820f882768973195b511ea2e1ebd00fa3eb4378a7466	2865	aperio/CMU-2.svs level 0 tile
+svs/svs_015285.jpg	46301f74795652d0e5771ea2dbe108febb31b8566ba1caa2e2d6e2ccfc00b29f	2642	aperio/CMU-2.svs level 0 tile
+svs/svs_015447.jpg	1deec073a087a4ffada44427d713ea2cbf8855a5e1f12c67374af704bf5aa06d	30648	aperio/CMU-2.svs level 0 tile
+svs/svs_015817.jpg	bca9f23975a7fcdedc67553fd67a02ef44b5f8d3157b9af92064824bf75fad1f	25739	aperio/CMU-2.svs level 0 tile
+svs/svs_015839.jpg	cba2077c4e3d605d63383eb83b2cd7ba23730ee4ec19cda5b0f6b2da5c51725d	2673	aperio/CMU-2.svs level 0 tile
+svs/svs_015942.jpg	032dd741b0fdf9f27c57fc228e8897a065c8e347388c484f66790bdf010dab04	30766	aperio/CMU-2.svs level 0 tile
+svs/svs_016314.jpg	8243477efad75746a45eef0830766bf0143beb4d06a60e0297a7169acc866cf1	2949	aperio/CMU-2.svs level 0 tile
+svs/svs_016890.jpg	ba7ce57e1ff696b0cb71a12c10537e4b4a3a5b83cd60a96397896d35be135dba	34699	aperio/CMU-2.svs level 0 tile
+svs/svs_016983.jpg	ca6edc5dfeb56a9ffe11d1224f88d5bda00c83092bd531eeb3fc700698b5c0c6	20059	aperio/CMU-2.svs level 0 tile
+svs/svs_017035.jpg	95594ea77d2d127190baf37197bc41cedde31d8e9d376a2110093f0298e9f922	28905	aperio/CMU-2.svs level 0 tile
+svs/svs_017110.jpg	70b908f0dd81d8182c137c8a4b84819a6930318e66f8600d8f1bd3c62bd0e6bf	2683	aperio/CMU-2.svs level 0 tile
+svs/svs_017319.jpg	952d0917783e3ce7cc1093bca01075e69fabf2b5843dd3a418bc42d6e633d404	16007	aperio/CMU-2.svs level 0 tile
+svs/svs_017323.jpg	da7b2a39f5f2596daf5b6356d0f01d98d63663778de83ad77bf9a83c35b110fe	2659	aperio/CMU-2.svs level 0 tile
+svs/svs_017375.jpg	5101e84940ffea8f027055e68e29596763796bf1c411dae77db8d93df92c8ee4	2660	aperio/CMU-2.svs level 0 tile
+svs/svs_017383.jpg	e597ddb8a877566f8aacaf968f2c6a33015184fc4efe02adad62e246e9ab31d9	2751	aperio/CMU-2.svs level 0 tile
+svs/svs_017710.jpg	5fec5b078d0b34822dcf0a7ea061d5d90491082b4208a361a39afb1de45cb43d	2665	aperio/CMU-2.svs level 0 tile
+svs/svs_017866.jpg	90044e3a707b5d5c415e940783230b0544d4740968bdea8428a3786975eba646	2650	aperio/CMU-2.svs level 0 tile
+svs/svs_018017.jpg	cbba5503657dc3469962db10623096197021b6029d69df8e8f9d2732e19f5567	2648	aperio/CMU-2.svs level 0 tile
+svs/svs_018194.jpg	a886a198d62ab2465fd96e55b9779ba1eea591f979642e580d7227ae8756ba77	15392	aperio/CMU-2.svs level 0 tile
+svs/svs_018619.jpg	5d497c1685deab0d565c9ffa7c9613259dea9b508306c52cbec93b0f89061d20	2637	aperio/CMU-2.svs level 0 tile
+svs/svs_018780.jpg	63a4579e4e5e56ba5d8c0c7b3afe57cc73092209e991e8b79319c31eb4dd560d	2919	aperio/CMU-2.svs level 0 tile
+svs/svs_018893.jpg	a687b04085b3f8f0d48a48ba00a9d594f5823cbc516d45e4790ecbfe7905757b	2751	aperio/CMU-2.svs level 0 tile
+svs/svs_019156.jpg	eb814a7d9bea7071ba93e93216f99a38918fe1b206be46de044cb45ee0496e2c	29091	aperio/CMU-2.svs level 0 tile
+svs/svs_019560.jpg	2a3126c722f111621900b6cb899d4c7dec9327c13f65ee9625120b68a24283d5	27885	aperio/CMU-2.svs level 0 tile
+svs/svs_019571.jpg	a257875652627229e99cf8a94d87f1a4b6cee13347ea1ea889f77431bbf6faf4	28491	aperio/CMU-2.svs level 0 tile
+svs/svs_019670.jpg	b38cb38b639cd00cbdde437f271c38695b52bbf1103e0ab99d431b5bde863f99	2700	aperio/CMU-2.svs level 0 tile
+svs/svs_019716.jpg	8a9218ccdeeed03531f5eba9d65d9e9f88db688238fb6a933d53c26ff79636aa	2713	aperio/CMU-2.svs level 0 tile
+svs/svs_019747.jpg	7679228147ce8b1072fbb66f337a3add9c5bb68f79bfa99e0a195cb0d53444eb	26265	aperio/CMU-2.svs level 0 tile
+svs/svs_020087.jpg	0f5ca3a5b1840757fbcb6ce68a68de7b16498e23c252b7343b97b30baff5f50f	27412	aperio/CMU-2.svs level 0 tile
+svs/svs_020136.jpg	23f004ec6cc3e56bcec278fd625980d0176d6a1194e6158fab2df1a143d3dbbe	2680	aperio/CMU-2.svs level 0 tile
+svs/svs_020240.jpg	67d8b1e102a073d08bf396dfddde8c488af3c3c687d6fd8a0b01f620a7b4dfc2	19251	aperio/CMU-2.svs level 0 tile
+svs/svs_020437.jpg	3e1bc9b89a71fd19f4674bcd4809cd895277914ea606f0ffcc7c8b3529978a11	2704	aperio/CMU-2.svs level 0 tile
+svs/svs_020527.jpg	74c9d77497d9bd40d35c908661fa0cfd4364ac39ff2cfb9056258f9f89569fbb	25836	aperio/CMU-2.svs level 0 tile
+svs/svs_020663.jpg	7c556f554c9a59bacb4c6e4416be624a8dc62858ce382c982583f80ef995aea5	30751	aperio/CMU-2.svs level 0 tile
+svs/svs_020906.jpg	646cbe9003b449968395c05369cf13dcfbc5b7b02f94f48cf77b8a5daf6d660d	2902	aperio/CMU-2.svs level 0 tile
+svs/svs_020921.jpg	82cb2021e9b7aac66e7aeae67ce2896ef82236646ad172667e597668217aedfe	2978	aperio/CMU-2.svs level 0 tile
+svs/svs_020928.jpg	b7f4ecf072a13f6307ffeb6ff9cf26c686a8e9629edccd0b0afe7117b4815a3a	2783	aperio/CMU-2.svs level 0 tile
+svs/svs_021105.jpg	f816fc0d2073ea31eac86652a8aaaee580be591016158c1a22ce549a41a0c2e7	28542	aperio/CMU-2.svs level 0 tile
+svs/svs_021217.jpg	7e58a7a261482a244b4a168c33bd4fe34f56e21ed2a7ecf27013cb517f9012c6	2972	aperio/CMU-2.svs level 0 tile
+svs/svs_021296.jpg	e88754f9768ddddf25b59990fa7d4989d7c915fe6e31e26ea4106095b489f8bf	24481	aperio/CMU-2.svs level 0 tile
+svs/svs_021322.jpg	136f82f0f148318cf8a8aae8bc4527063377a1e49b5990f94224aa740ef21a99	27704	aperio/CMU-2.svs level 0 tile
+svs/svs_021349.jpg	a35095668fc3ddc10233aedec65bccac28d7d0b04b340f1a529340be2f7cea7d	2821	aperio/CMU-2.svs level 0 tile
+svs/svs_021595.jpg	363b3b4cc2f44caedb6711aac5a573c2d25a4e0f9a7d1901b4e0fb89c18de2a2	29109	aperio/CMU-2.svs level 0 tile
+svs/svs_021619.jpg	52ec3633894b78ca12f7f3fcd771f969defd441f1c62c60c08f05801c6d574b1	22256	aperio/CMU-2.svs level 0 tile
+svs/svs_021645.jpg	06229fd942151c67bf0c3697c938aa184b7a62086c8410d925792b6ad8ea88ab	2735	aperio/CMU-2.svs level 0 tile
+svs/svs_021657.jpg	30d107aa7c30d849d25e8ae1dd61591ab9bbc138b77477b1861ea05013b1822c	2665	aperio/CMU-2.svs level 0 tile
+svs/svs_021812.jpg	8813605e2bd2381ed23ef46641d6f858be86e815bc20cad96e7276ab96f856b0	2935	aperio/CMU-2.svs level 0 tile
+svs/svs_021990.jpg	21af977780ef47642a5c5dd5bd9c1de0c840d0a502c66c91176f6e1407bf41ff	26260	aperio/CMU-2.svs level 0 tile
+svs/svs_022250.jpg	91c5a9b0ccdbdbfde582f0ce831e76b000a2fa2b6712ec95471cc05e82b5702b	2713	aperio/CMU-2.svs level 0 tile
+svs/svs_022349.jpg	17eb7279ac1d48a9e4af81a6285687efda245f88731beaff38a7a6dc226b7e2c	34951	aperio/CMU-2.svs level 0 tile
+svs/svs_022384.jpg	cba659b861ef85edece11720f3958018f1d13c0f37690fb704e9c11d9c0ff587	2649	aperio/CMU-2.svs level 0 tile
+svs/svs_022411.jpg	b07f2b7bd222351c1e50ed2b3f866bd3cbcf0fe2e39ef4873bd3b222bf29ab9e	2877	aperio/CMU-2.svs level 0 tile
+svs/svs_022614.jpg	8291bcb064ebc5c8e7501bd3199c65174b0b6ecfbfc859ceb4b86c14497f66ef	29508	aperio/CMU-2.svs level 0 tile
+svs/svs_022880.jpg	1362154703be1d2d68cd4068fa4c3ce1401c2479270fd8ac4fb3be4ca6174215	2669	aperio/CMU-2.svs level 0 tile
+svs/svs_022919.jpg	306fea31c1af5b1a8472ecfc888832de2f0565aa68fb4a1622ac788409057279	30221	aperio/CMU-2.svs level 0 tile
+svs/svs_023168.jpg	0f25cef29f54eb18f5b52da3d9e79be8bac36246d6d0960f08fb550a1d22b235	2634	aperio/CMU-2.svs level 0 tile
+svs/svs_023258.jpg	0dd044fdcd2d8c618354bee111ee439e89e5be8c6aeb0a01a6971f831c44cb5e	22190	aperio/CMU-2.svs level 0 tile
+svs/svs_023520.jpg	6ad326209ad7c33fc47764e31952a9edb0e8d372b6b4894fa36587ec883829d1	22048	aperio/CMU-2.svs level 0 tile
+svs/svs_023852.jpg	c2373e9fcde0c8f3e7d4dbe0b95ef7b713d7f61583133d600484ebaf6b5b8934	20299	aperio/CMU-2.svs level 0 tile
+svs/svs_023873.jpg	b84114adc48f89d0323195403bac2ce19580cc3816d7a1b98be0de9ff30eda16	16560	aperio/CMU-2.svs level 0 tile
+svs/svs_024101.jpg	2c43218e5b034fd1c7be6502cdcfa8ae614781e303ad8f6fb206cb38126c38df	2746	aperio/CMU-2.svs level 0 tile
+svs/svs_024143.jpg	160078e632aa784538400a68be6b45b30873d7754420addce7204b7917d826f7	28998	aperio/CMU-2.svs level 0 tile
+svs/svs_024144.jpg	b98240f3c1551ccc4f79c5da746de6771a7c63eaf407c600b9a82db9f2671e75	16420	aperio/CMU-2.svs level 0 tile
+svs/svs_024162.jpg	41dbf58371a157dfe66a40e970de2ec3d50df0ebdcb172d57254813755f4b672	15939	aperio/CMU-2.svs level 0 tile
+svs/svs_024328.jpg	1dc63afe6d388e230507d5529732d6059d920da2d385caa36107ea74014859f3	21990	aperio/CMU-2.svs level 0 tile
+svs/svs_024363.jpg	7538019e5290ef0559baddf012e32e722d2f648f85d86bd6fb377c9ec6722ec0	14031	aperio/CMU-2.svs level 0 tile
+svs/svs_024439.jpg	38193a0462fd4d26b44f6caf4c7bc1d3de24058d84a8b01acae027d45a1309ce	20696	aperio/CMU-2.svs level 0 tile
+svs/svs_024449.jpg	e441055d94546e488b74b08226e8154e177c0f70fae15ed46a5873430721d810	20680	aperio/CMU-2.svs level 0 tile
+svs/svs_024576.jpg	90da5aca2a0967689a51707515f12143f2f108a70680cdcc7c066ee2a862ace7	3008	aperio/CMU-2.svs level 0 tile
+svs/svs_024885.jpg	ddbc949a7eddb8c7fbd41557725f4c4b9197af8b24f7edda2922074bad45a496	2984	aperio/CMU-2.svs level 0 tile
+svs/svs_025113.jpg	795ab24af74f0a1fed7fc1679800ee768038a814aa4df45f4e2b778b323b66f1	26197	aperio/CMU-2.svs level 0 tile
+svs/svs_025297.jpg	5d605befa148bb500de01b946fd9ac2a14c550a49e89e18da6b325f70ad4e71b	2704	aperio/CMU-2.svs level 0 tile
+svs/svs_025434.jpg	a43054c0c9b5d5f6d5143465208ddddd2d0f015b7ff25652ccec8207687d0660	2820	aperio/CMU-2.svs level 0 tile
+svs/svs_025446.jpg	67ec1710b9140726c9fd0f6a60f233c44cf2f417c0ba11e48b56e43f8dfa7d0b	2737	aperio/CMU-2.svs level 0 tile
+svs/svs_025456.jpg	fb11fc6697359ebc9971c97e2c7e46ec515a830900f326516e5a9d11e506269c	2908	aperio/CMU-2.svs level 0 tile
+svs/svs_025524.jpg	165bcb2746ab4ac2f4b36637958d727af7390e0c0cfbaa820090d6e2b349318e	27591	aperio/CMU-2.svs level 0 tile
+svs/svs_025699.jpg	0e9a1f2968fa6f5a9d4bda8f7a587cfe97a32b29fca272bd957c125a485c73e8	33585	aperio/CMU-2.svs level 0 tile
+svs/svs_025871.jpg	8f8571165fc875c4c693929b97b73fed85aa3283afe1c0f196a2a47be044b9dd	26364	aperio/CMU-2.svs level 0 tile
+svs/svs_026014.jpg	9ea22ba9dba4be29ac1dae8914bf3221ed57997d7335c89e990171ebc9051649	30942	aperio/CMU-2.svs level 0 tile
+svs/svs_026331.jpg	351f706019df8928a48684a39206585390a152b1d1a35e9d9aa8bbb08096a430	19866	aperio/CMU-2.svs level 0 tile
+svs/svs_026616.jpg	d120d8bf9804435031f38313f931d65df2dbff030f158e642f3ace9aa53f7312	38409	aperio/CMU-2.svs level 0 tile
+svs/svs_026878.jpg	5eca20adefcb7f11d659c7c247ed792c46480735c4335788df6b57ed7f3c7564	17606	aperio/CMU-2.svs level 0 tile
+svs/svs_027008.jpg	294dc913b0d9b336c20116488a90063d777c0dbcd04328163c725459e5262b8c	2887	aperio/CMU-2.svs level 0 tile
+svs/svs_027082.jpg	2a491789a955048e363e3aa015dfbae3690981799cd69c84d14f7731937917d6	22015	aperio/CMU-2.svs level 0 tile
+svs/svs_027166.jpg	cfd5845d42e688a7a00456aaee9a1f5b7e049d1ab1808d9cedf48739357d4ce8	2710	aperio/CMU-2.svs level 0 tile
+svs/svs_027170.jpg	79b68d05c8329d243c0b7c297d2d6592645ae200f1dbce94a45bd1766a07c52f	2711	aperio/CMU-2.svs level 0 tile
+svs/svs_027228.jpg	d6a2f2f8a7ac00ce2866ebd8a406e30a37781c37ce0d1810fde73311aedce3fc	16183	aperio/CMU-2.svs level 0 tile
+svs/svs_027303.jpg	1d6051d37012d07a22e5914e8df932a6f9568ff7ea621c490f896231448010f8	3165	aperio/CMU-2.svs level 0 tile
+svs/svs_027310.jpg	45261d3aee6369fccc3df81ac68d814e0540b6075b758db0ce707fe4e0c4750d	2839	aperio/CMU-2.svs level 0 tile
+svs/svs_027363.jpg	d98b7ed435f09072bedc90c0f710915b79138b008bcf4d0895f3a75ded8f17d6	22460	aperio/CMU-2.svs level 0 tile
+svs/svs_027476.jpg	49d2d4682a555a4ccdbc0cc215e7b6f233c701af1424f478b29c6e83688b1c82	2641	aperio/CMU-2.svs level 0 tile
+svs/svs_027579.jpg	6391371d9790015d0272f31ae4b2b0aa0ed514d3f822a5ac7dcb41ba99cf88b4	2741	aperio/CMU-2.svs level 0 tile
+svs/svs_027745.jpg	3bca58c747ff8af8776583c28e8ea07ab4ea7190e13e673bbba4545292d08966	2649	aperio/CMU-2.svs level 0 tile
+svs/svs_027806.jpg	d7be2ef86136fa05151083f1ba4f9aa6dcb062d13b4aceaffc029862c6a6d5b4	9645	aperio/CMU-2.svs level 0 tile
+svs/svs_027975.jpg	0fdc67f46985446a2afe76ae4e781430d46fcce935c29dc61130780e8ebc10bb	25771	aperio/CMU-2.svs level 0 tile
+svs/svs_028372.jpg	0a602f6f1d8ff18aa1b559d86bae9a072e130a2753c37a00ed36eaa8d5daabae	2792	aperio/CMU-2.svs level 0 tile
+svs/svs_028421.jpg	6737294cd9a750a93c44606cb17b4280aab8246e6ff429d842735fbb66dbdf1f	32544	aperio/CMU-2.svs level 0 tile
+svs/svs_028588.jpg	5fb51d4902f659f0f92c4895b53fdf08582a2bcf39de738a4a93a601774fb90f	23964	aperio/CMU-2.svs level 0 tile
+svs/svs_028681.jpg	eeceefd822a7d925223c4c69aa1cb8f5bff511dd3b43181f80090f731ab14b11	2645	aperio/CMU-2.svs level 0 tile
+svs/svs_028810.jpg	76f4f47d3aa256d5d7de8554b63b976394834fe1c4f7c8a05449c0e00599b45f	3013	aperio/CMU-2.svs level 0 tile
+svs/svs_029103.jpg	b7604d9ebf8d50202db3724eff0ef9f73ecc9acfbe5c90899b728e347f341704	2873	aperio/CMU-2.svs level 0 tile
+svs/svs_029170.jpg	9ce945316445aef8b1e98a5cec1288101ce8393069402fbd5757ac794a9c4fc5	2894	aperio/CMU-2.svs level 0 tile
+svs/svs_029200.jpg	84d338ae056d634e2b43138a651420838c391ec8e52286ddbf38270132e26145	34974	aperio/CMU-2.svs level 0 tile
+svs/svs_029436.jpg	7409852f7ec1e20986872e97fc08819c8afe12ea185a54832eb8a9b52eda40ad	2789	aperio/CMU-2.svs level 0 tile
+svs/svs_029848.jpg	1759fddbfbaf134e3a7b5c0994430d17b003267ab955df777f58a3868298801b	30984	aperio/CMU-2.svs level 0 tile
+svs/svs_029981.jpg	bd4c0507f199784d792467d6d8bfe723f99cda43e8932a2a80f9561844b3fb12	2686	aperio/CMU-2.svs level 0 tile
+svs/svs_030070.jpg	d3c3ddb4cd58c4bb0d23e8062d05583c7df36b9f11ad4e3754bf3204a52df833	2679	aperio/CMU-2.svs level 0 tile
+svs/svs_030175.jpg	26fb569705f822ff1384494131f7a0e85913afd1a7c879758db614eacfca0c26	2878	aperio/CMU-2.svs level 0 tile
+svs/svs_030179.jpg	1508a4a6638df6fd962740a0436de6bcab05f1ca59e1c0bfb2088d281b422e3a	2831	aperio/CMU-2.svs level 0 tile
+svs/svs_030203.jpg	f7c503f94e6eb187d9d4d1ac166dfdb506e377bc00eff2a4c8ce7c70ea78c720	2747	aperio/CMU-2.svs level 0 tile
+svs/svs_030742.jpg	c305846a859d3ac92508e0577c1e909468304cc164d336eb33530e7618862375	16515	aperio/CMU-2.svs level 0 tile
+svs/svs_030817.jpg	98cc4f5f1b0d509ccd949e370e9a3e95f811a75c95ca2a8bf116928a99c12f22	2649	aperio/CMU-2.svs level 0 tile
+svs/svs_030904.jpg	a77fb2dfb8687362f642fc31133cae68dcf6b1f51b2507266b94378539dbc85e	2776	aperio/CMU-2.svs level 0 tile
+svs/svs_031483.jpg	d9ab22e2878b6cf1cc36cd2f4c95d0feca15000b1306f92802bfc1d3bd4f214a	2763	aperio/CMU-2.svs level 0 tile
+svs/svs_031508.jpg	0ad43f6b7c0fef8f0f859c84b64eb3353e19cc96d8b6728826a866f08db446ff	2902	aperio/CMU-2.svs level 0 tile
+svs/svs_031761.jpg	de7236ecdd71aef9e75d950a760dc770b90457d64861a7f2e01f7c8f2b8a27d7	2693	aperio/CMU-2.svs level 0 tile
+svs/svs_031861.jpg	aa2823288d8ecae1d0ee84c67f24b16e9a5a966dd543d044fbd4686af3903465	2922	aperio/CMU-2.svs level 0 tile
+svs/svs_032147.jpg	8e55f81a5a2a555444733a288f7451f0e0ae5417b1298d91c046f18f31255c04	2989	aperio/CMU-2.svs level 0 tile
+svs/svs_032230.jpg	125bb91c7da6628628280b5b4da08423b50451bbdce599ba6a4c1438fbbf42b3	2920	aperio/CMU-2.svs level 0 tile
+svs/svs_032276.jpg	3ea6c9d9eb86fa679e86646e89b86f71c3e9a43d749596d9b1b0bd20aa375816	10550	aperio/CMU-2.svs level 0 tile
+svs/svs_032433.jpg	882788e2c09b95913c1b7abd64f78a119892f4d45a872bf47bfb56c078def5bd	2920	aperio/CMU-2.svs level 0 tile
+svs/svs_032510.jpg	ebc75f0cb8d66ca34a893394d7185929f6963d55810dde3271f7faf7ecb2b235	2653	aperio/CMU-2.svs level 0 tile
+svs/svs_032615.jpg	5447ac6ef75891220c5dbf9aa8033d135dd3805d450f9c8c5948f1d184ab809b	2903	aperio/CMU-2.svs level 0 tile
+svs/svs_032717.jpg	f7bcc4191d32e0c41faf49e18566311d53073c4655bba74d76a49e734f9d98e8	2954	aperio/CMU-2.svs level 0 tile
+svs/svs_032719.jpg	a3df9232196ee1d7ecd42169ec392a8b68afb266874aaa92343b143308a11b2f	2964	aperio/CMU-2.svs level 0 tile
+svs/svs_033025.jpg	f50ff4d9abd07f9abdd73a618d6cc8eec30edbd4265af08878bf8e1c88fd0601	2984	aperio/CMU-2.svs level 0 tile
+svs/svs_033043.jpg	b813442d1c4fa2f5b48e0d05ba620ee46364161adf2198346a0b43d532433d09	2912	aperio/CMU-2.svs level 0 tile
+svs/svs_033106.jpg	00fcc9f7ac8523ed27665f833482a636cf1d685f698f65aae4d41c89913d1818	2716	aperio/CMU-2.svs level 0 tile
+svs/svs_033444.jpg	0d556a18d33d1c1568cc2a4c2dd14eaf3f58163e78d696c3ff25ca2a4588cf59	2795	aperio/CMU-2.svs level 0 tile
+svs/svs_033469.jpg	e279e69dfe6da719a85005004b8892e4b176f732dae2efd54d7b84258aabfe70	12007	aperio/CMU-2.svs level 0 tile
+svs/svs_033588.jpg	7ce88c566da7b2adbc5ca3f678995ad5759b1c0fb340b70568c8c46af3719cb0	2706	aperio/CMU-2.svs level 0 tile
+svs/svs_033633.jpg	48d8578e5e2636e7241c44f3edf6dc1e336b4e5d76d0b52ed938d34f5445254d	3002	aperio/CMU-2.svs level 0 tile
+svs/svs_033685.jpg	8943d9202d43c8f0207d7b5f8b675a1e5e1aad43b8a8cd8079f2ae87d5e78e02	3096	aperio/CMU-2.svs level 0 tile
+svs/svs_033861.jpg	72f239e029686d848a5110efea29496b6f824cad24d54972016b38bc9534ad35	2685	aperio/CMU-2.svs level 0 tile
+svs/svs_033963.jpg	40b69239115efd0c5f6006ab017933f898e79758d6aea2e131d3ddc4e985c6ac	2944	aperio/CMU-2.svs level 0 tile
+svs/svs_033965.jpg	6570eab52d399439bae472dc44a02189c11b3881b42d7e7232a6cd630ce00689	2826	aperio/CMU-2.svs level 0 tile
+svs/svs_034053.jpg	23ae0611c3b65266e6e6affc34b7a6b8cedeca0308c080ac7ed340eb8b09dcec	2647	aperio/CMU-2.svs level 0 tile
+svs/svs_034078.jpg	6143d931f792d8e86c76ab6dc7aaa60e2b4fe646ea9a9cdef9acbc9d71d91988	2924	aperio/CMU-2.svs level 0 tile
+svs/svs_034314.jpg	e835997e1682d3710b009bb771a4351a754674200bc44a85b9691c4209cb90dc	2926	aperio/CMU-2.svs level 0 tile
+svs/svs_034340.jpg	de5f7ff103bdf73393d021530615eddeebb0ac59ad362c77678b1216e88ef03e	2823	aperio/CMU-2.svs level 0 tile
+svs/svs_034411.jpg	1d057a324cc4b77bbe7adf5b78a6c75f0293ea2d21121a4da061a51f79b17d82	2681	aperio/CMU-2.svs level 0 tile
+svs/svs_034577.jpg	ce19ef81936068f6800598da92fca53c7a30d42f4f769d4f7770178581ffa97c	2930	aperio/CMU-2.svs level 0 tile
+svs/svs_034797.jpg	ed9244bb66d05811c32d376123527414814d87de0024c18d1fb7b74f5a9eb20b	2716	aperio/CMU-2.svs level 0 tile
+svs/svs_034802.jpg	931e0054371facc5bd26b816527a6cab1d02f352b6d1cfbef119caadd8327114	2676	aperio/CMU-2.svs level 0 tile
+svs/svs_034840.jpg	bc97395457d309719e8cffd9099aa44d1746194b0158180f75ab8da27448ae09	3052	aperio/CMU-2.svs level 0 tile
+svs/svs_034888.jpg	7561115484eacdf1ddf3cbb7ad638d9b32d5544c44ac6dc86779bee4cf2831b7	2758	aperio/CMU-2.svs level 0 tile
+svs/svs_035120.jpg	1dafbf25f669aec1726e280f9f4bb740f30dae86f79989a99a1a0fc355ec7612	2840	aperio/CMU-2.svs level 0 tile
+svs/svs_035200.jpg	a13a6e1f6dc7c53b7e4ae3cda543d9b4afe4cbef6e93abca3e9eafe94d090f05	2740	aperio/CMU-2.svs level 0 tile
+svs/svs_035275.jpg	63e002baf164137f34825e87676c727344ceff39dc6b197ea30f198261736d0f	2965	aperio/CMU-2.svs level 0 tile
+svs/svs_035332.jpg	734779fa5de415248479a7d2506a546dbf8fa122955991af904475f551c0c2af	2674	aperio/CMU-2.svs level 0 tile
+svs/svs_035449.jpg	7009cfe45f555d17df11291162a3cd8673df7720667cc123915135afc0a798e6	2916	aperio/CMU-2.svs level 0 tile
+svs/svs_035604.jpg	b4ce71c4fce3a6da5bd96bbe5810548159ab90afc797bf1c1ff2cbcc0fc12a13	2891	aperio/CMU-2.svs level 0 tile
+svs/svs_036010.jpg	89960765ffc4078dcee48d60b20b38c2be8a285bfdb5ac8381d79823b854c9ec	2722	aperio/CMU-2.svs level 0 tile
+svs/svs_036032.jpg	2ed5ef17b3fa2d93296d98ff3bbe22792bb661a589c4c4c11910d1f78c6af3d3	2782	aperio/CMU-2.svs level 0 tile
+svs/svs_036120.jpg	559010d55c93cf487b3b70908585cb5f01a56f79f32c8e534a77fc4ca8df550e	2840	aperio/CMU-2.svs level 0 tile
+svs/svs_036255.jpg	011e5ce25fc0aef9ffabdec16bd459298b9517276cec5d6ca158ebfba941985c	2723	aperio/CMU-2.svs level 0 tile
+svs/svs_036286.jpg	5ab994373737d744a41d902056a03a6b9203098685923a2f953d28a877303b5e	2934	aperio/CMU-2.svs level 0 tile

@@ -1,0 +1,113 @@
+run	machine	corpus	decoder	tiles	mpix	ms_per_tile	mpx_per_s	x_vs_libjpeg_turbo	pixels	rounds	rounds_ms
+x86-64	m6a.2xlarge, AMD EPYC 7R13	svs	libjpeg-turbo-c	300	19.661	0.1982	330.6	0.993	identical	7	61.511,59.472,58.789,60.694,58.743,60.124,58.712
+x86-64	m6a.2xlarge, AMD EPYC 7R13	svs	bun-jpeg	300	19.661	0.105	623.9	1.874	identical	7	31.463,31.414,31.654,31.975,31.421,31.701,31.513
+x86-64	m6a.2xlarge, AMD EPYC 7R13	svs	lamelle-jpeg	300	19.661	0.0943	694.8	2.088	identical	7	28.48,28.296,28.038,29.032,28.376,28.104,28.194
+x86-64	m6a.2xlarge, AMD EPYC 7R13	svs	lamelle-jpeg-scalar	300	19.661	0.3819	171.6	0.516	identical	7	114.567,114.737,114.151,114.527,114.89,114.206,115.525
+x86-64	m6a.2xlarge, AMD EPYC 7R13	svs	libjpeg-turbo	300	19.661	0.1969	332.9	1.0	identical	7	59.068,58.913,59.678,59.536,60.6,58.787,58.795
+x86-64	m6a.2xlarge, AMD EPYC 7R13	svs	zune-jpeg	300	19.661	0.2135	306.9	0.922	227 of 300 differ, by up to 3 levels; 0 not decoded	7	65.341,64.031,64.062,63.947,64.502,66.193,64.034
+x86-64	m6a.2xlarge, AMD EPYC 7R13	svs	petunia-jpeg	300	19.661	0.1614	406.2	1.22	227 of 300 differ, by up to 3 levels; 0 not decoded	7	50.136,48.326,48.407,49.999,48.015,48.319,49.634
+x86-64	m6a.2xlarge, AMD EPYC 7R13	philips	libjpeg-turbo-c	100	26.214	0.3266	802.6	1.008	identical	7	32.431,32.984,32.756,32.409,32.662,32.989,32.62
+x86-64	m6a.2xlarge, AMD EPYC 7R13	philips	bun-jpeg	100	26.214	0.2415	1085.6	1.363	identical	7	24.355,24.17,24.022,24.233,24.129,24.075,24.148
+x86-64	m6a.2xlarge, AMD EPYC 7R13	philips	lamelle-jpeg	100	26.214	0.197	1330.3	1.67	identical	7	19.666,19.652,20.028,19.578,19.9,19.9,19.705
+x86-64	m6a.2xlarge, AMD EPYC 7R13	philips	lamelle-jpeg-scalar	100	26.214	1.0551	248.4	0.312	identical	7	105.229,105.512,104.927,105.077,105.937,105.764,106.138
+x86-64	m6a.2xlarge, AMD EPYC 7R13	philips	libjpeg-turbo	100	26.214	0.3291	796.6	1.0	identical	7	32.81,32.815,32.898,32.954,32.908,33.627,33.044
+x86-64	m6a.2xlarge, AMD EPYC 7R13	philips	zune-jpeg	100	26.214	0.3367	778.6	0.977	14 of 100 differ, by up to 4 levels; 0 not decoded	7	33.522,33.397,37.582,33.737,33.669,33.57,33.996
+x86-64	m6a.2xlarge, AMD EPYC 7R13	philips	petunia-jpeg	100	26.214	0.2899	904.1	1.135	14 of 100 differ, by up to 4 levels; 0 not decoded	7	29.101,28.905,28.994,28.973,29.006,29.371,28.927
+x86-64	m6a.2xlarge, AMD EPYC 7R13	ndpi	libjpeg-turbo-c	30	31.457	3.0904	339.3	1.004	identical	7	92.474,92.44,92.913,93.121,92.707,92.93,92.712
+x86-64	m6a.2xlarge, AMD EPYC 7R13	ndpi	bun-jpeg	30	31.457	1.6767	625.4	1.85	identical	7	50.482,50.424,50.302,50.136,50.235,50.651,50.252
+x86-64	m6a.2xlarge, AMD EPYC 7R13	ndpi	lamelle-jpeg	30	31.457	1.3986	749.7	2.218	identical	7	42.989,41.958,41.89,42.24,41.955,42.451,41.785
+x86-64	m6a.2xlarge, AMD EPYC 7R13	ndpi	lamelle-jpeg-scalar	30	31.457	5.5329	189.5	0.561	identical	7	165.986,165.394,166.183,172.052,165.576,165.786,167.65
+x86-64	m6a.2xlarge, AMD EPYC 7R13	ndpi	libjpeg-turbo	30	31.457	3.1025	338.0	1.0	identical	7	92.509,92.95,93.605,93.075,92.538,93.123,93.679
+x86-64	m6a.2xlarge, AMD EPYC 7R13	ndpi	zune-jpeg	30	31.457	3.4809	301.2	0.891	30 of 30 differ, by up to 3 levels; 0 not decoded	7	109.82,103.938,104.428,104.218,106.623,104.053,105.186
+x86-64	m6a.2xlarge, AMD EPYC 7R13	ndpi	petunia-jpeg	30	31.457	2.7906	375.8	1.112	30 of 30 differ, by up to 3 levels; 0 not decoded	7	83.997,83.231,83.754,82.918,83.139,84.263,83.718
+x86-64	m6a.2xlarge, AMD EPYC 7R13	bif	libjpeg-turbo-c	40	55.706	4.3521	320.0	0.985	identical	7	173.673,173.803,174.323,174.083,173.784,174.692,174.201
+x86-64	m6a.2xlarge, AMD EPYC 7R13	bif	bun-jpeg	40	55.706	2.4339	572.2	1.761	identical	7	96.847,97.268,97.356,97.794,97.272,97.459,97.431
+x86-64	m6a.2xlarge, AMD EPYC 7R13	bif	lamelle-jpeg	40	55.706	2.2069	631.0	1.942	identical	7	88.093,89.204,88.388,87.911,88.275,88.064,88.345
+x86-64	m6a.2xlarge, AMD EPYC 7R13	bif	lamelle-jpeg-scalar	40	55.706	7.2779	191.4	0.589	identical	7	290.954,291.057,300.333,291.115,291.169,289.905,291.119
+x86-64	m6a.2xlarge, AMD EPYC 7R13	bif	libjpeg-turbo	40	55.706	4.2867	324.9	1.0	identical	7	171.301,171.327,172.033,171.237,172.0,171.47,173.671
+x86-64	m6a.2xlarge, AMD EPYC 7R13	bif	zune-jpeg	40	55.706	5.2718	264.2	0.813	29 of 40 differ, by up to 4 levels; 0 not decoded	7	212.09,210.719,213.797,211.402,210.216,210.206,210.872
+x86-64	m6a.2xlarge, AMD EPYC 7R13	bif	petunia-jpeg	40	55.706	3.9869	349.3	1.075	29 of 40 differ, by up to 4 levels; 0 not decoded	7	160.669,159.476,163.307,158.312,159.224,158.803,165.394
+x86-64	m6a.2xlarge, AMD EPYC 7R13	rgb	libjpeg-turbo-c	400	45.875	0.2708	423.5	0.999	identical	7	108.329,108.33,108.218,108.599,108.119,109.161,108.861
+x86-64	m6a.2xlarge, AMD EPYC 7R13	rgb	bun-jpeg	400	45.875	0.1343	853.7	2.014	identical	7	53.782,53.752,53.639,53.659,53.737,53.584,54.354
+x86-64	m6a.2xlarge, AMD EPYC 7R13	rgb	lamelle-jpeg	400	45.875	0.1155	993.3	2.344	identical	7	45.932,46.325,46.832,45.886,46.696,45.71,46.185
+x86-64	m6a.2xlarge, AMD EPYC 7R13	rgb	lamelle-jpeg-scalar	400	45.875	0.259	442.9	1.045	identical	7	103.584,102.982,105.105,103.293,102.605,104.011,106.823
+x86-64	m6a.2xlarge, AMD EPYC 7R13	rgb	libjpeg-turbo	400	45.875	0.2706	423.8	1.0	identical	7	109.297,107.848,108.618,107.824,107.73,108.241,110.452
+x86-64	m6a.2xlarge, AMD EPYC 7R13	rgb	zune-jpeg	400	45.875	0.2179	526.3	1.242	222 of 400 differ, by up to 2 levels; 0 not decoded	7	85.092,87.164,87.494,87.039,87.591,88.495,85.455
+x86-64	m6a.2xlarge, AMD EPYC 7R13	rgb	petunia-jpeg	400	45.875	0.174	659.0	1.555	222 of 400 differ, by up to 2 levels; 0 not decoded	7	71.308,69.268,69.66,69.618,70.666,69.471,69.466
+x86-64	m6a.2xlarge, AMD EPYC 7R13	gray	libjpeg-turbo-c	100	26.214	0.3344	784.0	1.008	identical	7	33.398,33.417,33.435,33.328,33.597,34.267,33.441
+x86-64	m6a.2xlarge, AMD EPYC 7R13	gray	bun-jpeg	100	26.214	0.1615	1623.6	2.088	identical	7	16.125,16.372,16.158,16.128,16.146,16.183,16.111
+x86-64	m6a.2xlarge, AMD EPYC 7R13	gray	lamelle-jpeg	100	26.214	0.1026	2554.2	3.285	identical	7	10.23,10.283,10.236,10.254,10.491,10.275,10.263
+x86-64	m6a.2xlarge, AMD EPYC 7R13	gray	lamelle-jpeg-scalar	100	26.214	0.3227	812.3	1.045	identical	7	31.986,31.921,32.272,31.883,32.701,32.288,32.405
+x86-64	m6a.2xlarge, AMD EPYC 7R13	gray	libjpeg-turbo	100	26.214	0.3371	777.6	1.0	identical	7	33.514,37.011,33.713,34.27,34.875,33.633,33.711
+x86-64	m6a.2xlarge, AMD EPYC 7R13	gray	zune-jpeg	100	26.214	0.1753	1495.0	1.923	14 of 100 differ, by up to 1 levels; 0 not decoded	7	17.535,17.487,17.557,18.296,17.509,18.158,17.299
+x86-64	m6a.2xlarge, AMD EPYC 7R13	gray	petunia-jpeg	100	26.214	0.125	2096.4	2.696	14 of 100 differ, by up to 1 levels; 0 not decoded	7	12.574,12.473,12.482,12.504,12.499,13.627,13.559
+x86-64	m6a.2xlarge, AMD EPYC 7R13	progressive	libjpeg-turbo-c	100	26.214	0.9451	277.4	0.955	identical	7	94.51,94.826,94.411,94.139,95.306,94.448,94.57
+x86-64	m6a.2xlarge, AMD EPYC 7R13	progressive	bun-jpeg	100	26.214	0.3112	842.3	2.901	identical	7	30.841,31.087,31.003,31.15,31.175,31.121,31.282
+x86-64	m6a.2xlarge, AMD EPYC 7R13	progressive	lamelle-jpeg	100	26.214	0.2715	965.7	3.325	identical	7	27.815,27.116,27.145,27.085,27.155,27.02,27.285
+x86-64	m6a.2xlarge, AMD EPYC 7R13	progressive	lamelle-jpeg-scalar	100	26.214	1.1295	232.1	0.799	identical	7	113.639,112.334,112.598,112.576,113.048,113.181,112.946
+x86-64	m6a.2xlarge, AMD EPYC 7R13	progressive	libjpeg-turbo	100	26.214	0.9027	290.4	1.0	identical	7	90.593,90.843,90.057,90.267,91.035,90.225,90.253
+x86-64	m6a.2xlarge, AMD EPYC 7R13	progressive	zune-jpeg	100	26.214	0.6906	379.6	1.307	14 of 100 differ, by up to 4 levels; 0 not decoded	7	68.218,69.06,67.941,69.388,68.839,69.118,69.166
+x86-64	m6a.2xlarge, AMD EPYC 7R13	progressive	petunia-jpeg	100	26.214	0.576	455.1	1.567	14 of 100 differ, by up to 4 levels; 0 not decoded	7	57.387,57.603,57.375,59.247,57.752,57.086,57.664
+x86-64-generic	m6a.2xlarge, AMD EPYC 7R13	svs	lamelle-jpeg	300	19.661	0.0979	669.1	2.0	identical	3	32.0,29.052,29.383
+x86-64-generic	m6a.2xlarge, AMD EPYC 7R13	svs	libjpeg-turbo	300	19.661	0.1959	334.5	1.0	identical	3	58.695,59.669,58.774
+x86-64-generic	m6a.2xlarge, AMD EPYC 7R13	philips	lamelle-jpeg	100	26.214	0.1966	1333.1	1.675	identical	3	19.801,19.665,19.627
+x86-64-generic	m6a.2xlarge, AMD EPYC 7R13	philips	libjpeg-turbo	100	26.214	0.3295	795.7	1.0	identical	3	33.091,32.947,32.946
+x86-64-generic	m6a.2xlarge, AMD EPYC 7R13	ndpi	lamelle-jpeg	30	31.457	1.44	728.2	2.156	identical	3	42.84,43.494,43.199
+x86-64-generic	m6a.2xlarge, AMD EPYC 7R13	ndpi	libjpeg-turbo	30	31.457	3.1045	337.8	1.0	identical	3	93.342,93.136,92.87
+x86-64-generic	m6a.2xlarge, AMD EPYC 7R13	bif	lamelle-jpeg	40	55.706	2.2852	609.4	1.881	identical	3	91.407,91.166,93.188
+x86-64-generic	m6a.2xlarge, AMD EPYC 7R13	bif	libjpeg-turbo	40	55.706	4.2994	323.9	1.0	identical	3	171.647,172.208,171.977
+x86-64-generic	m6a.2xlarge, AMD EPYC 7R13	rgb	lamelle-jpeg	400	45.875	0.1181	971.1	2.29	identical	3	48.686,47.242,46.813
+x86-64-generic	m6a.2xlarge, AMD EPYC 7R13	rgb	libjpeg-turbo	400	45.875	0.2704	424.1	1.0	identical	3	108.549,107.733,108.173
+x86-64-generic	m6a.2xlarge, AMD EPYC 7R13	gray	lamelle-jpeg	100	26.214	0.1053	2488.6	3.21	identical	3	10.528,10.534,10.68
+x86-64-generic	m6a.2xlarge, AMD EPYC 7R13	gray	libjpeg-turbo	100	26.214	0.3382	775.2	1.0	identical	3	33.818,33.746,34.373
+x86-64-generic	m6a.2xlarge, AMD EPYC 7R13	progressive	lamelle-jpeg	100	26.214	0.2735	958.4	3.303	identical	3	27.376,27.352,27.306
+x86-64-generic	m6a.2xlarge, AMD EPYC 7R13	progressive	libjpeg-turbo	100	26.214	0.9036	290.1	1.0	identical	3	90.355,89.982,90.869
+arm64	m7g.2xlarge, AWS Graviton3	svs	libjpeg-turbo-c	300	19.661	0.2778	235.9	0.995	identical	7	83.39,83.34,83.364,83.326,83.392,83.257,83.228
+arm64	m7g.2xlarge, AWS Graviton3	svs	bun-jpeg	300	19.661	0.1614	406.0	1.712	identical	7	48.49,48.409,48.446,48.428,48.601,48.35,48.427
+arm64	m7g.2xlarge, AWS Graviton3	svs	lamelle-jpeg	300	19.661	0.1395	469.6	1.981	identical	7	41.847,41.846,41.999,41.864,42.061,41.941,41.821
+arm64	m7g.2xlarge, AWS Graviton3	svs	lamelle-jpeg-scalar	300	19.661	0.4347	150.7	0.636	identical	7	130.474,130.489,130.387,130.392,130.487,130.421,130.369
+arm64	m7g.2xlarge, AWS Graviton3	svs	libjpeg-turbo	300	19.661	0.2764	237.1	1.0	identical	7	82.889,82.949,82.908,82.934,82.931,82.913,83.003
+arm64	m7g.2xlarge, AWS Graviton3	svs	zune-jpeg	300	19.661	0.2759	237.5	1.002	227 of 300 differ, by up to 3 levels; 0 not decoded	7	82.58,82.911,82.771,82.915,82.42,82.428,82.784
+arm64	m7g.2xlarge, AWS Graviton3	svs	petunia-jpeg	300	19.661	0.1943	337.2	1.423	227 of 300 differ, by up to 3 levels; 0 not decoded	7	58.306,58.306,58.453,58.286,58.291,58.255,58.298
+arm64	m7g.2xlarge, AWS Graviton3	philips	libjpeg-turbo-c	100	26.214	0.5009	523.3	0.998	identical	7	50.072,50.05,50.123,50.152,50.104,50.094,50.079
+arm64	m7g.2xlarge, AWS Graviton3	philips	bun-jpeg	100	26.214	0.3599	728.4	1.389	identical	7	36.003,35.96,35.931,36.047,36.008,35.991,35.943
+arm64	m7g.2xlarge, AWS Graviton3	philips	lamelle-jpeg	100	26.214	0.3238	809.7	1.544	identical	7	32.392,32.413,32.313,32.372,32.418,32.368,32.375
+arm64	m7g.2xlarge, AWS Graviton3	philips	lamelle-jpeg-scalar	100	26.214	1.094	239.6	0.457	identical	7	109.69,109.383,109.398,109.394,109.305,109.413,109.561
+arm64	m7g.2xlarge, AWS Graviton3	philips	libjpeg-turbo	100	26.214	0.5	524.3	1.0	identical	7	50.003,50.046,49.988,49.99,50.021,50.034,49.946
+arm64	m7g.2xlarge, AWS Graviton3	philips	zune-jpeg	100	26.214	0.5136	510.4	0.974	14 of 100 differ, by up to 4 levels; 0 not decoded	7	51.386,51.429,51.29,51.351,51.376,51.31,51.362
+arm64	m7g.2xlarge, AWS Graviton3	philips	petunia-jpeg	100	26.214	0.3566	735.2	1.402	14 of 100 differ, by up to 4 levels; 0 not decoded	7	35.779,35.581,35.695,35.552,35.658,35.586,35.714
+arm64	m7g.2xlarge, AWS Graviton3	ndpi	libjpeg-turbo-c	30	31.457	4.2624	246.0	0.997	identical	7	127.862,127.96,127.94,127.873,127.752,127.663,130.023
+arm64	m7g.2xlarge, AWS Graviton3	ndpi	bun-jpeg	30	31.457	2.6999	388.4	1.574	identical	7	80.978,81.029,80.976,80.973,81.054,80.997,81.066
+arm64	m7g.2xlarge, AWS Graviton3	ndpi	lamelle-jpeg	30	31.457	2.1015	499.0	2.022	identical	7	63.101,63.023,63.045,63.163,63.045,63.011,63.035
+arm64	m7g.2xlarge, AWS Graviton3	ndpi	lamelle-jpeg-scalar	30	31.457	8.0079	130.9	0.531	identical	7	240.237,240.15,240.311,240.088,240.14,240.46,240.256
+arm64	m7g.2xlarge, AWS Graviton3	ndpi	libjpeg-turbo	30	31.457	4.249	246.8	1.0	identical	7	127.41,127.49,127.484,127.088,127.686,127.065,127.47
+arm64	m7g.2xlarge, AWS Graviton3	ndpi	zune-jpeg	30	31.457	4.8278	217.2	0.88	30 of 30 differ, by up to 3 levels; 0 not decoded	7	145.022,144.86,144.919,144.734,144.796,144.834,144.761
+arm64	m7g.2xlarge, AWS Graviton3	ndpi	petunia-jpeg	30	31.457	3.3374	314.2	1.273	30 of 30 differ, by up to 3 levels; 0 not decoded	7	99.987,100.052,100.255,99.975,100.139,100.122,100.169
+arm64	m7g.2xlarge, AWS Graviton3	bif	libjpeg-turbo-c	40	55.706	5.8652	237.4	0.996	identical	7	234.641,234.727,234.608,234.562,234.504,234.685,234.551
+arm64	m7g.2xlarge, AWS Graviton3	bif	bun-jpeg	40	55.706	3.8482	361.9	1.518	identical	7	153.8,153.644,154.305,154.268,153.84,153.929,153.938
+arm64	m7g.2xlarge, AWS Graviton3	bif	lamelle-jpeg	40	55.706	3.2651	426.5	1.789	identical	7	130.683,130.515,130.604,131.842,130.809,130.157,130.06
+arm64	m7g.2xlarge, AWS Graviton3	bif	lamelle-jpeg-scalar	40	55.706	11.0083	126.5	0.53	identical	7	440.989,440.166,441.093,440.524,440.332,440.317,439.972
+arm64	m7g.2xlarge, AWS Graviton3	bif	libjpeg-turbo	40	55.706	5.8398	238.5	1.0	identical	7	233.729,233.506,233.592,233.749,233.684,233.513,233.457
+arm64	m7g.2xlarge, AWS Graviton3	bif	zune-jpeg	40	55.706	7.6244	182.7	0.766	29 of 40 differ, by up to 4 levels; 0 not decoded	7	305.053,305.41,304.975,305.228,304.481,304.309,304.705
+arm64	m7g.2xlarge, AWS Graviton3	bif	petunia-jpeg	40	55.706	4.7408	293.8	1.232	29 of 40 differ, by up to 4 levels; 0 not decoded	7	189.945,189.525,189.724,189.604,189.633,189.974,189.433
+arm64	m7g.2xlarge, AWS Graviton3	rgb	libjpeg-turbo-c	400	45.875	0.2884	397.7	0.997	identical	7	115.201,115.356,115.196,115.359,115.467,115.364,115.278
+arm64	m7g.2xlarge, AWS Graviton3	rgb	bun-jpeg	400	45.875	0.1943	590.2	1.479	identical	7	77.82,77.725,77.707,77.427,77.642,77.726,77.829
+arm64	m7g.2xlarge, AWS Graviton3	rgb	lamelle-jpeg	400	45.875	0.1601	716.1	1.795	identical	7	64.14,64.059,64.008,64.045,63.987,64.108,64.691
+arm64	m7g.2xlarge, AWS Graviton3	rgb	lamelle-jpeg-scalar	400	45.875	0.3675	312.1	0.782	identical	7	146.945,146.946,146.964,147.006,147.122,147.019,147.137
+arm64	m7g.2xlarge, AWS Graviton3	rgb	libjpeg-turbo	400	45.875	0.2875	399.0	1.0	identical	7	114.985,114.888,115.176,115.326,115.046,114.962,114.974
+arm64	m7g.2xlarge, AWS Graviton3	rgb	zune-jpeg	400	45.875	0.269	426.3	1.068	222 of 400 differ, by up to 2 levels; 0 not decoded	7	107.48,107.617,108.018,107.597,107.767,107.015,108.375
+arm64	m7g.2xlarge, AWS Graviton3	rgb	petunia-jpeg	400	45.875	0.1852	619.4	1.552	222 of 400 differ, by up to 2 levels; 0 not decoded	7	74.077,73.99,74.21,74.094,74.065,73.98,74.009
+arm64	m7g.2xlarge, AWS Graviton3	gray	libjpeg-turbo-c	100	26.214	0.2688	975.2	1.012	identical	7	26.872,27.08,26.859,26.882,26.859,27.221,27.145
+arm64	m7g.2xlarge, AWS Graviton3	gray	bun-jpeg	100	26.214	0.1891	1386.6	1.439	identical	7	18.81,18.856,18.906,18.868,19.063,18.992,18.936
+arm64	m7g.2xlarge, AWS Graviton3	gray	lamelle-jpeg	100	26.214	0.1357	1932.3	2.006	identical	7	13.559,13.515,13.565,13.567,13.58,13.566,13.591
+arm64	m7g.2xlarge, AWS Graviton3	gray	lamelle-jpeg-scalar	100	26.214	0.4021	652.0	0.677	identical	7	40.208,40.211,40.197,40.21,40.208,40.165,40.237
+arm64	m7g.2xlarge, AWS Graviton3	gray	libjpeg-turbo	100	26.214	0.2721	963.3	1.0	identical	7	27.519,27.02,27.462,27.213,27.098,27.008,27.561
+arm64	m7g.2xlarge, AWS Graviton3	gray	zune-jpeg	100	26.214	0.1958	1338.5	1.39	14 of 100 differ, by up to 1 levels; 0 not decoded	7	19.584,19.503,19.619,19.547,19.663,19.543,19.993
+arm64	m7g.2xlarge, AWS Graviton3	gray	petunia-jpeg	100	26.214	0.1452	1805.0	1.874	14 of 100 differ, by up to 1 levels; 0 not decoded	7	14.523,14.514,14.518,14.591,14.566,14.51,14.565
+arm64	m7g.2xlarge, AWS Graviton3	progressive	libjpeg-turbo-c	100	26.214	1.0952	239.4	0.997	identical	7	109.562,109.522,109.506,109.778,109.446,109.256,110.0
+arm64	m7g.2xlarge, AWS Graviton3	progressive	bun-jpeg	100	26.214	0.4244	617.7	2.572	identical	7	42.522,42.434,42.41,42.625,42.518,42.441,42.409
+arm64	m7g.2xlarge, AWS Graviton3	progressive	lamelle-jpeg	100	26.214	0.3938	665.6	2.771	identical	7	39.433,39.3,39.383,39.35,39.381,39.39,39.403
+arm64	m7g.2xlarge, AWS Graviton3	progressive	lamelle-jpeg-scalar	100	26.214	1.1596	226.1	0.941	identical	7	116.041,116.565,115.917,115.894,115.962,115.974,115.936
+arm64	m7g.2xlarge, AWS Graviton3	progressive	libjpeg-turbo	100	26.214	1.0915	240.2	1.0	identical	7	109.181,109.226,108.857,109.092,109.343,108.784,109.146
+arm64	m7g.2xlarge, AWS Graviton3	progressive	zune-jpeg	100	26.214	0.9448	277.5	1.155	14 of 100 differ, by up to 4 levels; 0 not decoded	7	93.757,93.629,94.562,94.494,93.802,94.476,94.501
+arm64	m7g.2xlarge, AWS Graviton3	progressive	petunia-jpeg	100	26.214	0.7297	359.2	1.496	14 of 100 differ, by up to 4 levels; 0 not decoded	7	72.822,72.797,73.097,73.155,72.975,72.978,72.681

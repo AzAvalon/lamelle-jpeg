@@ -1,0 +1,36 @@
+run	machine	corpus	decoder	tiles	mpix	ms_per_tile	mpx_per_s	x_vs_libjpeg_turbo	pixels	rounds	rounds_ms
+wasm32	m6a.2xlarge, AMD EPYC 7R13, Node.js 24.23.0	svs	lamelle-jpeg@simd	300	19.661	0.2169	302.1		identical	7	64.498,65.927,63.989,65.080,64.235,65.930,65.572
+wasm32	m6a.2xlarge, AMD EPYC 7R13, Node.js 24.23.0	svs	lamelle-jpeg@relaxed	300	19.661	0.2145	305.5		identical	7	64.297,66.202,64.359,65.348,64.889,62.986,63.609
+wasm32	m6a.2xlarge, AMD EPYC 7R13, Node.js 24.23.0	svs	lamelle-jpeg@scalar	300	19.661	0.7347	89.2		identical	7	220.016,220.402,224.556,220.109,220.810,222.420,219.799
+wasm32	m6a.2xlarge, AMD EPYC 7R13, Node.js 24.23.0	svs	zune-jpeg	300	19.661	0.399	164.3		227 of 300 differ	7	119.240,119.555,119.899,119.806,119.690,119.430,119.709
+wasm32	m6a.2xlarge, AMD EPYC 7R13, Node.js 24.23.0	svs	petunia-jpeg	300	19.661	0.2996	218.8		227 of 300 differ	7	90.758,89.487,88.974,91.002,89.868,89.003,89.929
+wasm32	m6a.2xlarge, AMD EPYC 7R13, Node.js 24.23.0	philips	lamelle-jpeg@simd	100	26.214	0.5197	504.4		identical	7	52.235,53.686,51.629,51.777,51.918,51.975,52.001
+wasm32	m6a.2xlarge, AMD EPYC 7R13, Node.js 24.23.0	philips	lamelle-jpeg@relaxed	100	26.214	0.5067	517.4		identical	7	50.935,50.373,50.225,50.683,50.407,50.667,50.783
+wasm32	m6a.2xlarge, AMD EPYC 7R13, Node.js 24.23.0	philips	lamelle-jpeg@scalar	100	26.214	2.079	126.1		identical	7	209.001,207.211,207.854,209.334,207.079,207.900,208.293
+wasm32	m6a.2xlarge, AMD EPYC 7R13, Node.js 24.23.0	philips	zune-jpeg	100	26.214	0.8126	322.6		14 of 100 differ	7	82.127,82.570,79.762,81.265,79.983,81.260,81.905
+wasm32	m6a.2xlarge, AMD EPYC 7R13, Node.js 24.23.0	philips	petunia-jpeg	100	26.214	0.6562	399.5		14 of 100 differ	7	65.912,65.618,65.659,65.421,65.886,65.190,65.302
+wasm32	m6a.2xlarge, AMD EPYC 7R13, Node.js 24.23.0	ndpi	lamelle-jpeg@simd	30	31.457	3.3113	316.7		identical	7	98.584,98.713,110.814,98.205,100.169,99.424,99.339
+wasm32	m6a.2xlarge, AMD EPYC 7R13, Node.js 24.23.0	ndpi	lamelle-jpeg@relaxed	30	31.457	3.2576	321.9		identical	7	97.375,97.160,97.727,97.863,99.878,99.924,96.027
+wasm32	m6a.2xlarge, AMD EPYC 7R13, Node.js 24.23.0	ndpi	lamelle-jpeg@scalar	30	31.457	14.0596	74.6		identical	7	421.789,422.250,422.498,420.703,417.545,423.414,421.329
+wasm32	m6a.2xlarge, AMD EPYC 7R13, Node.js 24.23.0	ndpi	zune-jpeg	30	31.457	6.3895	164.1		30 of 30 differ	7	191.685,192.830,190.912,188.904,191.745,191.796,190.799
+wasm32	m6a.2xlarge, AMD EPYC 7R13, Node.js 24.23.0	ndpi	petunia-jpeg	30	31.457	5.5567	188.7		30 of 30 differ	7	167.222,168.466,165.408,166.702,165.357,165.679,167.990
+wasm32	m6a.2xlarge, AMD EPYC 7R13, Node.js 24.23.0	bif	lamelle-jpeg@simd	40	55.706	4.8851	285.1		identical	7	191.974,193.319,192.999,195.693,196.174,195.402,197.008
+wasm32	m6a.2xlarge, AMD EPYC 7R13, Node.js 24.23.0	bif	lamelle-jpeg@relaxed	40	55.706	4.7623	292.4		identical	7	191.599,189.488,189.166,190.716,192.050,190.492,189.725
+wasm32	m6a.2xlarge, AMD EPYC 7R13, Node.js 24.23.0	bif	lamelle-jpeg@scalar	40	55.706	19.6503	70.9		identical	7	784.201,786.777,786.012,784.709,787.885,786.288,782.491
+wasm32	m6a.2xlarge, AMD EPYC 7R13, Node.js 24.23.0	bif	zune-jpeg	40	55.706	9.6738	144.0		29 of 40 differ	7	387.956,383.801,386.911,381.481,386.951,388.656,390.286
+wasm32	m6a.2xlarge, AMD EPYC 7R13, Node.js 24.23.0	bif	petunia-jpeg	40	55.706	7.9665	174.8		29 of 40 differ	7	314.908,355.936,316.919,319.474,318.659,317.054,320.149
+wasm32	m6a.2xlarge, AMD EPYC 7R13, Node.js 24.23.0	rgb	lamelle-jpeg@simd	400	45.875	0.264	434.4		identical	7	104.706,103.605,105.232,106.957,106.400,105.595,105.953
+wasm32	m6a.2xlarge, AMD EPYC 7R13, Node.js 24.23.0	rgb	lamelle-jpeg@relaxed	400	45.875	0.2619	437.9		identical	7	105.263,104.381,105.068,104.853,103.976,104.448,104.769
+wasm32	m6a.2xlarge, AMD EPYC 7R13, Node.js 24.23.0	rgb	lamelle-jpeg@scalar	400	45.875	0.7782	147.4		identical	7	311.265,313.777,309.107,313.813,315.783,310.577,310.578
+wasm32	m6a.2xlarge, AMD EPYC 7R13, Node.js 24.23.0	rgb	zune-jpeg	400	45.875	0.4477	256.2		222 of 400 differ	7	179.062,181.348,177.690,178.907,179.374,180.854,177.359
+wasm32	m6a.2xlarge, AMD EPYC 7R13, Node.js 24.23.0	rgb	petunia-jpeg	400	45.875	0.3477	329.9		222 of 400 differ	7	152.062,138.060,138.104,140.660,139.937,137.343,139.070
+wasm32	m6a.2xlarge, AMD EPYC 7R13, Node.js 24.23.0	gray	lamelle-jpeg@simd	100	26.214	0.27	971.0		identical	7	26.998,27.002,26.876,27.341,26.764,26.703,27.566
+wasm32	m6a.2xlarge, AMD EPYC 7R13, Node.js 24.23.0	gray	lamelle-jpeg@relaxed	100	26.214	0.2689	975.0		identical	7	26.658,28.086,26.793,26.993,26.887,26.966,26.764
+wasm32	m6a.2xlarge, AMD EPYC 7R13, Node.js 24.23.0	gray	lamelle-jpeg@scalar	100	26.214	0.6539	400.9		identical	7	64.988,65.417,65.274,65.389,65.722,65.416,65.193
+wasm32	m6a.2xlarge, AMD EPYC 7R13, Node.js 24.23.0	gray	zune-jpeg	100	26.214	0.4079	642.6		14 of 100 differ	7	40.795,40.754,41.118,40.672,40.568,41.265,41.161
+wasm32	m6a.2xlarge, AMD EPYC 7R13, Node.js 24.23.0	gray	petunia-jpeg	100	26.214	0.3251	806.3		14 of 100 differ	7	32.953,32.503,32.594,32.450,32.503,32.512,32.547
+wasm32	m6a.2xlarge, AMD EPYC 7R13, Node.js 24.23.0	progressive	lamelle-jpeg@simd	100	26.214	0.636	412.2		identical	7	63.142,63.873,63.601,69.608,63.110,64.441,62.652
+wasm32	m6a.2xlarge, AMD EPYC 7R13, Node.js 24.23.0	progressive	lamelle-jpeg@relaxed	100	26.214	0.6143	426.8		identical	7	61.473,61.167,61.581,62.055,60.943,61.132,61.427
+wasm32	m6a.2xlarge, AMD EPYC 7R13, Node.js 24.23.0	progressive	lamelle-jpeg@scalar	100	26.214	2.1825	120.1		identical	7	217.978,218.585,218.821,218.012,218.960,218.249,218.070
+wasm32	m6a.2xlarge, AMD EPYC 7R13, Node.js 24.23.0	progressive	zune-jpeg	100	26.214	1.8024	145.4		14 of 100 differ	7	180.916,181.479,180.239,179.229,178.352,177.600,181.696
+wasm32	m6a.2xlarge, AMD EPYC 7R13, Node.js 24.23.0	progressive	petunia-jpeg	100	26.214	1.2307	213.0		14 of 100 differ	7	123.090,123.486,123.574,122.697,123.070,122.704,122.132

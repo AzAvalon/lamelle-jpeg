@@ -1,0 +1,83 @@
+name: Sanitizers
+
+# Memory errors and undefined behaviour the tests alone would not show, in the vector kernels (the
+# only unsafe code):
+#
+#   asan  AddressSanitizer: the test suite with the Rust code and its standard library
+#         instrumented: out-of-bounds loads and stores.
+#   msan  MemorySanitizer: reads of uninitialised memory.
+#   miri  Miri: the unit tests, the kernels' SSE2 and AVX2 intrinsics included.
+#
+# No ThreadSanitizer job: a decoder is used by one thread at a time and shares nothing but the
+# instruction-set choice (a OnceLock).
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  pull_request:
+    paths:
+      - "src/**"
+      - "tests/**"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - ".github/workflows/sanitizers.yml"
+  workflow_dispatch:
+
+# read-only token unless a job asks for more
+permissions:
+  contents: read
+
+jobs:
+  asan:
+    uses: AzAvalon/workflows/.github/workflows/_tests_app.yml@bbfcbaf84ef58b75527d98616f71e59183017ab2 # 0.5.0
+    permissions:
+      contents: read
+    with:
+      test-id: asan
+      container-image: ghcr.io/azavalon/base:0.5.1-lamelle-debian-dev@sha256:e374b0597f8f0ffe875a2be5f36915a7bc03d5381f93f2806c1bffaefa3e9ec7
+      reports: false
+      cache-key: asan
+      skip-save-cache-github: ${{ github.event_name == 'pull_request' }}
+      setup-cmd: "true"
+      test-cmd: make asan
+      post-test-cmd: "true"
+      github-client-id: ${{ vars.CI_APP_CLIENT_ID }}
+    secrets:
+      github-private-key: ${{ secrets.CI_APP_PRIVATE_KEY }}
+
+  # MemorySanitizer disables ASLR (personality(ADDR_NO_RANDOMIZE)), which Docker's default seccomp
+  # profile denies
+  msan:
+    uses: AzAvalon/workflows/.github/workflows/_tests_app.yml@bbfcbaf84ef58b75527d98616f71e59183017ab2 # 0.5.0
+    permissions:
+      contents: read
+    with:
+      test-id: msan
+      container-image: ghcr.io/azavalon/base:0.5.1-lamelle-debian-dev@sha256:e374b0597f8f0ffe875a2be5f36915a7bc03d5381f93f2806c1bffaefa3e9ec7
+      container-options: --security-opt seccomp=unconfined
+      reports: false
+      cache-key: msan
+      skip-save-cache-github: ${{ github.event_name == 'pull_request' }}
+      setup-cmd: "true"
+      test-cmd: make msan
+      post-test-cmd: "true"
+      github-client-id: ${{ vars.CI_APP_CLIENT_ID }}
+    secrets:
+      github-private-key: ${{ secrets.CI_APP_PRIVATE_KEY }}
+
+  miri:
+    uses: AzAvalon/workflows/.github/workflows/_tests_app.yml@bbfcbaf84ef58b75527d98616f71e59183017ab2 # 0.5.0
+    permissions:
+      contents: read
+    with:
+      test-id: miri
+      container-image: ghcr.io/azavalon/base:0.5.1-lamelle-debian-dev@sha256:e374b0597f8f0ffe875a2be5f36915a7bc03d5381f93f2806c1bffaefa3e9ec7
+      reports: false
+      cache-key: miri
+      skip-save-cache-github: ${{ github.event_name == 'pull_request' }}
+      setup-cmd: "true"
+      test-cmd: make miri
+      post-test-cmd: "true"
+      github-client-id: ${{ vars.CI_APP_CLIENT_ID }}
+    secrets:
+      github-private-key: ${{ secrets.CI_APP_PRIVATE_KEY }}

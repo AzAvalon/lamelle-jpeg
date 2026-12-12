@@ -1,0 +1,28 @@
+name: Release
+
+# semantic-release (AzAvalon/workflows' _release.yml, .releaserc here): from the conventional
+# commits since the last tag, the next version, the changelog, the release commit (Cargo.toml,
+# Cargo.lock), the tag and the GitHub release. The release is created with the
+# GitHub App's token, so publishing it starts publish.yml (crates.io).
+
+# by hand only (Actions > Release > Run workflow, on the branch to release: main, develop, rc,
+# experimental or a maintenance branch): a push releases nothing
+on:
+  workflow_dispatch:
+
+# one release at a time: they share the tags and the registries
+concurrency:
+  group: ${{ github.workflow }}
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    uses: AzAvalon/workflows/.github/workflows/_release.yml@bbfcbaf84ef58b75527d98616f71e59183017ab2 # 0.5.0
+    permissions:
+      contents: read
+    with:
+      github-client-id: ${{ vars.CI_APP_CLIENT_ID }}
+    secrets:
+      github-private-key: ${{ secrets.CI_APP_PRIVATE_KEY }}

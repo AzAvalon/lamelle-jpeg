@@ -1,0 +1,13 @@
+# x86-64-v3 (AVX2, BMI2, FMA; Haswell and later) by default, as in lamelle. Applies to builds of
+# this repository only: crates depending on lamelle-jpeg set their own target CPU. The pixels do
+# not depend on it (integer arithmetic only); `make test-baseline-cpu` checks the x86-64 baseline.
+[target.x86_64-unknown-linux-gnu]
+rustflags = ["-C", "target-cpu=x86-64-v3"]
+
+# Graviton2 and later
+[target.aarch64-unknown-linux-gnu]
+rustflags = ["-C", "target-feature=+lse,+rdm,+crc,+rcpc,+fp16,+dotprod"]
+
+# WebAssembly SIMD (128-bit vectors): every browser since 2021-2023
+[target.wasm32-unknown-unknown]
+rustflags = ["-C", "target-feature=+simd128"]
