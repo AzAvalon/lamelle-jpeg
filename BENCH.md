@@ -2,8 +2,8 @@
 
 This page shows how fast lamelle-jpeg decodes the JPEG tiles of whole-slide images, compared with
 libjpeg-turbo, zune-jpeg, petunia-jpeg and Bun's JPEG decoder. The numbers come from one run on
-dedicated AWS EC2 machines, on the code of version 0.1.0 before its release. They are the
-reference that this page keeps.
+dedicated AWS EC2 machines, on the code of version 0.1.0 before its release (commit 1279e03, 13
+December 2026). They are the reference that this page keeps.
 
 The full tables, one line per measured cell, are in [bench/results/](bench/results):
 `aws-native/cells.tsv` (x86-64 and arm64), `aws-wasm/cells.tsv` (WebAssembly) and
@@ -16,7 +16,7 @@ results are never compared with the numbers on this page.
 - **Machines:** an AWS EC2 m6a.2xlarge (AMD EPYC 7R13, 8 vCPUs) for x86-64 and an m7g.2xlarge
   (Graviton3, 8 vCPUs) for arm64, on Linux. Nothing else ran on a machine during a run.
   WebAssembly ran under Node.js 24.23.0 on the x86-64 machine.
-- **Build:** the release profile (thin LTO), Rust 1.99.0, with the repository's flags
+- **Build:** the release profile (thin LTO), Rust 1.99.1, with the repository's flags
   (`.cargo/config.toml`): `target-cpu=x86-64-v3` on x86-64 and the Graviton2 features on arm64.
   WebAssembly is wasm32-wasip1, built with simd128, with simd128 and relaxed-simd, and with
   neither.
@@ -47,29 +47,29 @@ the crate on the same machine.
 
 | Corpus | lamelle-jpeg | lamelle-jpeg, scalar | libjpeg-turbo (crate) | libjpeg-turbo (C) | zune-jpeg | petunia-jpeg | Bun |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| svs | 695 (x2.09) | 172 (x0.52) | 333 (x1.00) | 331 (x0.99) | 307 (x0.92) | 406 (x1.22) | 624 (x1.87) |
-| philips | 1330 (x1.67) | 248 (x0.31) | 797 (x1.00) | 803 (x1.01) | 779 (x0.98) | 904 (x1.14) | 1086 (x1.36) |
-| ndpi | 750 (x2.22) | 190 (x0.56) | 338 (x1.00) | 339 (x1.00) | 301 (x0.89) | 376 (x1.11) | 625 (x1.85) |
-| bif | 631 (x1.94) | 191 (x0.59) | 325 (x1.00) | 320 (x0.98) | 264 (x0.81) | 349 (x1.07) | 572 (x1.76) |
-| rgb | 993 (x2.34) | 443 (x1.04) | 424 (x1.00) | 424 (x1.00) | 526 (x1.24) | 659 (x1.55) | 854 (x2.01) |
-| gray | 2554 (x3.29) | 812 (x1.04) | 778 (x1.00) | 784 (x1.01) | 1495 (x1.92) | 2096 (x2.70) | 1624 (x2.09) |
-| progressive | 966 (x3.33) | 232 (x0.80) | 290 (x1.00) | 277 (x0.95) | 380 (x1.31) | 455 (x1.57) | 842 (x2.90) |
+| svs | 654 (x1.96) | 172 (x0.52) | 334 (x1.00) | 333 (x1.00) | 308 (x0.92) | 407 (x1.22) | 630 (x1.89) |
+| philips | 1299 (x1.63) | 246 (x0.31) | 798 (x1.00) | 803 (x1.01) | 787 (x0.99) | 886 (x1.11) | 1081 (x1.35) |
+| ndpi | 717 (x2.11) | 187 (x0.55) | 339 (x1.00) | 341 (x1.00) | 311 (x0.92) | 378 (x1.11) | 622 (x1.83) |
+| bif | 600 (x1.84) | 187 (x0.57) | 326 (x1.00) | 321 (x0.98) | 275 (x0.84) | 350 (x1.07) | 576 (x1.76) |
+| rgb | 951 (x2.24) | 432 (x1.02) | 425 (x1.00) | 419 (x0.99) | 544 (x1.28) | 661 (x1.56) | 865 (x2.04) |
+| gray | 2487 (x3.18) | 810 (x1.03) | 782 (x1.00) | 784 (x1.00) | 1521 (x1.95) | 2092 (x2.67) | 1642 (x2.10) |
+| progressive | 966 (x3.31) | 232 (x0.79) | 292 (x1.00) | 278 (x0.95) | 383 (x1.31) | 454 (x1.55) | 851 (x2.91) |
 
 Built without a target CPU (the x86-64 baseline), lamelle-jpeg still chooses its AVX2 kernels at
-run time, and runs x1.68 to x3.30 as fast as libjpeg-turbo (run `x86-64-generic` in the raw
+run time, and runs x1.62 to x3.13 as fast as libjpeg-turbo (run `x86-64-generic` in the raw
 data).
 
 ### arm64 (Graviton3)
 
 | Corpus | lamelle-jpeg | lamelle-jpeg, scalar | libjpeg-turbo (crate) | libjpeg-turbo (C) | zune-jpeg | petunia-jpeg | Bun |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| svs | 470 (x1.98) | 151 (x0.64) | 237 (x1.00) | 236 (x0.99) | 238 (x1.00) | 337 (x1.42) | 406 (x1.71) |
-| philips | 810 (x1.54) | 240 (x0.46) | 524 (x1.00) | 523 (x1.00) | 510 (x0.97) | 735 (x1.40) | 728 (x1.39) |
-| ndpi | 499 (x2.02) | 131 (x0.53) | 247 (x1.00) | 246 (x1.00) | 217 (x0.88) | 314 (x1.27) | 388 (x1.57) |
-| bif | 426 (x1.79) | 126 (x0.53) | 238 (x1.00) | 237 (x1.00) | 183 (x0.77) | 294 (x1.23) | 362 (x1.52) |
-| rgb | 716 (x1.79) | 312 (x0.78) | 399 (x1.00) | 398 (x1.00) | 426 (x1.07) | 619 (x1.55) | 590 (x1.48) |
-| gray | 1932 (x2.01) | 652 (x0.68) | 963 (x1.00) | 975 (x1.01) | 1338 (x1.39) | 1805 (x1.87) | 1387 (x1.44) |
-| progressive | 666 (x2.77) | 226 (x0.94) | 240 (x1.00) | 239 (x1.00) | 278 (x1.16) | 359 (x1.50) | 618 (x2.57) |
+| svs | 463 (x1.95) | 150 (x0.63) | 238 (x1.00) | 236 (x0.99) | 236 (x0.99) | 336 (x1.41) | 406 (x1.71) |
+| philips | 806 (x1.54) | 239 (x0.46) | 524 (x1.00) | 524 (x1.00) | 510 (x0.97) | 727 (x1.39) | 729 (x1.39) |
+| ndpi | 503 (x2.02) | 131 (x0.52) | 249 (x1.00) | 246 (x0.99) | 216 (x0.87) | 313 (x1.26) | 388 (x1.55) |
+| bif | 423 (x1.77) | 126 (x0.53) | 239 (x1.00) | 238 (x0.99) | 182 (x0.76) | 293 (x1.23) | 362 (x1.51) |
+| rgb | 707 (x1.76) | 312 (x0.78) | 400 (x1.00) | 398 (x0.99) | 424 (x1.06) | 617 (x1.54) | 591 (x1.48) |
+| gray | 1939 (x2.00) | 656 (x0.68) | 968 (x1.00) | 974 (x1.01) | 1329 (x1.37) | 1797 (x1.86) | 1389 (x1.44) |
+| progressive | 662 (x2.75) | 226 (x0.94) | 240 (x1.00) | 240 (x1.00) | 280 (x1.17) | 365 (x1.52) | 622 (x2.59) |
 
 ### WebAssembly (Node.js 24 on the x86-64 machine)
 
@@ -79,19 +79,19 @@ result, so its pixels are those of the other builds.
 
 | Corpus | lamelle-jpeg, simd128 | lamelle-jpeg, relaxed-simd | lamelle-jpeg, scalar | zune-jpeg | petunia-jpeg |
 |---|---:|---:|---:|---:|---:|
-| svs | 302 | 306 | 89 | 164 | 219 |
-| philips | 504 | 517 | 126 | 323 | 400 |
-| ndpi | 317 | 322 | 75 | 164 | 189 |
-| bif | 285 | 292 | 71 | 144 | 175 |
-| rgb | 434 | 438 | 147 | 256 | 330 |
-| gray | 971 | 975 | 401 | 643 | 806 |
-| progressive | 412 | 427 | 120 | 145 | 213 |
+| svs | 297 | 302 | 89 | 163 | 216 |
+| philips | 509 | 526 | 126 | 324 | 399 |
+| ndpi | 317 | 326 | 75 | 163 | 189 |
+| bif | 290 | 296 | 71 | 144 | 175 |
+| rgb | 435 | 432 | 147 | 256 | 331 |
+| gray | 975 | 974 | 400 | 642 | 802 |
+| progressive | 411 | 424 | 120 | 145 | 214 |
 
 ## More than 8 bits
 
-These are 12-bit DCT images and lossless images of 12 and 16 bits, measured on the same machines
-(`lamelle-jpeg-bench wide`, see [bench/README.md](bench/README.md#more-than-8-bits)). The only
-other decoder of these images is libjpeg-turbo: `tj3Decompress12` and `tj3Decompress16` through
+These are 12-bit DCT images and lossless images of 12 and 16 bits, measured on the same kinds of
+machines, in the earlier run of the same code (`aws-wide`; `lamelle-jpeg-bench wide`, see
+[bench/README.md](bench/README.md#more-than-8-bits)). The only other decoder of these images is libjpeg-turbo: `tj3Decompress12` and `tj3Decompress16` through
 the turbojpeg crate (libjpeg-turbo 3.1.0), and libjpeg-turbo 3.2.1 built as a C library. The method
 is the same as above: one pinned core, 7 rounds of 5 passes, the median. The samples are RGB for
 images of three components and gray for one component. They are the same as libjpeg-turbo's on
@@ -128,9 +128,6 @@ Megapixels per second; in brackets, the speed against libjpeg-turbo through the 
 | real-dct12 | 899 (x2.21) | 335 (x0.82) | 407 (x1.00) | 409 (x1.00) |
 | real-ll12 | 228 (x1.71) | 227 (x1.71) | 133 (x1.00) | 137 (x1.03) |
 | real-ll16 | 202 (x1.72) | 201 (x1.72) | 117 (x1.00) | 117 (x1.00) |
-
-Lossless 8-bit (100 synthetic images, RGB), Mpx/s: on x86-64 lamelle-jpeg 102, libjpeg-turbo 69
-(crate) and 70 (C), Bun 70; on arm64 lamelle-jpeg 77, libjpeg-turbo 58 (crate and C), Bun 78.
 
 Lossless 8-bit (100 synthetic images, RGB), in Mpx/s: on x86-64, lamelle-jpeg 102, libjpeg-turbo
 69 (crate) and 70 (C), Bun 70; on arm64, lamelle-jpeg 77, libjpeg-turbo 58 (crate and C), Bun 78.
