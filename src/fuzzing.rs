@@ -9,10 +9,10 @@ use core::cell::Cell;
 
 /// The largest dequantized coefficient (in magnitude) that a JPEG encoder of 8-bit samples can
 /// write: the transform of 8-bit samples is at most 1024 in magnitude (scaled by 8), and rounding
-/// to a quantization step adds at most half a step; 2047 leaves room for both. Beyond it, the
-/// pixels follow Bun's rule (the same on every processor), not libjpeg-turbo's, whose own
-/// results differ between its C and vector code there.
-pub const IN_RANGE: i32 = 2047;
+/// to a quantization step adds at most half a step (127 for the largest step, 255): 1151 in all.
+/// Beyond it, the pixels follow Bun's rule (the same on every processor), not libjpeg-turbo's,
+/// whose own results differ between its C and vector code there.
+pub const IN_RANGE: i32 = 1151;
 
 std::thread_local! {
     static LARGEST: Cell<i32> = const { Cell::new(0) };
