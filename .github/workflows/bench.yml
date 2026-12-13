@@ -17,8 +17,8 @@ name: Benchmark
 # adds it to the runs it fetches from the live site (every release kept, the last 100 runs of
 # develop).
 #
-# Corpora: the prefix codecs/jpeg/ of lamelle's slide bucket (R2): variables R2_BUCKET and
-# R2_ENDPOINT, secrets R2_ACCESS_KEY_ID and R2_SECRET_ACCESS_KEY. A fork's pull request gets no
+# Corpora: the prefix codecs/jpeg/ of lamelle's slide bucket (R2): variables R2_BUCKET_LAMELLE and
+# R2_ENDPOINT_LAMELLE, secrets R2_ACCESS_KEY_ID_LAMELLE and R2_SECRET_ACCESS_KEY_LAMELLE. A fork's pull request gets no
 # secrets: the label does not run it.
 
 on:
@@ -64,10 +64,10 @@ jobs:
       cache-key: bench
       skip-save-cache-github: ${{ github.event_name == 'pull_request' }}
       env: |
-        R2_BUCKET=${{ vars.R2_BUCKET }}
+        R2_BUCKET=${{ vars.R2_BUCKET_LAMELLE }}
         AWS_REGION=auto
         AWS_DEFAULT_REGION=auto
-        AWS_ENDPOINT_URL=${{ vars.R2_ENDPOINT }}
+        AWS_ENDPOINT_URL=${{ vars.R2_ENDPOINT_LAMELLE }}
         AWS_REQUEST_CHECKSUM_CALCULATION=when_required
         AWS_RESPONSE_CHECKSUM_VALIDATION=when_required
       setup-cmd: make pull-corpus
@@ -82,8 +82,8 @@ jobs:
     secrets:
       github-private-key: ${{ secrets.CI_APP_PRIVATE_KEY }}
       env-secrets: |
-        AWS_ACCESS_KEY_ID=${{ secrets.R2_ACCESS_KEY_ID }}
-        AWS_SECRET_ACCESS_KEY=${{ secrets.R2_SECRET_ACCESS_KEY }}
+        AWS_ACCESS_KEY_ID=${{ secrets.R2_ACCESS_KEY_ID_LAMELLE }}
+        AWS_SECRET_ACCESS_KEY=${{ secrets.R2_SECRET_ACCESS_KEY_LAMELLE }}
 
   # the benchmark site: a develop push or a published release, also when one runner failed (the
   # run holds the others). pages: write and id-token: write (the deployment); runs only
