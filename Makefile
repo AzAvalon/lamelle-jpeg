@@ -7,7 +7,7 @@ SHELL := /bin/bash
 # The pinned nightly of the CI image (cargo-fuzz), else the latest
 NIGHTLY ?= $(or $(RUST_NIGHTLY),nightly)
 
-.PHONY: fmt lint lint-bench rules hack check-targets audit pre-commit test test-isa test-wasm parity test-baseline-cpu test-32bit fuzz-build fuzz asan msan miri coverage pull-corpus check-corpus bench bench-wasm bench-site bench-pages bench-preview
+.PHONY: fmt lint lint-bench rules hack check-targets audit pre-commit test test-isa test-wasm parity test-baseline-cpu test-32bit fuzz-build fuzz asan msan miri coverage pull-corpus check-corpus bench bench-wasm bench-site bench-pages bench-preview bench-self bench-self-wasm bench-report
 
 ## Formats the code (`make lint` checks it).
 fmt:
@@ -24,9 +24,9 @@ lint:
 lint-bench:
 	cargo clippy -p lamelle-jpeg-bench --all-targets --all-features -- -D warnings
 
-## The scripts of the bench site and their tests (no build).
+## The scripts of the bench site and of the pull request report, and their tests (no build).
 rules:
-	cd bench/ci && python3 -m unittest -q test_pages
+	cd bench/ci && python3 -m unittest -q test_pages test_ab
 
 ## Every Cargo feature builds alone.
 hack:
@@ -221,6 +221,74 @@ bench-pages:
 	python3 -I bench/ci/pages.py --artifacts artifacts --site "$$SITE/" --out site \
 		--sha "$$(git rev-parse HEAD)" --ref "$$REF" --event "$$GITHUB_EVENT_NAME" --run-url "$$RUN_URL" \
 		--date "$$(git show -s --format=%cI HEAD)" --message "$$(git show -s --format=%s HEAD)"
+
+# A/B (bench/README.md, "Pull requests"): this tree against BASE, the decoder of lamelle alone (no
+# other library), both builds as externals of one `run`: each round measures base, pr, pr, base
+# (second pass: `.2`) so that the order does not favour a side. A row's variant is
+# <side>-<kernel>[.2]; bench/ci/ab.py reports PR / base, flagged only past a noise bound.
+BASE ?= HEAD^1
+BENCH_SELF_OUT ?= $(CURDIR)/target/bench-self
+BENCH_SELF_ROUNDS ?= 5
+BENCH_SELF_REPS ?= 3
+BENCH_SELF_CORPORA ?= svs philips progressive
+SELF_RUN = taskset -c $(BENCH_CPU) target/release/lamelle-jpeg-bench run --decoders none --rounds $(BENCH_SELF_ROUNDS) \
+	--reps $(BENCH_SELF_REPS) $(foreach c,$(BENCH_SELF_CORPORA),--corpus $(c)=$(CORPUS_DIR)/$(c))
+# BASE checked out in BENCH_SELF_OUT/base-src (a worktree, removed once built)
+SELF_BASE_SRC = rm -rf $(BENCH_SELF_OUT) && mkdir -p $(BENCH_SELF_OUT)/bin && git worktree prune \
+	&& git worktree add --detach $(BENCH_SELF_OUT)/base-src $(BASE)
+SELF_REPORT = python3 -I bench/ci/ab.py $(BENCH_SELF_OUT) > $(BENCH_SELF_OUT)/ab.md; cat $(BENCH_SELF_OUT)/ab.md
+
+## self: the SIMD and the scalar kernels of this tree against BASE, on core BENCH_CPU, BENCH_SELF_CORPORA.
+## Results and ab.md in BENCH_SELF_OUT.
+bench-self:
+	$(SELF_BASE_SRC)
+	cd $(BENCH_SELF_OUT)/base-src && CARGO_TARGET_DIR=$(BENCH_SELF_OUT)/base-target cargo build --release --locked -p lamelle-jpeg-bench
+	git worktree remove --force $(BENCH_SELF_OUT)/base-src
+	cargo build --release --locked -p lamelle-jpeg-bench
+	args=(); \
+	for k in simd scalar; do \
+		if [ $$k = scalar ]; then env="LAMELLE_JPEG_SIMD=scalar"; else env="-u LAMELLE_JPEG_SIMD"; fi; \
+		for p in base: pr: pr:.2 base:.2; do \
+			side=$${p%%:*}; id="lamelle-jpeg@$$side-$$k$${p#*:}"; bin=$(BENCH_SELF_OUT)/base-target/release/lamelle-jpeg-bench; \
+			[ $$side = pr ] && bin=$(CURDIR)/target/release/lamelle-jpeg-bench; \
+			printf '#!/bin/sh\nexec env %s %s external lamelle-jpeg "$$@"\n' "$$env" "$$bin" > "$(BENCH_SELF_OUT)/bin/$$id"; \
+			chmod +x "$(BENCH_SELF_OUT)/bin/$$id"; args+=(--external "$$id=$(BENCH_SELF_OUT)/bin/$$id"); \
+		done; \
+	done; \
+	$(SELF_RUN) "$${args[@]}" --flags "$$(rustc -V), base $(BASE)" --out $(BENCH_SELF_OUT)
+	$(SELF_REPORT)
+
+## The same on WebAssembly: the three builds (simd128, simd128 with relaxed-simd, neither) of this
+## tree and of BASE, under Node.js 24. Results and ab.md in BENCH_SELF_OUT.
+bench-self-wasm:
+	$(NODE_CHECK)
+	rustup target add wasm32-wasip1
+	$(SELF_BASE_SRC)
+	cargo build --release --locked -p lamelle-jpeg-bench
+	for k in simd:+simd128 relaxed:+simd128,+relaxed-simd scalar:-simd128; do \
+		(cd $(BENCH_SELF_OUT)/base-src && RUSTFLAGS="-C target-feature=$${k#*:}" CARGO_TARGET_DIR=$(BENCH_SELF_OUT)/base-wasm-$${k%%:*} \
+			cargo build --release --locked -p lamelle-jpeg-bench --target wasm32-wasip1); \
+		RUSTFLAGS="-C target-feature=$${k#*:}" cargo build --release --locked -p lamelle-jpeg-bench --target wasm32-wasip1 \
+			--target-dir $(BENCH_SELF_OUT)/pr-wasm-$${k%%:*}; \
+	done
+	git worktree remove --force $(BENCH_SELF_OUT)/base-src
+	args=(); \
+	for k in simd relaxed scalar; do \
+		for p in base: pr: pr:.2 base:.2; do \
+			side=$${p%%:*}; id="lamelle-jpeg@$$side-$$k$${p#*:}"; \
+			printf '#!/bin/sh\nexec node --no-warnings %s %s external lamelle-jpeg "$$@"\n' $(CURDIR)/tools/wasi-run.mjs \
+				"$(BENCH_SELF_OUT)/$$side-wasm-$$k/wasm32-wasip1/release/lamelle-jpeg-bench.wasm" > "$(BENCH_SELF_OUT)/bin/$$id"; \
+			chmod +x "$(BENCH_SELF_OUT)/bin/$$id"; args+=(--external "$$id=$(BENCH_SELF_OUT)/bin/$$id"); \
+		done; \
+	done; \
+	$(SELF_RUN) --scenario "rgb wasm32" "$${args[@]}" \
+		--flags "$$(rustc -V), wasm32-wasip1, Node.js $$(node -v), base $(BASE)" --out $(BENCH_SELF_OUT)
+	$(SELF_REPORT)
+
+## The comment of a pull request (bench.yml's report job): the self runs under `artifacts`, in
+## ab.md. SHA and RUN_URL name the commit and the run.
+bench-report:
+	python3 -I bench/ci/ab.py artifacts --expected arm64,x86-64,wasm --sha "$$SHA" --run-url "$$RUN_URL" > ab.md
 
 ## Serves target/site on PORT (default 18767).
 PORT ?= 18767
