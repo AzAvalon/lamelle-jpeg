@@ -1,4 +1,5 @@
 /target*
+/.corpus
 # coverage, editors, rustfmt backups
 lcov.info
 **/*.rs.bk
