@@ -243,6 +243,12 @@ fn check<S: Simd<L>, const L: usize>(s: S) {
     check_colour(s);
     check_fused(s);
     check_upsampling(s);
+    check_transforms(s);
+}
+
+/// The 8 by 8, 4 by 4 and 2 by 2 transforms, of whole blocks and of top-left quarters.
+#[inline(always)]
+fn check_transforms<S: Simd<L>, const L: usize>(s: S) {
     for quant in &quants() {
         for chunk in blocks().as_chunks::<L>().0 {
             let refs: [&Block; L] = chunk.each_ref();
@@ -306,10 +312,30 @@ fn sse2_kernels_are_the_scalar_code() {
     check(super::vector::Sse2);
 }
 
+/// [`check`] with AVX2, each part in a function, and a stack frame, of its own: the kernels all
+/// inlined into one frame need more than the 2 MiB stack of a test thread in an unoptimised build
+/// (MemorySanitizer).
 #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
-#[target_feature(enable = "avx2")]
 fn check_avx2(s: super::vector::Avx2) {
-    check(s);
+    macro_rules! on_avx2 {
+        ($($part:ident),+) => {$({
+            #[target_feature(enable = "avx2")]
+            #[inline(never)]
+            fn part(s: super::vector::Avx2) {
+                $part(s);
+            }
+            // SAFETY: an `Avx2` exists only on a processor with AVX2 (`Avx2::detect`).
+            unsafe { part(s) };
+        })+};
+    }
+    on_avx2!(
+        check_12,
+        check_wide,
+        check_colour,
+        check_fused,
+        check_upsampling,
+        check_transforms
+    );
 }
 
 #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
@@ -319,8 +345,7 @@ fn avx2_kernels_are_the_scalar_code() {
         eprintln!("no AVX2 here: not tested");
         return;
     };
-    // SAFETY: the processor has AVX2.
-    unsafe { check_avx2(s) };
+    check_avx2(s);
 }
 
 #[cfg(target_arch = "aarch64")]
