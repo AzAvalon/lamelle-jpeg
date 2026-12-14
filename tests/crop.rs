@@ -210,6 +210,10 @@ fn a_crop_outside_the_image_is_refused() {
         assert_eq!(header.cropped_rect(8, crop), None, "{crop:?}");
         let options =
             DecodeOptions::new(PixelFormat::Rgb).with_crop(crop.x, crop.y, crop.width, crop.height);
+        assert_eq!(
+            options,
+            DecodeOptions::new(PixelFormat::Rgb).with_crop_rect(crop)
+        );
         let mut out = vec![0; 3 * width as usize * height as usize];
         assert_eq!(
             decoder.decode_into(&data, &options, &mut out, 3 * width as usize),

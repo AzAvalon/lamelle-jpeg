@@ -45,8 +45,9 @@ pub enum ColorTransform {
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 #[non_exhaustive]
 pub struct Limits {
-    /// Pixels of the frame (width times height). No limit by default: the caller's buffer
-    /// holds them.
+    /// Pixels of the frame (width times height), as its header declares them, whatever the
+    /// scale or the crop ([`DecodeOptions::with_crop`]): a crop of a frame over the limit is
+    /// refused too. No limit by default: the caller's buffer holds them.
     pub max_pixels: u64,
     /// Bytes that the decoder allocates for itself: the rows of samples it works on and, for
     /// progressive and other multi-scan images, the coefficients of the whole frame. 1 GiB by
@@ -93,17 +94,25 @@ impl Limits {
 /// A rectangle of pixels of the decoded image, scaled as the decode is: what
 /// [`DecodeOptions::with_crop`] asks for, and what [`Header::cropped_rect`](crate::Header::cropped_rect)
 /// says is decoded.
+///
+/// Its four fields are all there is to a rectangle, and stay so: it is not `#[non_exhaustive]`,
+/// so that it can be built with a struct literal and taken apart with a pattern.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
 pub struct Rect {
     /// The first column, from the left of the image.
     pub x: u32,
     /// The first row, from the top of the image.
     pub y: u32,
+    /// Columns, from `x`: the rectangle ends before column `x + width`.
     pub width: u32,
+    /// Rows, from `y`: the rectangle ends before row `y + height`.
     pub height: u32,
 }
 
 impl Rect {
+    /// The rectangle of `width` by `height` pixels from column `x` and row `y`. Nothing is
+    /// checked: an empty rectangle, or one past `u32::MAX`, is a crop that the decode refuses
+    /// ([`crate::Error::InvalidCrop`]).
     pub const fn new(x: u32, y: u32, width: u32, height: u32) -> Self {
         Self {
             x,
@@ -216,12 +225,20 @@ impl DecodeOptions {
     /// crop may succeed where the whole image fails. Lenient decoding decodes every interval
     /// before the last row, and gives the pixels of the whole image whatever the data.
     ///
-    /// A crop that is empty or not within the scaled image is [`crate::Error::InvalidCrop`].
+    /// A crop that is empty or not within the scaled image is [`crate::Error::InvalidCrop`] (one
+    /// error for both).
     /// The planes ([`Decoder::decode_planes_into`](crate::Decoder::decode_planes_into)) and
     /// lossless images are not cropped ([`crate::Error::Unsupported`]).
     #[must_use]
-    pub const fn with_crop(mut self, x: u32, y: u32, width: u32, height: u32) -> Self {
-        self.crop = Some(Rect::new(x, y, width, height));
+    pub const fn with_crop(self, x: u32, y: u32, width: u32, height: u32) -> Self {
+        self.with_crop_rect(Rect::new(x, y, width, height))
+    }
+
+    /// [`Self::with_crop`] of a [`Rect`], as [`Header::cropped_rect`](crate::Header::cropped_rect)
+    /// takes it.
+    #[must_use]
+    pub const fn with_crop_rect(mut self, crop: Rect) -> Self {
+        self.crop = Some(crop);
         self
     }
 }

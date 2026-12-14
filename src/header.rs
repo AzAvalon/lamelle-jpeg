@@ -132,6 +132,10 @@ impl Header {
     /// horizontal sampling factor, or the scaled block width alone for one component), its width
     /// grown by as much; the rest as `crop` has it. None if `crop` is empty or not within
     /// [`Self::scaled_size`].
+    ///
+    /// The rectangle depends on the header alone, not on whether the decode takes a crop: for a
+    /// lossless image ([`Coding::Lossless`]) this gives the rectangle (`crop` itself, its blocks
+    /// being one pixel), but a decode of it with a crop is [`crate::Error::Unsupported`].
     pub fn cropped_rect(&self, eighths: u8, crop: Rect) -> Option<Rect> {
         let (width, height) = self.scaled_size(eighths);
         let right = crop.x.checked_add(crop.width)?;
