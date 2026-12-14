@@ -43,7 +43,7 @@ fn bgr_is_rgb_with_red_and_blue_swapped() {
             }
         }
     }
-    assert!(checked > 100, "{checked}");
+    assert!(checked > if reduced() { 60 } else { 100 }, "{checked}");
 }
 
 #[test]
