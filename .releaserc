@@ -68,7 +68,8 @@
         "assets": [
           "CHANGELOG.md",
           "Cargo.lock",
-          "Cargo.toml"
+          "Cargo.toml",
+          "bench/Cargo.toml"
         ],
         "message": "chore(release): ${nextRelease.version}\n\n[skip ci]"
       }
