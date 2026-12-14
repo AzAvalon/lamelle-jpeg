@@ -38,11 +38,13 @@ pub(crate) use idct12::inverse_transform_12;
 #[cfg(feature = "fuzzing")]
 pub(crate) use isa::{available as available_isas, with as with_isa};
 pub(crate) use rows::{
-    rgb_row, rgba_row, upsample_h2v1, upsample_h2v2, ycc_h2v1_rgb_row, ycc_h2v1_rgba_row,
+    rgb_row, rgba_row, upsample_h2v1, upsample_h2v2, ycc_bgr_row, ycc_bgra_row, ycc_h2v1_bgr_row,
+    ycc_h2v1_bgra_row, ycc_h2v1_rgb_row, ycc_h2v1_rgba_row, ycc_h2v2_bgr_row, ycc_h2v2_bgra_row,
     ycc_h2v2_rgb_row, ycc_h2v2_rgba_row, ycc_rgb_row, ycc_rgba_row,
 };
 pub(crate) use wide::{
-    rgb16_row, rgba16_row, upsample12_h2v1, upsample12_h2v2, ycc12_rgb_row, ycc12_rgba_row,
+    rgb16_row, rgba16_row, upsample12_h2v1, upsample12_h2v2, ycc12_bgr_row, ycc12_bgra_row,
+    ycc12_rgb_row, ycc12_rgba_row,
 };
 
 #[cfg(test)]

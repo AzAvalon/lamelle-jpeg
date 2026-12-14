@@ -11,13 +11,17 @@ pub enum PixelFormat {
     Rgba,
     /// Luminance (L): the Y of YCbCr, or computed from RGB as libjpeg does.
     Gray,
+    /// Blue, green, red: [`Self::Rgb`] the other way round, as libjpeg-turbo's `JCS_EXT_BGR`.
+    Bgr,
+    /// Blue, green, red, and alpha 255, as libjpeg-turbo's `JCS_EXT_BGRA`.
+    Bgra,
 }
 
 impl PixelFormat {
     pub const fn bytes_per_pixel(self) -> usize {
         match self {
-            Self::Rgb => 3,
-            Self::Rgba => 4,
+            Self::Rgb | Self::Bgr => 3,
+            Self::Rgba | Self::Bgra => 4,
             Self::Gray => 1,
         }
     }

@@ -25,6 +25,8 @@ fn turbo_wide(
     let (pixel_format, size) = match format {
         PixelFormat::Rgb => (raw::TJPF_TJPF_RGB, 3),
         PixelFormat::Rgba => (raw::TJPF_TJPF_RGBA, 4),
+        PixelFormat::Bgr => (raw::TJPF_TJPF_BGR, 3),
+        PixelFormat::Bgra => (raw::TJPF_TJPF_BGRA, 4),
         _ => (raw::TJPF_TJPF_GRAY, 1),
     };
     let mut out = vec![0u16; width * size * height];
@@ -128,6 +130,8 @@ libfuzzer_sys::fuzz_target!(|data: &[u8]| {
     let format = match options.format {
         PixelFormat::Rgb => turbojpeg::PixelFormat::RGB,
         PixelFormat::Rgba => turbojpeg::PixelFormat::RGBA,
+        PixelFormat::Bgr => turbojpeg::PixelFormat::BGR,
+        PixelFormat::Bgra => turbojpeg::PixelFormat::BGRA,
         _ => turbojpeg::PixelFormat::GRAY,
     };
     let pitch = scaled.width * format.size();

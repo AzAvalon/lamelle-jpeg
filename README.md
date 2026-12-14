@@ -29,9 +29,9 @@ decoder.decode_into(&tile, &DecodeOptions::new(PixelFormat::Rgb), &mut pixels, s
 ## What it reads
 
 It reads baseline, extended, progressive, arithmetic-coded and lossless JPEG, with any sampling
-factors that libjpeg-turbo accepts. It writes RGB, RGBA or gray pixels, at full size or scaled by
-1/8 to 7/8. Arithmetic-coded lossless images (SOF11) are refused with `Error::Unsupported`, and so
-is a lossless YCbCr image decoded into pixels (its planes do decode).
+factors that libjpeg-turbo accepts. It writes RGB, RGBA, BGR, BGRA or gray pixels, at full size or
+scaled by 1/8 to 7/8. Arithmetic-coded lossless images (SOF11) are refused with
+`Error::Unsupported`, and so is a lossless YCbCr image decoded into pixels (its planes do decode).
 
 - `read_header` reads the size, components, sampling, precision, coding, restart interval and
   colour markers without decoding the image.

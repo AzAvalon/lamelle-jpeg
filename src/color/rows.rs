@@ -24,6 +24,16 @@ fn put_rgb(out: &mut [u8], format: PixelFormat, pixels: impl Iterator<Item = [u8
                 *to = [r, g, b, 255];
             }
         }
+        PixelFormat::Bgr => {
+            for (to, [r, g, b]) in out.as_chunks_mut::<3>().0.iter_mut().zip(pixels) {
+                *to = [b, g, r];
+            }
+        }
+        PixelFormat::Bgra => {
+            for (to, [r, g, b]) in out.as_chunks_mut::<4>().0.iter_mut().zip(pixels) {
+                *to = [b, g, r, 255];
+            }
+        }
         PixelFormat::Gray => {
             for (to, [r, g, b]) in out.iter_mut().zip(pixels) {
                 let sum = RED_IN_GRAY * u32::from(r)
@@ -39,19 +49,22 @@ fn put_rgb(out: &mut [u8], format: PixelFormat, pixels: impl Iterator<Item = [u8
 #[cfg(feature = "simd")]
 type RowKernel = fn(&[u8], &[u8], &[u8], &mut [u8]) -> usize;
 
-/// How many pixels the vector kernel `kernel` has done, and the rest of the rows and of `out`.
+/// How many pixels the vector kernel of `format` (RGB, RGBA, BGR or BGRA, in this order) has
+/// done, and the rest of the rows and of `out`.
 #[cfg(feature = "simd")]
 #[inline(always)]
 fn vector_part<'r, 'o>(
     rows: [&'r [u8]; 3],
     out: &'o mut [u8],
     format: PixelFormat,
-    [rgb, rgba]: [RowKernel; 2],
+    [rgb, rgba, bgr, bgra]: [RowKernel; 4],
 ) -> ([&'r [u8]; 3], &'o mut [u8]) {
     let [a, b, c] = rows;
     let done = match format {
         PixelFormat::Rgb => rgb(a, b, c, out),
         PixelFormat::Rgba => rgba(a, b, c, out),
+        PixelFormat::Bgr => bgr(a, b, c, out),
+        PixelFormat::Bgra => bgra(a, b, c, out),
         PixelFormat::Gray => 0,
     };
     let rest = |row: &'r [u8]| row.get(done..).unwrap_or_default();
@@ -71,7 +84,12 @@ pub(crate) fn ycc(y: &[u8], cb: &[u8], cr: &[u8], out: &mut [u8], format: PixelF
         [y, cb, cr],
         out,
         format,
-        [simd::ycc_rgb_row, simd::ycc_rgba_row],
+        [
+            simd::ycc_rgb_row,
+            simd::ycc_rgba_row,
+            simd::ycc_bgr_row,
+            simd::ycc_bgra_row,
+        ],
     );
     let pixels = y
         .iter()
@@ -127,8 +145,18 @@ pub(crate) fn ycc_upsampled_rest(
 }
 
 pub(crate) fn rgb(r: &[u8], g: &[u8], b: &[u8], out: &mut [u8], format: PixelFormat) {
+    // BGR pixels are the RGB pixels of the rows taken the other way round.
     #[cfg(feature = "simd")]
-    let ([r, g, b], out) = vector_part([r, g, b], out, format, [simd::rgb_row, simd::rgba_row]);
+    let ([r, g, b], out) = {
+        let kernels = [simd::rgb_row, simd::rgba_row, simd::rgb_row, simd::rgba_row];
+        match format {
+            PixelFormat::Bgr | PixelFormat::Bgra => {
+                let ([b, g, r], out) = vector_part([b, g, r], out, format, kernels);
+                ([r, g, b], out)
+            }
+            _ => vector_part([r, g, b], out, format, kernels),
+        }
+    };
     put_rgb(
         out,
         format,

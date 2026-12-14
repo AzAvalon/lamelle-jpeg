@@ -60,6 +60,8 @@ impl TurboRaw {
             Format::Rgb => raw::TJPF_TJPF_RGB,
             Format::Rgba => raw::TJPF_TJPF_RGBA,
             Format::Gray => raw::TJPF_TJPF_GRAY,
+            Format::Bgr => raw::TJPF_TJPF_BGR,
+            Format::Bgra => raw::TJPF_TJPF_BGRA,
         };
         #[allow(
             clippy::unnecessary_cast,
@@ -155,6 +157,8 @@ impl TurboRaw {
             Format::Rgb => raw::TJPF_TJPF_RGB,
             Format::Rgba => raw::TJPF_TJPF_RGBA,
             Format::Gray => raw::TJPF_TJPF_GRAY,
+            Format::Bgr => raw::TJPF_TJPF_BGR,
+            Format::Bgra => raw::TJPF_TJPF_BGRA,
         };
         #[allow(
             clippy::unnecessary_cast,

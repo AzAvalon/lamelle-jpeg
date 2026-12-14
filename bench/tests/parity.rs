@@ -53,7 +53,13 @@ fn lamelle_jpeg_gives_the_bytes_of_libjpeg_turbo() {
                 .0
                 .read_header(&tile.data)
                 .is_ok_and(|it| it.coding == lamelle_jpeg::Coding::Lossless);
-            for format in [Format::Rgb, Format::Rgba, Format::Gray] {
+            for format in [
+                Format::Rgb,
+                Format::Rgba,
+                Format::Gray,
+                Format::Bgr,
+                Format::Bgra,
+            ] {
                 for eighths in if lossless { 8..=8 } else { 1..=8 } {
                     // What libjpeg-turbo refuses (gray from lossless RGB) is not compared.
                     let Ok(expected) = decode(&mut turbo, &tile.data, format, eighths) else {
@@ -132,7 +138,13 @@ fn wide_samples_are_those_of_libjpeg_turbo() {
     let mut checks = 0;
     for tile in wide_files() {
         let header = lamelle.read_header(&tile.data).unwrap();
-        for format in [Format::Rgb, Format::Rgba, Format::Gray] {
+        for format in [
+            Format::Rgb,
+            Format::Rgba,
+            Format::Gray,
+            Format::Bgr,
+            Format::Bgra,
+        ] {
             let (expected, got) = if header.is_wide() {
                 let Ok(expected) = turbo.decode_wide(&tile.data, format) else {
                     continue;
@@ -141,6 +153,8 @@ fn wide_samples_are_those_of_libjpeg_turbo() {
                     Format::Rgb => lamelle_jpeg::PixelFormat::Rgb,
                     Format::Rgba => lamelle_jpeg::PixelFormat::Rgba,
                     Format::Gray => lamelle_jpeg::PixelFormat::Gray,
+                    Format::Bgr => lamelle_jpeg::PixelFormat::Bgr,
+                    Format::Bgra => lamelle_jpeg::PixelFormat::Bgra,
                 };
                 let stride = header.width as usize * format.bytes_per_pixel();
                 let mut got = vec![0u16; stride * header.height as usize];
@@ -291,6 +305,7 @@ fn crops_are_rectangles_of_libjpeg_turbos_image() {
             (Format::Rgb, lamelle_jpeg::PixelFormat::Rgb),
             (Format::Rgba, lamelle_jpeg::PixelFormat::Rgba),
             (Format::Gray, lamelle_jpeg::PixelFormat::Gray),
+            (Format::Bgra, lamelle_jpeg::PixelFormat::Bgra),
         ] {
             for eighths in [8, 5, 4, 2, 1] {
                 let Ok(whole) = decode(&mut turbo, data, format, eighths) else {

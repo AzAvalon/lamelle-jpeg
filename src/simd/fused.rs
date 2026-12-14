@@ -89,14 +89,16 @@ fn chroma<S: Simd<L>, const L: usize, const TWO_ROWS: bool>(
 }
 
 /// Converts a row: `y` has a sample per pixel, `cb` and `cr` one per two pixels (`[near, far]`,
-/// one sample early). Writes `BYTES` per pixel; returns how many pixels are done: all of a row at
-/// least a vector wide but its last pixel if that is odd, else none (and none on SSE2).
+/// one sample early). Writes `BYTES` per pixel (`BGR`: blue first); returns how many pixels are
+/// done: all of a row at least a vector wide but its last pixel if that is odd, else none (and
+/// none on SSE2).
 #[inline(always)]
 pub(crate) fn ycc_upsampled<
     S: Simd<L>,
     const L: usize,
     const BYTES: usize,
     const TWO_ROWS: bool,
+    const BGR: bool,
 >(
     s: S,
     y: &[u8],
@@ -113,20 +115,26 @@ pub(crate) fn ycc_upsampled<
     let step = 16 * L;
     let mut x = 0;
     while x + step <= y.len() {
-        if !convert::<S, L, BYTES, TWO_ROWS>(s, y, cb, cr, out, x) {
+        if !convert::<S, L, BYTES, TWO_ROWS, BGR>(s, y, cb, cr, out, x) {
             return x;
         }
         x += step;
     }
     match last_vector(y.len(), step, x) {
-        Some(last) if convert::<S, L, BYTES, TWO_ROWS>(s, y, cb, cr, out, last) => last + step,
+        Some(last) if convert::<S, L, BYTES, TWO_ROWS, BGR>(s, y, cb, cr, out, last) => last + step,
         _ => x,
     }
 }
 
 /// The `16 * L` pixels of a row from `x`, a pixel of its own: as [`ycc_upsampled`].
 #[inline(always)]
-fn convert<S: Simd<L>, const L: usize, const BYTES: usize, const TWO_ROWS: bool>(
+fn convert<
+    S: Simd<L>,
+    const L: usize,
+    const BYTES: usize,
+    const TWO_ROWS: bool,
+    const BGR: bool,
+>(
     s: S,
     y: &[u8],
     cb: [&[u8]; 2],
@@ -149,14 +157,15 @@ fn convert<S: Simd<L>, const L: usize, const BYTES: usize, const TWO_ROWS: bool>
     };
     let low = convert8(s, s.zip_low8(luma, s.zero()), cb_low, cr_low);
     let high = convert8(s, s.zip_high8(luma, s.zero()), cb_high, cr_high);
-    let rgb = [
+    let [r, g, b] = [
         s.pack16(low[0], high[0]),
         s.pack16(low[1], high[1]),
         s.pack16(low[2], high[2]),
     ];
+    let pixels = if BGR { [b, g, r] } else { [r, g, b] };
     let mut out_at = at;
     for it in &mut out_at {
         *it *= BYTES;
     }
-    store16::<S, L, BYTES>(s, rgb, out, out_at)
+    store16::<S, L, BYTES>(s, pixels, out, out_at)
 }

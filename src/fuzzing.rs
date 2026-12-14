@@ -81,13 +81,14 @@ const MAX_MEMORY: u64 = 1 << 26;
 /// Samples between the rows of the image, which decoding leaves as they are.
 const GAP: usize = 5;
 
-/// The options a mode byte picks: format (bits 0 and 1), scale (bits 2 to 4), colour
+/// The options a mode byte picks: format (bits 0 and 1: RGB, RGBA, gray, BGRA), scale (bits 2 to 4), colour
 /// transform (bits 5 and 6; 3 asks for the planes, [`wants_planes`]) and lenient decoding (bit 7).
 pub fn options(mode: u8) -> DecodeOptions {
     let format = match mode & 3 {
         0 => PixelFormat::Rgb,
         1 => PixelFormat::Rgba,
-        _ => PixelFormat::Gray,
+        2 => PixelFormat::Gray,
+        _ => PixelFormat::Bgra,
     };
     let transform = match mode >> 5 & 3 {
         1 => ColorTransform::None,

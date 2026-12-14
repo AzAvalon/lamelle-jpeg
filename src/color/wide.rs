@@ -29,6 +29,16 @@ fn put_rgb(out: &mut [u16], format: PixelFormat, max: u16, pixels: impl Iterator
                 *to = [r, g, b, max];
             }
         }
+        PixelFormat::Bgr => {
+            for (to, [r, g, b]) in out.as_chunks_mut::<3>().0.iter_mut().zip(pixels) {
+                *to = [b, g, r];
+            }
+        }
+        PixelFormat::Bgra => {
+            for (to, [r, g, b]) in out.as_chunks_mut::<4>().0.iter_mut().zip(pixels) {
+                *to = [b, g, r, max];
+            }
+        }
         PixelFormat::Gray => {
             for (to, [r, g, b]) in out.iter_mut().zip(pixels) {
                 let sum = RED_IN_GRAY * u64::from(r)
@@ -48,7 +58,7 @@ fn rest<'a>(
     done: usize,
 ) -> ([&'a [u16]; 3], &'a mut [u16]) {
     let from = [a, b, c].map(|row| row.get(done..).unwrap_or_default());
-    let channels = if format == PixelFormat::Rgba { 4 } else { 3 };
+    let channels = format.bytes_per_pixel();
     (from, out.get_mut(done * channels..).unwrap_or_default())
 }
 
@@ -68,9 +78,12 @@ pub(crate) fn ycc(
     }
     #[cfg(feature = "simd")]
     let done = match format {
-        PixelFormat::Rgb if bounded && max == 4095 => simd::ycc12_rgb_row(y, cb, cr, out),
-        PixelFormat::Rgba if bounded && max == 4095 => simd::ycc12_rgba_row(y, cb, cr, out),
-        _ => 0,
+        _ if !bounded || max != 4095 => 0,
+        PixelFormat::Rgb => simd::ycc12_rgb_row(y, cb, cr, out),
+        PixelFormat::Rgba => simd::ycc12_rgba_row(y, cb, cr, out),
+        PixelFormat::Bgr => simd::ycc12_bgr_row(y, cb, cr, out),
+        PixelFormat::Bgra => simd::ycc12_bgra_row(y, cb, cr, out),
+        PixelFormat::Gray => 0,
     };
     #[cfg(not(feature = "simd"))]
     let (done, _) = (0, bounded);
@@ -88,10 +101,13 @@ pub(crate) fn ycc(
 }
 
 pub(crate) fn rgb(r: &[u16], g: &[u16], b: &[u16], out: &mut [u16], format: PixelFormat, max: u16) {
+    // BGR pixels are the RGB pixels of the rows taken the other way round.
     #[cfg(feature = "simd")]
     let done = match format {
         PixelFormat::Rgb => simd::rgb16_row(r, g, b, out),
         PixelFormat::Rgba => simd::rgba16_row(r, g, b, out, max),
+        PixelFormat::Bgr => simd::rgb16_row(b, g, r, out),
+        PixelFormat::Bgra => simd::rgba16_row(b, g, r, out, max),
         PixelFormat::Gray => 0,
     };
     #[cfg(not(feature = "simd"))]

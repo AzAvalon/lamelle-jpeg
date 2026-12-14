@@ -9,13 +9,15 @@ pub enum Format {
     Rgb,
     Rgba,
     Gray,
+    Bgr,
+    Bgra,
 }
 
 impl Format {
     pub fn bytes_per_pixel(self) -> usize {
         match self {
-            Self::Rgb => 3,
-            Self::Rgba => 4,
+            Self::Rgb | Self::Bgr => 3,
+            Self::Rgba | Self::Bgra => 4,
             Self::Gray => 1,
         }
     }
@@ -59,6 +61,8 @@ impl Decode for Lamelle {
             Format::Rgb => lamelle_jpeg::PixelFormat::Rgb,
             Format::Rgba => lamelle_jpeg::PixelFormat::Rgba,
             Format::Gray => lamelle_jpeg::PixelFormat::Gray,
+            Format::Bgr => lamelle_jpeg::PixelFormat::Bgr,
+            Format::Bgra => lamelle_jpeg::PixelFormat::Bgra,
         };
         let options = lamelle_jpeg::DecodeOptions::new(format).with_scale(eighths);
         self.0.decode_into(data, &options, out, stride)?;
@@ -102,6 +106,8 @@ impl Decode for Turbo {
             Format::Rgb => turbojpeg::PixelFormat::RGB,
             Format::Rgba => turbojpeg::PixelFormat::RGBA,
             Format::Gray => turbojpeg::PixelFormat::GRAY,
+            Format::Bgr => turbojpeg::PixelFormat::BGR,
+            Format::Bgra => turbojpeg::PixelFormat::BGRA,
         };
         let image = Image {
             pixels: out,
@@ -175,7 +181,7 @@ impl Decode for Petunia {
         let color = match format {
             Format::Rgb => petunia_jpeg::Color::Rgb,
             Format::Gray => petunia_jpeg::Color::Luma,
-            Format::Rgba => return Err("petunia-jpeg: no RGBA".into()),
+            _ => return Err("petunia-jpeg: RGB or gray only".into()),
         };
         if eighths != 8 {
             return Err("petunia-jpeg: full size only here".into());

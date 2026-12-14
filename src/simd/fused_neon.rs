@@ -148,13 +148,13 @@ fn convert8_centered(y: int16x8_t, cb: int16x8_t, cr: int16x8_t) -> [int16x8_t; 
     ]
 }
 
-/// 16 pixels: luma bytes, centered chroma, to `to` (`BYTES` each).
+/// 16 pixels: luma bytes, centered chroma, to `to` (`BYTES` each; `BGR`: blue first).
 ///
 /// # Safety
 /// `to` is writable for `16 * BYTES` bytes.
 #[inline]
 #[target_feature(enable = "neon")]
-unsafe fn store_pixels<const BYTES: usize>(
+unsafe fn store_pixels<const BYTES: usize, const BGR: bool>(
     luma: uint8x16_t,
     cb: uint8x16_t,
     cr: uint8x16_t,
@@ -171,6 +171,7 @@ unsafe fn store_pixels<const BYTES: usize>(
     let r = vqmovun_high_s16(vqmovun_s16(low[0]), high[0]);
     let g = vqmovun_high_s16(vqmovun_s16(low[1]), high[1]);
     let b = vqmovun_high_s16(vqmovun_s16(low[2]), high[2]);
+    let (r, b) = if BGR { (b, r) } else { (r, b) };
     if BYTES == 3 {
         // SAFETY: `to` is writable for 48 bytes (the caller).
         unsafe { vst3q_u8(to, uint8x16x3_t(r, g, b)) };
@@ -182,10 +183,10 @@ unsafe fn store_pixels<const BYTES: usize>(
 }
 
 /// Converts a row: `y` has a sample per pixel, `cb` and `cr` one per two pixels (`[near, far]`,
-/// one sample early). Writes `BYTES` per pixel; returns how many pixels are done: all of a row at
-/// least 16 wide but its last pixel if that is odd, else none.
+/// one sample early). Writes `BYTES` per pixel (`BGR`: blue first); returns how many pixels are
+/// done: all of a row at least 16 wide but its last pixel if that is odd, else none.
 #[target_feature(enable = "neon")]
-pub(crate) fn ycc_upsampled<const BYTES: usize, const TWO_ROWS: bool>(
+pub(crate) fn ycc_upsampled<const BYTES: usize, const TWO_ROWS: bool, const BGR: bool>(
     y: &[u8],
     cb: [&[u8]; 2],
     cr: [&[u8]; 2],
@@ -202,17 +203,18 @@ pub(crate) fn ycc_upsampled<const BYTES: usize, const TWO_ROWS: bool>(
     ) {
         let to = to.as_mut_ptr();
         // SAFETY: `to` has `32 * BYTES` bytes.
-        unsafe { store_pixels::<BYTES>(luma, blue[0], red[0], to) };
+        unsafe { store_pixels::<BYTES, BGR>(luma, blue[0], red[0], to) };
+        let to = to.wrapping_add(16 * BYTES);
         // SAFETY: as above.
-        unsafe { store_pixels::<BYTES>(luma_high, blue[1], red[1], to.wrapping_add(16 * BYTES)) };
+        unsafe { store_pixels::<BYTES, BGR>(luma_high, blue[1], red[1], to) };
         x += 32;
     }
     // then 16, and the rest with 16 more that overlap those before
-    if convert16::<BYTES, TWO_ROWS>(y, cb, cr, out, x) {
+    if convert16::<BYTES, TWO_ROWS, BGR>(y, cb, cr, out, x) {
         x += 16;
     }
     match last_vector(y.len(), 16, x) {
-        Some(last) if convert16::<BYTES, TWO_ROWS>(y, cb, cr, out, last) => last + 16,
+        Some(last) if convert16::<BYTES, TWO_ROWS, BGR>(y, cb, cr, out, last) => last + 16,
         _ => x,
     }
 }
@@ -220,7 +222,7 @@ pub(crate) fn ycc_upsampled<const BYTES: usize, const TWO_ROWS: bool>(
 /// The 16 pixels of a row from `x`, a pixel of its own: as [`ycc_upsampled`].
 #[inline]
 #[target_feature(enable = "neon")]
-fn convert16<const BYTES: usize, const TWO_ROWS: bool>(
+fn convert16<const BYTES: usize, const TWO_ROWS: bool, const BGR: bool>(
     y: &[u8],
     cb: [&[u8]; 2],
     cr: [&[u8]; 2],
@@ -246,6 +248,7 @@ fn convert16<const BYTES: usize, const TWO_ROWS: bool>(
     let r = vqmovun_high_s16(vqmovun_s16(low[0]), high[0]);
     let g = vqmovun_high_s16(vqmovun_s16(low[1]), high[1]);
     let b = vqmovun_high_s16(vqmovun_s16(low[2]), high[2]);
+    let (r, b) = if BGR { (b, r) } else { (r, b) };
     if BYTES == 3 {
         // SAFETY: writes the 48 bytes of `to`.
         unsafe { vst3q_u8(to.as_mut_ptr(), uint8x16x3_t(r, g, b)) };
@@ -257,10 +260,15 @@ fn convert16<const BYTES: usize, const TWO_ROWS: bool>(
     true
 }
 
-/// YCbCr to pixels, a sample of each per pixel. Writes `BYTES` per pixel; returns how many
-/// pixels are done.
+/// YCbCr to pixels, a sample of each per pixel. Writes `BYTES` per pixel (`BGR`: blue first);
+/// returns how many pixels are done.
 #[target_feature(enable = "neon")]
-pub(crate) fn ycc<const BYTES: usize>(y: &[u8], cb: &[u8], cr: &[u8], out: &mut [u8]) -> usize {
+pub(crate) fn ycc<const BYTES: usize, const BGR: bool>(
+    y: &[u8],
+    cb: &[u8],
+    cr: &[u8],
+    out: &mut [u8],
+) -> usize {
     let mut x = 0;
     while let (Some(luma), Some(blue), Some(red), Some(to)) = (
         load16(y, x),
@@ -269,7 +277,7 @@ pub(crate) fn ycc<const BYTES: usize>(y: &[u8], cb: &[u8], cr: &[u8], out: &mut 
         out.get_mut(BYTES * x..BYTES * (x + 16)),
     ) {
         // SAFETY: `to` has `16 * BYTES` bytes.
-        unsafe { store_pixels::<BYTES>(luma, blue, red, to.as_mut_ptr()) };
+        unsafe { store_pixels::<BYTES, BGR>(luma, blue, red, to.as_mut_ptr()) };
         x += 16;
     }
     x

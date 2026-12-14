@@ -162,8 +162,12 @@ impl Sample for u8 {
         let kernel = match (format, two_rows, two_rows_too) {
             (PixelFormat::Rgb, true, true) => simd::ycc_h2v2_rgb_row,
             (PixelFormat::Rgba, true, true) => simd::ycc_h2v2_rgba_row,
+            (PixelFormat::Bgr, true, true) => simd::ycc_h2v2_bgr_row,
+            (PixelFormat::Bgra, true, true) => simd::ycc_h2v2_bgra_row,
             (PixelFormat::Rgb, false, false) => simd::ycc_h2v1_rgb_row,
             (PixelFormat::Rgba, false, false) => simd::ycc_h2v1_rgba_row,
+            (PixelFormat::Bgr, false, false) => simd::ycc_h2v1_bgr_row,
+            (PixelFormat::Bgra, false, false) => simd::ycc_h2v1_bgra_row,
             _ => return false,
         };
         match kernel(luma, cb, cr, out) {
