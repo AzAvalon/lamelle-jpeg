@@ -368,3 +368,44 @@ fn crops_of_a_wide_frame_of_restart_intervals() {
         }
     }
 }
+
+/// Restart intervals that cross the batches of MCUs and the rows (tools/make-crop.sh): 3 and 7
+/// MCUs, and two rows and one MCU, on a frame 63 MCUs of 4:2:0 wide (16 a batch), 126 of 4:4:4
+/// (32 a batch) and of gray (96 a batch). An interval passed over that runs past the batch, or
+/// past the row, is passed over to its end, not decoded again from the next batch: the crops
+/// to the right of the frame and rows below its top, strict, give the whole image's pixels.
+#[test]
+fn intervals_passed_over_across_batches_and_rows() {
+    let mut decoder = Decoder::new();
+    let dir = synthetic_dir().join("../crop");
+    for name in [
+        "wide-420-restart-3.jpg",
+        "wide-420-restart-7.jpg",
+        "wide-420-restart-127.jpg",
+        "wide-444-restart-7.jpg",
+        "wide-gray-restart-253.jpg",
+    ] {
+        let data = std::fs::read(dir.join(name)).unwrap();
+        let header = decoder.read_header(&data).unwrap();
+        assert!(header.restart_interval > 0, "{name}");
+        for format in [PixelFormat::Rgb, PixelFormat::Gray] {
+            for eighths in [8, 4] {
+                let options = DecodeOptions::new(format).with_scale(eighths);
+                check_crops(&mut decoder, name, &data, &options, 16);
+                // a column of each iMCU from the right half, at the top, the middle and the bottom
+                let (width, height) = header.scaled_size(eighths);
+                let whole = decode_with(&mut decoder, &data, &options).unwrap();
+                let bytes = format.bytes_per_pixel();
+                for x in (width / 2..width).step_by(16 * usize::from(eighths) / 8 + 1) {
+                    for (y, h) in [(0, 1), (height / 2, 2), (height - 1, 1)] {
+                        let crop = Rect::new(x, y, (width - x).min(5), h);
+                        let label = format!("{name} {format:?} {eighths}/8 {crop:?}");
+                        let (got, rect) = decode_crop(&mut decoder, &data, &options, crop)
+                            .unwrap_or_else(|error| panic!("{label}: {error}"));
+                        assert!(got == cut(&whole, width, bytes, rect), "{label}");
+                    }
+                }
+            }
+        }
+    }
+}
