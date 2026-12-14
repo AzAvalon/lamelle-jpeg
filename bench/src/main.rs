@@ -6,6 +6,8 @@
 //!   lamelle-jpeg-bench external <id> -reps <n> <files> | -fnv <files>   (an external decoder)
 //!   lamelle-jpeg-bench wide --corpus <name>=<dir> ... [--rounds 7] [--reps 5]
 //!                           (images of more than 8 bits, against libjpeg-turbo: `wide.rs`)
+//!   lamelle-jpeg-bench crop [--reps 21]
+//!                           (crops against the whole image, on images made on the spot: `crop.rs`)
 //!
 //! All files of a corpus are in memory. A measurement is a child process: two warm-up passes over
 //! the corpus, then `reps` timed passes, the median kept, and the child's peak memory. The parent
@@ -566,6 +568,18 @@ fn wide(args: &[String]) -> Result<(), Error> {
     Ok(())
 }
 
+/// The table of `crop.rs`, in Markdown, on stdout.
+#[cfg(not(target_family = "wasm"))]
+fn crop(args: &[String]) -> Result<(), Error> {
+    let reps: usize = arg(args, "--reps").unwrap_or_else(|| "21".into()).parse()?;
+    println!("| image and crop | whole (ms) | crop (ms) | speed-up |");
+    println!("|---|---:|---:|---:|");
+    for (name, whole, crop) in lamelle_jpeg_bench::crop::run(reps)? {
+        println!("| {name} | {whole:.3} | {crop:.3} | {:.2}x |", whole / crop);
+    }
+    Ok(())
+}
+
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().collect();
     let result = match args.get(1).map(String::as_str) {
@@ -575,9 +589,12 @@ fn main() -> ExitCode {
         Some("run") => run(&args),
         #[cfg(not(target_family = "wasm"))]
         Some("wide") => wide(&args).map(|()| true),
-        _ => {
-            Err("usage: lamelle-jpeg-bench run|time|external|wide ... (see bench/README.md)".into())
-        }
+        #[cfg(not(target_family = "wasm"))]
+        Some("crop") => crop(&args).map(|()| true),
+        _ => Err(
+            "usage: lamelle-jpeg-bench run|time|external|wide|crop ... (see bench/README.md)"
+                .into(),
+        ),
     };
     match result {
         Ok(true) => ExitCode::SUCCESS,

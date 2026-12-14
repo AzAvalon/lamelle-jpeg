@@ -7,15 +7,16 @@ use crate::entropy::bit_reader::Window;
 use crate::entropy::huffman::DecodeTables;
 use crate::entropy::lossless;
 use crate::entropy::progressive::{self, Progressive};
-use crate::entropy::scan::{EntropyDecoder, Layout, Region, Regions, Restarts};
+use crate::entropy::scan::{EntropyDecoder, Layout, Region, Regions, Restarts, Slot};
 use crate::entropy::sequential::{BATCH_ROOM, Sequential, StepTables};
-use crate::output::{Output, Plane, Sample};
+use crate::output::{CropPlan, Output, Plane, Sample};
 use crate::slices::{batches, fill_up, wrapped, wrapped_mut};
 use crate::syntax::frame::{Frame, Grid, Process};
 use crate::syntax::scan_header::Scan;
 use crate::syntax::segments::Segments;
 use crate::syntax::tables::Tables;
 use crate::{Error, MAX_COMPONENTS, Result};
+use core::ops::Range;
 
 /// The most blocks that are decoded before they are transformed. They fit in the L1 cache.
 const BATCH_LEN: usize = 96;
@@ -122,7 +123,16 @@ impl Coefficients {
     ) -> Result<()> {
         let strips = frame.size_in_mcus().high;
         let mut smoothed = [block::ZERO; smoothing::BATCH_LEN];
-        for strip in 0..strips {
+        // a crop takes the blocks of some MCU columns in some strips
+        let (mcu_columns, first_strip, end_strip) = match output.crop_plan() {
+            Some(plan) => (plan.mcu_columns.clone(), plan.first_strip, plan.end_strip),
+            None => (0..frame.size_in_mcus().wide, 0, strips),
+        };
+        for strip in 0..end_strip.min(strips) {
+            if strip < first_strip {
+                output.finish_strip()?;
+                continue;
+            }
             let components = frame.components().iter().zip(&mut output.planes);
             for (index, (component, plane)) in components.enumerate() {
                 if plane.is_unused() {
@@ -138,11 +148,14 @@ impl Coefficients {
                     });
                     row.get(..wide).unwrap_or_default()
                 };
+                let first = (mcu_columns.start * component.h).min(wide);
+                let end = (mcu_columns.end * component.h).min(wide);
                 let top = strip * component.v;
                 let rows = component.v.min(high - top);
                 for y in top..top + rows {
                     let Some(accuracy) = accuracy else {
-                        plane.put(row(y), quant, 0, y)?;
+                        let blocks = row(y).get(first..end).unwrap_or_default();
+                        plane.put(blocks, quant, first, y)?;
                         continue;
                     };
                     // Like libjpeg, this takes all strips to have as many rows of blocks as this one.
@@ -151,8 +164,9 @@ impl Coefficients {
                     let around = [y - above, y - above.min(1), y, y + below.min(1), y + below];
                     let (around, is_late) = (around.map(row), strip > last_strip_with_data);
                     let accuracy = wrapped(accuracy, index);
-                    for x in (0..wide).step_by(smoothed.len()) {
+                    for x in (first..end).step_by(smoothed.len()) {
                         let out = accuracy.smooth(is_late, quant, &around, x, &mut smoothed);
+                        let out = out.get(..end - x).unwrap_or(out);
                         plane.put(out, quant, x, y)?;
                     }
                 }
@@ -186,6 +200,78 @@ impl<S: Sample> Target<'_, '_, S> {
                     *old.dc_mut() = new.dc();
                 }
             }
+        }
+        Ok(())
+    }
+}
+
+/// Decodes MCUs of a sequential scan into the batch, for their blocks ([`Self::decode`]) or for
+/// the state of the decoder alone ([`Self::over`]).
+struct Pass<'p> {
+    restarts: &'p mut Restarts,
+    blocks: &'p mut [Block],
+    slots: &'p [Slot],
+    /// The most MCUs of a batch, and the blocks they take.
+    batch: usize,
+    used: usize,
+    strict: bool,
+    /// Whether [`Self::over`] passes over the rest of an interval without decoding it.
+    skips_intervals: bool,
+    /// MCUs after the MCUs of the last [`Self::over`] that it passed over already.
+    ahead: usize,
+}
+
+impl Pass<'_> {
+    /// Decodes `mcus` (a batch at most) into the batch, from its first MCU.
+    fn decode(&mut self, decoder: &mut dyn EntropyDecoder, mcus: Range<usize>) -> Result<bool> {
+        let Self {
+            restarts,
+            blocks,
+            slots,
+            strict,
+            ..
+        } = self;
+        decoder.decode_with_restarts(restarts, blocks, slots, mcus, *strict)
+    }
+
+    /// Zeros the blocks of the batch.
+    fn clear(&mut self) {
+        let used = self.blocks.get_mut(..self.used);
+        used.unwrap_or_default().fill(block::ZERO);
+    }
+
+    /// The MCUs `mcus` of a row, which nothing takes: decoded for the state of the decoder
+    /// (Huffman coding is serial), and dropped. With `skips_intervals`, the rest of each restart
+    /// interval that ends before the next MCU that is taken, `gap` MCUs from the first of `mcus`
+    /// (rows later, maybe), is not decoded: the next restart goes to its marker.
+    fn over(
+        &mut self,
+        decoder: &mut dyn EntropyDecoder,
+        mut mcus: Range<usize>,
+        mut gap: usize,
+    ) -> Result<()> {
+        let passed = self.ahead.min(mcus.len());
+        let gap_after = gap.saturating_sub(passed);
+        (self.ahead, mcus.start, gap) = (self.ahead - passed, mcus.start + passed, gap_after);
+        while !mcus.is_empty() && !decoder.is_over() {
+            if self.skips_intervals {
+                if let Some(number) = self.restarts.take_due() {
+                    decoder.check(self.strict)?;
+                    decoder.restart(number);
+                }
+                let left = self.restarts.left();
+                if left <= gap {
+                    self.restarts.advance(left);
+                    let here = left.min(mcus.len());
+                    (self.ahead, mcus.start, gap) = (left - here, mcus.start + here, gap - left);
+                    continue;
+                }
+            }
+            let count = mcus.len().min(self.batch);
+            self.decode(decoder, 0..count)?;
+            self.clear();
+            mcus.start += count;
+            gap = gap.saturating_sub(count);
         }
         Ok(())
     }
@@ -231,7 +317,9 @@ impl FrameDecoder<'_> {
             (false, true) => self.decode_only_scan(output, scratch)?,
             (false, false) => self.decode_scans(output, scratch)?,
         }
-        if is_only_scan && self.segments.next_scan(&self.frame)?.is_some() {
+        // A crop may stop before the end of the scan: what follows is not read.
+        let is_cropped = output.crop_plan().is_some();
+        if is_only_scan && !is_cropped && self.segments.next_scan(&self.frame)?.is_some() {
             return Err(Error::MarkerOutOfPlace);
         }
         if !output.is_complete() {
@@ -316,51 +404,117 @@ impl FrameDecoder<'_> {
         if let Target::Coefficients(all) = &mut target {
             fill_up(&mut all.blocks, all.regions.len, block::ZERO)?;
         }
+        // A crop (only the scan of an image decoded straight to its output has one) takes the
+        // blocks of some MCUs of some rows; strict decoding passes over whole restart intervals
+        // without them (`DecodeOptions::with_crop`).
+        let crop = match &target {
+            Target::Output(output, _) => output.crop_plan().cloned(),
+            Target::Coefficients(_) => None,
+        };
+        let skips_intervals = crop.is_some() && has_restarts && self.strict;
+        let mcu_rows = crop.as_ref().map_or(layout.mcus.high, |it| it.end_strip);
+        let mut pass = Pass {
+            restarts: &mut restarts,
+            blocks: &mut *blocks,
+            slots: slots.as_slice(),
+            batch,
+            used: regions.len,
+            strict: self.strict,
+            skips_intervals,
+            ahead: 0,
+        };
+        // MCUs from MCU `column` of row `row` to the next that the crop takes
+        let wide = layout.mcus.wide;
+        let gap = |row: usize, column: usize| {
+            let Some(CropPlan {
+                mcu_columns,
+                first_strip,
+                ..
+            }) = &crop
+            else {
+                return 0;
+            };
+            let next = match mcu_columns.start {
+                first if row < *first_strip => first_strip * wide + first,
+                first if column < first => row * wide + first,
+                first if column >= mcu_columns.end => (row + 1) * wide + first,
+                _ => row * wide + column,
+            };
+            next - (row * wide + column)
+        };
 
-        for mcu_row in 0..layout.mcus.high {
+        for mcu_row in 0..mcu_rows.min(layout.mcus.high) {
+            let keep = match &crop {
+                None => 0..layout.mcus.wide,
+                Some(CropPlan { first_strip, .. }) if mcu_row < *first_strip => 0..0,
+                Some(plan) => plan.mcu_columns.clone(),
+            };
+            // after the crop, the rest of its last row is not needed
+            let is_last = crop.is_some() && mcu_row + 1 == mcu_rows;
             for [first, count] in batches(layout.mcus.wide, batch) {
+                let span = first..first + count;
+                // the MCUs of the batch that the output takes (none: an empty range at its end)
+                let from = keep.start.clamp(span.start, span.end);
+                let kept = from..keep.end.clamp(from, span.end);
+                if is_last && kept.is_empty() && span.start >= keep.end {
+                    break;
+                }
                 if matches!(target, Target::Coefficients(_))
                     && !decoder.has_data()
-                    && (decoder.is_over() || restarts.skip(count))
+                    && (decoder.is_over() || pass.restarts.skip(count))
                 {
                     decoder.check(self.strict)?;
                     continue;
                 }
+                // `kept` of the MCUs are taken, decoded into the batch from its MCU `at`.
+                let at = if skips_intervals {
+                    0
+                } else {
+                    kept.start - span.start
+                };
+                let len = kept.len();
                 let rows = || {
                     layout.parts().iter().flat_map(|part| {
                         let Region { start, stride } = regions.of(part.index);
                         (0..part.v).map(move |y| {
                             let place = Place {
                                 component: part.index,
-                                x: first * part.h,
+                                x: from * part.h,
                                 y: mcu_row * part.v + y,
                             };
-                            let start = start + y * stride;
-                            (start..start + count * part.h, place)
+                            let start = start + y * stride + at * part.h;
+                            (start..start + len * part.h, place)
                         })
                     })
                 };
                 // `put` always takes the DC, so the blocks that the data does not reach need the old one.
                 if let Target::Coefficients(all) = &mut target {
                     for (row, place) in rows() {
-                        let row = blocks.get_mut(row).ok_or(Error::Internal)?;
+                        let row = pass.blocks.get_mut(row).ok_or(Error::Internal)?;
                         for (new, old) in row.iter_mut().zip(all.blocks_from(place)) {
                             *new.dc_mut() = old.dc();
                         }
                     }
                 }
-                decoder.decode_with_restarts(
-                    &mut restarts,
-                    blocks,
-                    slots.as_slice(),
-                    0..count,
-                    self.strict,
-                )?;
-                for (row, place) in rows() {
-                    target.put(blocks.get(row).ok_or(Error::Internal)?, place)?;
+                if skips_intervals {
+                    pass.over(decoder, span.start..kept.start, gap(mcu_row, span.start))?;
+                    if !kept.is_empty() {
+                        pass.decode(decoder, 0..kept.len())?;
+                    }
+                } else if !kept.is_empty() || crop.is_none() {
+                    // the batches of the whole image, whatever the crop
+                    pass.decode(decoder, 0..count)?;
+                } else {
+                    pass.over(decoder, span.clone(), 0)?;
+                    continue;
                 }
-                let used = blocks.get_mut(..regions.len);
-                used.unwrap_or_default().fill(block::ZERO);
+                for (row, place) in rows() {
+                    target.put(pass.blocks.get(row).ok_or(Error::Internal)?, place)?;
+                }
+                pass.clear();
+                if skips_intervals && !(is_last && kept.end >= keep.end) {
+                    pass.over(decoder, kept.end..span.end, gap(mcu_row, kept.end))?;
+                }
             }
             if let Target::Output(output, _) = &mut target {
                 output.finish_strip()?;

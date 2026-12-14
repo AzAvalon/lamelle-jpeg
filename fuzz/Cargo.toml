@@ -56,3 +56,10 @@ path = "fuzz_targets/header.rs"
 test = false
 doc = false
 bench = false
+
+[[bin]]
+name = "crop"
+path = "fuzz_targets/crop.rs"
+test = false
+doc = false
+bench = false

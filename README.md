@@ -46,6 +46,12 @@ is a lossless YCbCr image decoded into pixels (its planes do decode).
   more than 8 bits (`Error::WrongSampleType`).
 - `decode_planes_into` gives the components as coded, without upsampling or colour conversion, as
   TurboJPEG's `tj3DecompressToYUVPlanes8`.
+- `DecodeOptions::with_crop` decodes a rectangle of the image (scaled or not), as libjpeg-turbo's
+  `jpeg_crop_scanline` and `jpeg_skip_scanlines` do: its left edge moves to a whole iMCU, which
+  `Header::cropped_rect` tells. Only its blocks are transformed, upsampled and converted, and the
+  decode stops after its last row; with restart markers, strict decoding passes over the
+  intervals before it without decoding them. Its pixels are those of the whole image, byte for
+  byte, at its edges too (where libjpeg-turbo's own crop differs).
 
 A decoder that has decoded a tile allocates nothing for the next tile of the same layout.
 

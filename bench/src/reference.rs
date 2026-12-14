@@ -139,3 +139,196 @@ impl TurboRaw {
         Ok((planes.concat(), sizes))
     }
 }
+
+impl TurboRaw {
+    /// libjpeg-turbo's own crop (`tj3SetCroppingRegion()`, which runs `jpeg_crop_scanline()` and
+    /// `jpeg_skip_scanlines()`) of `data` at `eighths / 8`: the pixels of `width` by `height`
+    /// from `x` (a multiple of the scaled iMCU width) and `y`, rows packed.
+    pub fn decode_cropped(
+        &mut self,
+        data: &[u8],
+        format: Format,
+        eighths: u8,
+        [x, y, width, height]: [usize; 4],
+    ) -> Result<Vec<u8>, Error> {
+        let pixel_format = match format {
+            Format::Rgb => raw::TJPF_TJPF_RGB,
+            Format::Rgba => raw::TJPF_TJPF_RGBA,
+            Format::Gray => raw::TJPF_TJPF_GRAY,
+        };
+        #[allow(
+            clippy::unnecessary_cast,
+            reason = "the enum's type differs between targets"
+        )]
+        let pixel_format = pixel_format as i32;
+        self.header(data)?;
+        // TurboJPEG takes its own fractions only, in lowest terms
+        let common = [8, 4, 2, 1]
+            .into_iter()
+            .find(|it| eighths.is_multiple_of(*it));
+        let common = i32::from(common.unwrap_or(1));
+        let factor = raw::tjscalingfactor {
+            num: i32::from(eighths) / common,
+            denom: 8 / common,
+        };
+        let region = raw::tjregion {
+            x: i32::try_from(x)?,
+            y: i32::try_from(y)?,
+            w: i32::try_from(width)?,
+            h: i32::try_from(height)?,
+        };
+        // SAFETY: a live handle, and plain values.
+        let status = unsafe { raw::tj3SetScalingFactor(self.0, factor) };
+        // SAFETY: as above.
+        let status = status | unsafe { raw::tj3SetCroppingRegion(self.0, region) };
+        if status != 0 {
+            return Err("tj3SetScalingFactor or tj3SetCroppingRegion".into());
+        }
+        let pitch = width * format.bytes_per_pixel();
+        let mut out = vec![0; pitch * height];
+        // SAFETY: `out` holds the `height` rows of `pitch` bytes of the region.
+        let status = unsafe {
+            raw::tj3Decompress8(
+                self.0,
+                data.as_ptr(),
+                data.len() as raw::size_t,
+                out.as_mut_ptr(),
+                i32::try_from(pitch)?,
+                pixel_format,
+            )
+        };
+        // the next decode is whole, at full size
+        let whole = raw::tjregion {
+            x: 0,
+            y: 0,
+            w: 0,
+            h: 0,
+        };
+        let unscaled = raw::tjscalingfactor { num: 1, denom: 1 };
+        // SAFETY: a live handle, and plain values.
+        unsafe { raw::tj3SetCroppingRegion(self.0, whole) };
+        // SAFETY: as above.
+        unsafe { raw::tj3SetScalingFactor(self.0, unscaled) };
+        if status != 0 {
+            return Err(format!("tj3Decompress8: {status}").into());
+        }
+        Ok(out)
+    }
+}
+
+/// How [`Encoder::encode`] codes an image.
+#[derive(Clone, Copy, Debug)]
+pub struct Encoding {
+    /// `TJSAMP_*`: 0 4:4:4, 1 4:2:2, 2 4:2:0, 3 gray, 4 4:4:0, 5 4:1:1.
+    pub subsampling: i32,
+    pub quality: i32,
+    /// MCUs between restart markers, 0 for none.
+    pub restart_mcus: i32,
+    pub progressive: bool,
+    pub arithmetic: bool,
+}
+
+/// libjpeg-turbo's encoder (`tj3Compress8()`), for test and benchmark images made on the spot.
+pub struct Encoder(raw::tjhandle);
+
+impl Drop for Encoder {
+    fn drop(&mut self) {
+        // SAFETY: the handle came from `tj3Init` and is destroyed once.
+        unsafe { raw::tj3Destroy(self.0) };
+    }
+}
+
+impl Encoder {
+    pub fn new() -> Result<Self, Error> {
+        // SAFETY: no arguments but the kind of instance.
+        let handle = unsafe { raw::tj3Init(raw::TJINIT_TJINIT_COMPRESS as i32) };
+        if handle.is_null() {
+            return Err("tj3Init".into());
+        }
+        Ok(Self(handle))
+    }
+
+    /// The JPEG file of `rgb`, `width` by `height` pixels of 3 bytes, rows packed.
+    pub fn encode(
+        &mut self,
+        rgb: &[u8],
+        width: usize,
+        height: usize,
+        encoding: Encoding,
+    ) -> Result<Vec<u8>, Error> {
+        if rgb.len() != 3 * width * height {
+            return Err("encode: not width x height RGB pixels".into());
+        }
+        for (param, value) in [
+            (raw::TJPARAM_TJPARAM_SUBSAMP, encoding.subsampling),
+            (raw::TJPARAM_TJPARAM_QUALITY, encoding.quality),
+            (
+                raw::TJPARAM_TJPARAM_PROGRESSIVE,
+                encoding.progressive.into(),
+            ),
+            (raw::TJPARAM_TJPARAM_ARITHMETIC, encoding.arithmetic.into()),
+            (raw::TJPARAM_TJPARAM_RESTARTBLOCKS, encoding.restart_mcus),
+        ] {
+            #[allow(
+                clippy::unnecessary_cast,
+                reason = "the enum's type differs between targets"
+            )]
+            // SAFETY: a live handle, and plain values.
+            let status = unsafe { raw::tj3Set(self.0, param as i32, value) };
+            if status != 0 {
+                return Err(format!("tj3Set {param}").into());
+            }
+        }
+        let (mut buffer, mut len): (*mut u8, raw::size_t) = (core::ptr::null_mut(), 0);
+        #[allow(
+            clippy::unnecessary_cast,
+            reason = "the enum's type differs between targets"
+        )]
+        let rgb_format = raw::TJPF_TJPF_RGB as i32;
+        // SAFETY: `rgb` holds `height` rows of `3 * width` bytes; TurboJPEG allocates `buffer`.
+        let status = unsafe {
+            raw::tj3Compress8(
+                self.0,
+                rgb.as_ptr(),
+                i32::try_from(width)?,
+                i32::try_from(3 * width)?,
+                i32::try_from(height)?,
+                rgb_format,
+                &mut buffer,
+                &mut len,
+            )
+        };
+        let file = if status == 0 && !buffer.is_null() {
+            // SAFETY: TurboJPEG wrote `len` bytes at `buffer`.
+            Some(unsafe { core::slice::from_raw_parts(buffer, len as usize) }.to_vec())
+        } else {
+            None
+        };
+        // SAFETY: the buffer of tj3Compress8 (or null), freed once.
+        unsafe { raw::tj3Free(buffer.cast()) };
+        file.ok_or_else(|| format!("tj3Compress8: {status}").into())
+    }
+}
+
+/// A picture of `width` by `height` RGB pixels with smooth gradients, sharp coloured edges and
+/// noise: every chroma sample differs from its neighbours, so upsampling shows at crop edges.
+pub fn picture(width: usize, height: usize, seed: u32) -> Vec<u8> {
+    let mut state = seed | 1;
+    let mut noise = move || {
+        state ^= state << 13;
+        state ^= state >> 17;
+        state ^= state << 5;
+        (state >> 24) as i32 % 48 - 24
+    };
+    let mut rgb = Vec::with_capacity(3 * width * height);
+    for y in 0..height {
+        for x in 0..width {
+            let stripe = if (x / 7 + y / 5) % 3 == 0 { 90 } else { 0 };
+            let r = (x * 255 / width.max(1)) as i32 + stripe;
+            let g = (y * 255 / height.max(1)) as i32 - stripe;
+            let b = ((x ^ y) & 0xFF) as i32;
+            rgb.extend([r, g, b].map(|it| (it + noise()).clamp(0, 255) as u8));
+        }
+    }
+    rgb
+}

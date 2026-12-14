@@ -41,6 +41,9 @@ pub enum Error {
     /// ([`crate::Decoder::decode_into`] and [`crate::Decoder::decode_planes_into`] give this
     /// error for it).
     WrongSampleType,
+    /// The crop of [`crate::DecodeOptions::with_crop`] is empty, or not within the scaled
+    /// image.
+    InvalidCrop,
     /// For what the types allow and the code rules out.
     Internal,
 }
@@ -69,6 +72,7 @@ impl fmt::Display for Error {
             Self::FrameTooLarge => "frame larger than expected",
             Self::LimitExceeded => "image over the decoding limits",
             Self::WrongSampleType => "image of another sample size",
+            Self::InvalidCrop => "crop outside the image",
             Self::Internal => "internal error",
         })
     }

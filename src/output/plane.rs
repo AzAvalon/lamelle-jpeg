@@ -4,6 +4,7 @@ use super::sample::Sample;
 use crate::coefficients::block::{Block, Zigzag};
 use crate::slices::fill_up;
 use crate::{Error, Result};
+use core::ops::Range;
 
 /// Rows are padded to whole groups of this many samples, for the vector kernels.
 pub(super) const JPEG_PIXEL_GROUP: usize = 32;
@@ -48,6 +49,8 @@ pub(crate) struct Plane<S> {
     /// The pixels do not take this component (the chroma of gray pixels from YCbCr): its blocks
     /// are not transformed, as libjpeg's `component_needed`.
     pub(super) unused: bool,
+    /// The row of samples that `upsampled` repeats (`Upsampling::Repeat`), if any.
+    pub(super) repeated: Option<usize>,
 }
 
 impl<S> Default for Plane<S> {
@@ -63,6 +66,7 @@ impl<S> Default for Plane<S> {
             top: 0,
             upsampled: Vec::new(),
             unused: false,
+            repeated: None,
         }
     }
 }
@@ -165,31 +169,40 @@ impl<S: Sample> Plane<S> {
         self.top += self.strip_height;
     }
 
-    /// For the fused upsampling and colour kernels: the chroma rows of pixel row `y`, starting one
-    /// sample early (margins filled), and whether they blend two rows (2 by 2) or one (2 by 1).
+    /// For the fused upsampling and colour kernels: the chroma rows of pixel row `y` from pixel
+    /// `x` (even) on, starting one sample early (margins filled), and whether they blend two rows
+    /// (2 by 2) or one (2 by 1).
     #[cfg(feature = "simd")]
-    pub(super) fn chroma_rows(&self, y: usize) -> Option<([&[S]; 2], bool)> {
+    pub(super) fn chroma_rows(&self, y: usize, x: usize) -> Option<([&[S]; 2], bool)> {
+        fn from<S>(row: &[S], x: usize) -> &[S] {
+            row.get(x / 2..).unwrap_or_default()
+        }
         match self.upsampling {
-            Upsampling::BlendH2V2 => Some((self.nearest_rows(y, 1), true)),
+            Upsampling::BlendH2V2 => Some((self.nearest_rows(y, 1).map(|it| from(it, x)), true)),
             Upsampling::BlendH2V1 => {
-                let row = self.row(y, 1);
+                let row = from(self.row(y, 1), x);
                 Some(([row, row], false))
             }
             _ => None,
         }
     }
 
-    /// One sample for each pixel of row `y` of the image.
+    /// One sample for each pixel of row `y` of the image, from pixel `columns.start` on: those
+    /// of `columns` at least. `columns.start` is a multiple of the upsampling factor across.
     #[inline(always)]
-    pub(super) fn full_row(&mut self, y: usize) -> &[S] {
-        match self.upsampling {
+    pub(super) fn full_row(&mut self, y: usize, columns: Range<usize>) -> &[S] {
+        let start = columns.start;
+        let row = match self.upsampling {
             Upsampling::Repeat { h: 1, v: 1 } => self.row(y, 0),
             Upsampling::Repeat { h: 1, v } => self.row(y / v, 0),
-            _ => self.upsample(y),
-        }
+            _ => self.upsample(y, columns),
+        };
+        row.get(start..).unwrap_or_default()
     }
 
-    fn upsample(&mut self, y: usize) -> &[S] {
+    /// Row `y` upsampled, the pixels of `columns` at least; the samples of `columns` need those
+    /// next to them (the margins at the edges of the image).
+    fn upsample(&mut self, y: usize, columns: Range<usize>) -> &[S] {
         fn repeat<S: Copy, const N: usize>(out: &mut [S], row: &[S]) {
             for (out, &sample) in out.as_chunks_mut::<N>().0.iter_mut().zip(row) {
                 *out = [sample; N];
@@ -217,40 +230,53 @@ impl<S: Sample> Plane<S> {
             all.map(|((left, this), right)| [left, this, right])
         }
 
+        let Range { start, end } = columns;
+        // Blending 2 across: the samples from `first`, one early, and how many `columns` take.
+        let (first, wide) = (start / 2, end.div_ceil(2).min(self.width));
+        let wide = wide.saturating_sub(first);
         let mut out = core::mem::take(&mut self.upsampled);
         match self.upsampling {
             // `out` still has it from the row above.
-            Upsampling::Repeat { v, .. } if !y.is_multiple_of(v) => {}
+            Upsampling::Repeat { v, .. } if self.repeated == Some(y / v) => {}
             Upsampling::Repeat { h, v } => {
-                let row = self.row(y / v, 0).get(..self.width).unwrap_or_default();
+                let row = self.row(y / v, 0);
+                let row = row.get(start / h..end.div_ceil(h).min(self.width));
+                let (row, to) = (row.unwrap_or_default(), out.get_mut(start..));
+                let to = to.unwrap_or_default();
                 match h {
-                    2 => repeat::<S, 2>(&mut out, row),
-                    3 => repeat::<S, 3>(&mut out, row),
-                    _ => repeat::<S, 4>(&mut out, row),
+                    2 => repeat::<S, 2>(to, row),
+                    3 => repeat::<S, 3>(to, row),
+                    _ => repeat::<S, 4>(to, row),
                 }
+                self.repeated = Some(y / v);
             }
             Upsampling::BlendH2V1 => {
-                let row = self.row(y, 1);
-                let done = S::upsample_h2v1_vector(row, self.width, &mut out);
-                let rest = out.get_mut(2 * done..).unwrap_or_default();
+                let row = self.row(y, 1).get(first..).unwrap_or_default();
+                let to = out.get_mut(start..start + 2 * wide).unwrap_or_default();
+                let done = S::upsample_h2v1_vector(row, wide, to);
+                let rest = to.get_mut(2 * done..).unwrap_or_default();
                 blend_across::<S, 2>(rest, [1, 2], neighbors(row).skip(done));
             }
             Upsampling::BlendH1V2 => {
-                let [near, far] = self.nearest_rows(y, 0);
+                let [near, far] = self.nearest_rows(y, 0).map(|row| row.get(start..end));
+                let (near, far) = (near.unwrap_or_default(), far.unwrap_or_default());
+                let to = out.get_mut(start..end).unwrap_or_default();
                 let (three, bias) = (S::Sum::from(3), S::Sum::from(1 + (y % 2) as u8));
-                for ((out, &near), &far) in out.iter_mut().zip(near).zip(far) {
+                for ((out, &near), &far) in to.iter_mut().zip(near).zip(far) {
                     *out = S::narrow((three * S::Sum::from(near) + S::Sum::from(far) + bias) >> 2);
                 }
             }
             Upsampling::BlendH2V2 => {
-                let [near, far] = self.nearest_rows(y, 1);
-                let done = S::upsample_h2v2_vector(near, far, self.width, &mut out);
+                let [near, far] = self.nearest_rows(y, 1).map(|row| row.get(first..));
+                let (near, far) = (near.unwrap_or_default(), far.unwrap_or_default());
+                let to = out.get_mut(start..start + 2 * wide).unwrap_or_default();
+                let done = S::upsample_h2v2_vector(near, far, wide, to);
                 let [near, far] = [near, far].map(|row| neighbors(row).skip(done));
                 let three = S::Sum::from(3);
                 let sums = near
                     .zip(far)
                     .map(|([a, b, c], [d, e, f])| [three * a + d, three * b + e, three * c + f]);
-                let rest = out.get_mut(2 * done..).unwrap_or_default();
+                let rest = to.get_mut(2 * done..).unwrap_or_default();
                 blend_across::<S, 4>(rest, [8, 7], sums);
             }
         }

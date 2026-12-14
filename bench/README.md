@@ -3,7 +3,7 @@
 This is a crate of the workspace (`lamelle-jpeg-bench`) that is never published. It keeps the
 libraries that lamelle-jpeg is compared with out of the decoder's dependencies. It holds:
 
-- the benchmark (`lamelle-jpeg-bench run`, and `wide` for more than 8 bits);
+- the benchmark (`lamelle-jpeg-bench run`, `wide` for more than 8 bits, and `crop` for crops);
 - the pixel tests against libjpeg-turbo (`tests/parity.rs`, `make parity`);
 - the list of the corpora with their SHA-256 (`corpus.tsv`);
 - the benchmark site and the script that builds it (`pages/` and `ci/`);
@@ -75,6 +75,14 @@ results go to `BENCH_WASM_OUT` (default `target/bench-wasm`).
 `tj3Decompress16`, the only other decoder of these images. Both decoders give RGB samples in one
 process, each round timing each decoder in turn, and the samples are compared first. It prints one
 JSON row per decoder and corpus.
+
+## Crops
+
+`lamelle-jpeg-bench crop [--reps 21]` times a 512-pixel-wide crop (`DecodeOptions::with_crop`)
+against the whole image: of an NDPI-like strip of 3840 by 8 pixels (4:2:2 and 4:4:4) and of a 4096
+by 4096 frame (4:2:0), without restart markers and with them. It needs no corpus: the images are
+made on the spot with libjpeg-turbo's encoder, and the crop's pixels are checked against the whole
+image first. It prints a Markdown table (median ms of `reps` passes, in one process).
 
 ## Corpora
 

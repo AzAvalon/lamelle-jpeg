@@ -4,7 +4,9 @@
 #![allow(clippy::panic, reason = "a fuzz target reports a bug by panicking")]
 
 use crate::coefficients::block::Block;
-use crate::{ColorTransform, DecodeOptions, Decoder, Error, Header, Limits, PixelFormat, Result};
+use crate::{
+    ColorTransform, DecodeOptions, Decoder, Error, Header, Limits, PixelFormat, Rect, Result,
+};
 use core::cell::Cell;
 
 /// The largest dequantized coefficient (in magnitude) that a JPEG encoder of 8-bit samples can
@@ -414,6 +416,99 @@ pub fn decode_with_tables(data: &[u8]) {
     }
 }
 
+/// The crop of `data` that 4 bytes pick in an image `width` by `height`: each byte a fraction
+/// of the room left (`x`, `y`, then the width and height). Bit 7 of the mode byte takes the
+/// bytes as they are instead, mostly outside the image.
+fn pick_crop([a, b, c, d]: [u8; 4], width: u32, height: u32, raw: bool) -> Rect {
+    if raw {
+        let at = |byte: u8| u32::from(byte) * 97;
+        return Rect::new(at(a), at(b), at(c), at(d));
+    }
+    let part = |byte: u8, of: u32| (u64::from(byte) * u64::from(of) / 256) as u32;
+    let (x, y) = (part(a, width), part(b, height));
+    let (w, h) = (width - x, height - y);
+    Rect::new(x, y, 1 + part(c, w), 1 + part(d, h))
+}
+
+/// A mode byte ([`options`]; a mode for the planes asks for a crop outside the image), 4 bytes
+/// for a crop (`pick_crop`), then a JPEG stream. At every instruction set: wherever the whole
+/// image decodes, the crop ([`DecodeOptions::with_crop`]) decodes too, to the rectangle of
+/// [`Header::cropped_rect`] in the whole image, byte for byte; samples between its rows stay as
+/// they are; a crop outside the image is refused. No input panics.
+pub fn crop(data: &[u8]) {
+    let Some((&[mode, a, b, c, d], stream)) = data.split_first_chunk::<5>() else {
+        return;
+    };
+    let raw = wants_planes(mode);
+    let options = options(if raw { mode & 0x9F } else { mode });
+    let mut decoder = Decoder::new();
+    let Ok(header) = decoder.read_header(stream) else {
+        return;
+    };
+    let (width, height) = header.scaled_size(options.scale_eighths);
+    if u64::from(width) * u64::from(height) > MAX_PIXELS {
+        return;
+    }
+    let crop = pick_crop([a, b, c, d], width, height, raw);
+    let cropped = options.with_crop(crop.x, crop.y, crop.width, crop.height);
+    let rect = header.cropped_rect(options.scale_eighths, crop);
+    if rect.is_none() || header.coding == crate::Coding::Lossless {
+        // refused: outside the image, or lossless (or for an error found first)
+        let result = match header.is_wide() {
+            true => decoder.decode_into_u16(stream, &cropped, &mut [0; 64], 8),
+            false => decoder.decode_into(stream, &cropped, &mut [0; 64], 8),
+        };
+        if result.map_err(checked).is_ok() {
+            panic!("decoded the crop {crop:?} of an image of {width}x{height}: {header:?}");
+        }
+        return;
+    }
+    let Some(rect) = rect else { return };
+    assert!(rect.x <= crop.x && rect.x + rect.width == crop.x + crop.width);
+    assert!(rect.y == crop.y && rect.height == crop.height);
+    for isa in instruction_sets() {
+        with_instruction_set(isa, || {
+            let Some(Ok(whole)) = decode_with(&mut decoder, stream, &options) else {
+                return;
+            };
+            let bytes = options.format.bytes_per_pixel() * if header.is_wide() { 2 } else { 1 };
+            let row = rect.width as usize * bytes;
+            let mut expected = Vec::with_capacity(row * rect.height as usize);
+            for it in whole
+                .chunks(width as usize * bytes)
+                .skip(rect.y as usize)
+                .take(rect.height as usize)
+            {
+                let at = rect.x as usize * bytes;
+                expected.extend_from_slice(it.get(at..at + row).unwrap_or_default());
+            }
+            let samples = rect.width as usize * options.format.bytes_per_pixel();
+            let height = rect.height as usize;
+            let got = if header.is_wide() {
+                let run = |out: &mut [u16], stride| {
+                    decoder.decode_into_u16(stream, &cropped, out, stride)
+                };
+                decode_rows(samples, height, 0xA5A5, run).map(|out| {
+                    out.iter()
+                        .flat_map(|it| it.to_le_bytes())
+                        .collect::<Vec<_>>()
+                })
+            } else {
+                let run =
+                    |out: &mut [u8], stride| decoder.decode_into(stream, &cropped, out, stride);
+                decode_rows(samples, height, 0xA5, run)
+            };
+            match got.map_err(checked) {
+                Ok(got) if got == expected => {}
+                Ok(_) => panic!("{isa}: the crop {crop:?} ({rect:?}) differs from the whole image"),
+                Err(error) => {
+                    panic!("{isa}: the whole image decodes, its crop {crop:?} fails: {error:?}")
+                }
+            }
+        });
+    }
+}
+
 /// The differential target without libjpeg-turbo: every instruction set alike.
 #[cfg(test)]
 fn differential_replay(data: &[u8]) {
@@ -438,6 +533,7 @@ mod tests {
                 ("reuse", reuse),
                 ("differential", differential_replay),
                 ("header", header),
+                ("crop", crop),
             ] {
                 let Ok(entries) = std::fs::read_dir(fuzz.join(kind).join(target)) else {
                     continue;

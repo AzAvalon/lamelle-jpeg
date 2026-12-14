@@ -65,13 +65,15 @@ pub(crate) trait Sample: Copy + Default + Send + Sync + 'static {
         0
     }
 
-    /// YCbCr upsampled and converted in one pass. Returns false if there is no such kernel.
+    /// YCbCr upsampled and converted in one pass, row `y` from pixel `x` on. Returns false if
+    /// there is no such kernel.
     #[inline(always)]
     fn fused(
         _luma: &[Self],
         _cb: &Plane<Self>,
         _cr: &Plane<Self>,
         _y: usize,
+        _x: usize,
         _out: &mut [Self],
         _format: PixelFormat,
     ) -> bool {
@@ -148,11 +150,12 @@ impl Sample for u8 {
         cb: &Plane<Self>,
         cr: &Plane<Self>,
         y: usize,
+        x: usize,
         out: &mut [Self],
         format: PixelFormat,
     ) -> bool {
         let (Some((cb, two_rows)), Some((cr, two_rows_too))) =
-            (cb.chroma_rows(y), cr.chroma_rows(y))
+            (cb.chroma_rows(y, x), cr.chroma_rows(y, x))
         else {
             return false;
         };
