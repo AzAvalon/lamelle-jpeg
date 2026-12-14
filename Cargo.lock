@@ -45,7 +45,7 @@ version = "0.1.0"
 
 [[package]]
 name = "lamelle-jpeg-bench"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "lamelle-jpeg",
  "petunia-jpeg",
