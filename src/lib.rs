@@ -34,7 +34,7 @@ mod syntax;
 pub use decoder::Decoder;
 pub use error::{Error, Result};
 pub use header::{Coding, ColorCoding, Header};
-pub use options::{ColorTransform, DecodeOptions, Limits, PixelFormat};
+pub use options::{ColorTransform, DecodeOptions, Limits, PixelFormat, Rect};
 
 /// In a frame, and in a scan.
 const MAX_COMPONENTS: usize = 4;

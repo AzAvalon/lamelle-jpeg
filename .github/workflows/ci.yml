@@ -5,7 +5,9 @@ name: Build and test
 # AzAvalon/workflows' _tests_app.yml, so `make <target>` in that image reproduces a job on a laptop.
 #
 #   checks       lint, lint-bench, rules, hack, check-targets, test,
-#                test-isa, test-wasm, test-baseline-cpu, test-32bit, fuzz-build
+#                test-isa, test-wasm, test-baseline-cpu, test-32bit, fuzz-build,
+#                parity (against libjpeg-turbo on the synthetic files and the images its
+#                tests encode, wholes and crops: no corpus here, `make bench` checks those)
 #   arm64        the NEON kernels: `make test test-isa` on GitHub's Arm Linux runner and on macOS
 #   pre-commit   the commit hooks and the pull request's title (AzAvalon/workflows' _pre_commit.yml)
 #
@@ -42,6 +44,7 @@ jobs:
           - test-baseline-cpu
           - test-32bit
           - fuzz-build
+          - parity
     name: ${{ matrix.target }}
     uses: AzAvalon/workflows/.github/workflows/_tests_app.yml@bbfcbaf84ef58b75527d98616f71e59183017ab2 # 0.5.0
     permissions:

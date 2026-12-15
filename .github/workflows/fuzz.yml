@@ -34,6 +34,7 @@ jobs:
           - tables
           - differential
           - header
+          - crop
     env:
       SECONDS_PER_TARGET: ${{ github.event_name == 'pull_request' && '60' || inputs.seconds || '600' }}
     runs-on: ubuntu-26.04

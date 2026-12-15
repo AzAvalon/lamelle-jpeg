@@ -3,10 +3,11 @@
 
 use super::plane::{JPEG_PIXEL_GROUP, JPEG_ROW_SLACK, LEFT_MARGIN, Plane, Upsampling};
 use super::sample::Sample;
-use crate::options::PixelFormat;
+use crate::options::{PixelFormat, Rect};
 use crate::slices::fill_up;
 use crate::syntax::frame::{ColorSpace, Component, Frame};
 use crate::{Error, MAX_COMPONENTS, Result};
+use core::ops::Range;
 
 /// Where the pixels go: `height` rows of `width` pixels, `stride` bytes apart.
 pub(crate) struct Target<'o, S> {
@@ -15,9 +16,22 @@ pub(crate) struct Target<'o, S> {
     pub(crate) format: PixelFormat,
 }
 
+/// What a crop needs of the frame: the blocks of `mcu_columns` (MCUs of the frame) are
+/// transformed in the strips (rows of MCUs) from `first_strip` on; none after `end_strip`.
+#[derive(Clone)]
+pub(crate) struct CropPlan {
+    pub(crate) mcu_columns: Range<usize>,
+    pub(crate) first_strip: usize,
+    pub(crate) end_strip: usize,
+}
+
 pub(crate) struct Output<'o, S> {
-    pub(crate) width: usize,
-    pub(crate) height: usize,
+    height: usize,
+    /// The pixels written: all of them, or those of a crop. The target's first pixel is that of
+    /// `columns.start` in row `rows.start`.
+    columns: Range<usize>,
+    rows: Range<usize>,
+    crop: Option<CropPlan>,
     color_space: ColorSpace,
     pub(crate) planes: Vec<Plane<S>>,
     /// The largest sample: alpha.
@@ -37,7 +51,8 @@ pub(crate) struct Output<'o, S> {
 
 impl<'o, S: Sample> Output<'o, S> {
     /// The planes have room for one strip. A lossless frame ignores `eighths`. `planes` lends
-    /// its buffers, which [`Self::into_planes`] gives back.
+    /// its buffers, which [`Self::into_planes`] gives back. `crop` is the rectangle of pixels to
+    /// write, as [`crate::Header::cropped_rect`] gives it (pixels only).
     pub(crate) fn new(
         frame: &Frame,
         color_space: ColorSpace,
@@ -45,6 +60,7 @@ impl<'o, S: Sample> Output<'o, S> {
         mut planes: Vec<Plane<S>>,
         target: Target<'o, S>,
         raw_strides: Option<&'o [usize]>,
+        crop: Option<Rect>,
     ) -> Result<Self> {
         let scale = frame.block_size().min(eighths.into());
         let (mcu_width, mcu_height) = (frame.max_h() * scale, frame.max_v() * scale);
@@ -103,6 +119,7 @@ impl<'o, S: Sample> Output<'o, S> {
                 top: 0,
                 upsampled,
                 unused: false,
+                repeated: None,
             };
         }
         planes.truncate(count);
@@ -114,9 +131,55 @@ impl<'o, S: Sample> Output<'o, S> {
             planes.iter_mut().skip(1).for_each(|it| it.unused = true);
         }
 
+        let looks_ahead = raw_strides.is_none()
+            && planes.iter().any(|plane| {
+                matches!(
+                    plane.upsampling,
+                    Upsampling::BlendH1V2 | Upsampling::BlendH2V2
+                )
+            });
+        let (columns, rows) = match crop {
+            None => (0..width, 0..height),
+            Some(Rect {
+                x,
+                y,
+                width: wide,
+                height: high,
+            }) => {
+                let (x, y) = (x as usize, y as usize);
+                (x..x + wide as usize, y..y + high as usize)
+            }
+        };
+        if columns.is_empty() || columns.end > width || rows.is_empty() || rows.end > height {
+            return Err(Error::Internal);
+        }
+        let crop = crop.map(|_| {
+            // The samples next to those of the crop, for blending across: an MCU more each side.
+            let blends_across = planes.iter().any(|plane| {
+                !plane.unused
+                    && matches!(
+                        plane.upsampling,
+                        Upsampling::BlendH2V1 | Upsampling::BlendH2V2
+                    )
+            });
+            let (margin, ahead) = (usize::from(blends_across), usize::from(looks_ahead));
+            let mcus = frame.size_in_mcus();
+            let first = (columns.start / mcu_width).saturating_sub(margin);
+            let end = (columns.end.div_ceil(mcu_width) + margin).min(mcus.wide);
+            CropPlan {
+                mcu_columns: first..end,
+                // the row above, for blending down
+                first_strip: rows.start.saturating_sub(ahead) / mcu_height,
+                // the strip after, whose first row the last row of a strip waits for
+                end_strip: (rows.end + ahead).div_ceil(mcu_height).min(mcus.high),
+            }
+        });
+
         Ok(Self {
-            width,
             height,
+            columns,
+            rows,
+            crop,
             color_space,
             // libjpeg-turbo's `MAXJSAMPLE` for the precision: 8, 12 or 16 bits
             max: match frame.precision {
@@ -125,13 +188,7 @@ impl<'o, S: Sample> Output<'o, S> {
                 _ => 0xFFFF,
             },
             bounded: frame.block_size() > 1,
-            looks_ahead: raw_strides.is_none()
-                && planes.iter().any(|plane| {
-                    matches!(
-                        plane.upsampling,
-                        Upsampling::BlendH1V2 | Upsampling::BlendH2V2
-                    )
-                }),
+            looks_ahead,
             planes,
             strip_height: mcu_height,
             strips_done: 0,
@@ -144,6 +201,11 @@ impl<'o, S: Sample> Output<'o, S> {
     /// The planes, for the next image.
     pub(crate) fn into_planes(self) -> Vec<Plane<S>> {
         self.planes
+    }
+
+    /// What a crop needs decoded; None without a crop.
+    pub(crate) fn crop_plan(&self) -> Option<&CropPlan> {
+        self.crop.as_ref()
     }
 
     /// Converts the strip in the planes, and makes room for the next.
@@ -166,7 +228,11 @@ impl<'o, S: Sample> Output<'o, S> {
             self.rows_done = end;
             return self.copy_planes();
         }
-        self.planes.iter_mut().for_each(Plane::fill_margins);
+        let end = end.min(self.rows.end);
+        self.rows_done = self.rows_done.max(self.rows.start);
+        if self.rows_done < end {
+            self.planes.iter_mut().for_each(Plane::fill_margins);
+        }
         while self.rows_done < end {
             self.convert_row(self.rows_done)?;
             self.rows_done += 1;
@@ -195,8 +261,9 @@ impl<'o, S: Sample> Output<'o, S> {
         Ok(())
     }
 
+    /// Whether every row has been written: the last of the crop, with one.
     pub(crate) fn is_complete(&self) -> bool {
-        self.rows_done == self.height
+        self.rows_done >= self.rows.end
     }
 
     fn convert_row(&mut self, y: usize) -> Result<()> {
@@ -205,35 +272,49 @@ impl<'o, S: Sample> Output<'o, S> {
             stride,
             format,
         } = &mut self.target;
-        let len = self.width * format.bytes_per_pixel();
-        let start = y * *stride;
+        let columns = self.columns.clone();
+        let len = columns.len() * format.bytes_per_pixel();
+        let start = (y - self.rows.start) * *stride;
         let out = pixels.get_mut(start..start + len).ok_or(Error::Internal)?;
         let format = *format;
-        let (width, max) = (self.width, self.max);
-        fn row<S: Sample>(plane: &mut Plane<S>, y: usize, width: usize) -> Result<&[S]> {
-            plane.full_row(y).get(..width).ok_or(Error::Internal)
+        let max = self.max;
+        fn row<'p, S: Sample>(
+            plane: &'p mut Plane<S>,
+            y: usize,
+            columns: &Range<usize>,
+        ) -> Result<&'p [S]> {
+            let row = plane.full_row(y, columns.clone()).get(..columns.len());
+            row.ok_or(Error::Internal)
         }
         match (self.color_space, self.planes.as_mut_slice()) {
-            (ColorSpace::Gray, [gray]) => S::gray(row(gray, y, width)?, out, format, max),
+            (ColorSpace::Gray, [gray]) => S::gray(row(gray, y, &columns)?, out, format, max),
             (ColorSpace::Rgb, [r, g, b]) => S::rgb(
-                row(r, y, width)?,
-                row(g, y, width)?,
-                row(b, y, width)?,
+                row(r, y, &columns)?,
+                row(g, y, &columns)?,
+                row(b, y, &columns)?,
                 out,
                 format,
                 max,
             ),
             (ColorSpace::Ycc, [luma, _, _]) if format == PixelFormat::Gray => {
-                S::gray(row(luma, y, width)?, out, format, max);
+                S::gray(row(luma, y, &columns)?, out, format, max);
             }
             (ColorSpace::Ycc, [luma, cb, cr]) => {
-                if S::fused(row(luma, y, width)?, cb, cr, y, out, format) {
+                if S::fused(
+                    row(luma, y, &columns)?,
+                    cb,
+                    cr,
+                    y,
+                    columns.start,
+                    out,
+                    format,
+                ) {
                     return Ok(());
                 }
                 S::ycc(
-                    row(luma, y, width)?,
-                    row(cb, y, width)?,
-                    row(cr, y, width)?,
+                    row(luma, y, &columns)?,
+                    row(cb, y, &columns)?,
+                    row(cr, y, &columns)?,
                     out,
                     format,
                     max,
@@ -243,10 +324,10 @@ impl<'o, S: Sample> Output<'o, S> {
             (ColorSpace::Cmyk, [c, m, yellow, k]) => {
                 S::cmyk(
                     [
-                        row(c, y, width)?,
-                        row(m, y, width)?,
-                        row(yellow, y, width)?,
-                        row(k, y, width)?,
+                        row(c, y, &columns)?,
+                        row(m, y, &columns)?,
+                        row(yellow, y, &columns)?,
+                        row(k, y, &columns)?,
                     ],
                     out,
                     format,
@@ -255,10 +336,10 @@ impl<'o, S: Sample> Output<'o, S> {
             (ColorSpace::Ycck, [luma, cb, cr, k]) => {
                 S::ycck(
                     [
-                        row(luma, y, width)?,
-                        row(cb, y, width)?,
-                        row(cr, y, width)?,
-                        row(k, y, width)?,
+                        row(luma, y, &columns)?,
+                        row(cb, y, &columns)?,
+                        row(cr, y, &columns)?,
+                        row(k, y, &columns)?,
                     ],
                     out,
                     format,

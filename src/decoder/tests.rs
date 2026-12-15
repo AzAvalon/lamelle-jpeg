@@ -43,6 +43,8 @@ fn every_format_has_its_bytes() -> Result<()> {
         (PixelFormat::Gray, &[133][..]),
         (PixelFormat::Rgb, &[133, 133, 133]),
         (PixelFormat::Rgba, &[133, 133, 133, 255]),
+        (PixelFormat::Bgr, &[133, 133, 133]),
+        (PixelFormat::Bgra, &[133, 133, 133, 255]),
     ] {
         let stride = 8 * format.bytes_per_pixel() + 5;
         let mut out = vec![7; 7 * stride + 8 * format.bytes_per_pixel()];

@@ -6,6 +6,7 @@
   synthetic_pictures.py --deep <dir>                    writes deep.ppm and small.ppm, 16 bits a sample
   synthetic_pictures.py --golden-wide <djpeg> <dir>     the golden hashes of the files of more
                                                         than 8 bits (samples little-endian)
+  synthetic_pictures.py --wide <dir>                    writes wide.ppm, 1001 x 50 (tools/make-crop.sh)
 """
 import math
 import os
@@ -136,6 +137,8 @@ if __name__ == "__main__":
     elif sys.argv[1] == "--deep":
         write_deep_ppm(os.path.join(sys.argv[2], "deep.ppm"), 67, 45, 11)
         write_deep_ppm(os.path.join(sys.argv[2], "small.ppm"), 29, 19, 5)
+    elif sys.argv[1] == "--wide":
+        write_ppm(os.path.join(sys.argv[2], "wide.ppm"), 1001, 50, picture(1001, 50, 13))
     else:
         write_ppm(os.path.join(sys.argv[1], "pattern.ppm"), 256, 192, picture(256, 192, 7))
         write_ppm(os.path.join(sys.argv[1], "odd.ppm"), 67, 45, picture(67, 45, 11))

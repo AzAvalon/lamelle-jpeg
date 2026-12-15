@@ -102,7 +102,7 @@ HOST := $(shell rustc -vV | sed -n 's/^host: //p')
 fuzz-build:
 	cargo +$(NIGHTLY) fuzz build -a --target $(HOST)
 
-## One fuzz target (FUZZ_TARGET: decode, tables, reuse, differential or header) for FUZZ_SECONDS, from
+## One fuzz target (FUZZ_TARGET: decode, tables, reuse, differential, header or crop) for FUZZ_SECONDS, from
 ## its seeds (differential: those of decode) and the corpus of earlier runs (fuzz/corpus/<target>).
 ## Failing inputs go to fuzz/artifacts/<target>. LAMELLE_JPEG_SIMD caps the instruction set.
 FUZZ_SECONDS ?= 60

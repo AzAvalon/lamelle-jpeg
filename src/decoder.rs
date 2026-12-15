@@ -5,7 +5,7 @@ use crate::coefficients::{FrameDecoder, Scratch};
 use crate::header::Header;
 #[cfg(test)]
 use crate::header::{Coding, ColorCoding};
-use crate::options::{DecodeOptions, PixelFormat};
+use crate::options::{DecodeOptions, PixelFormat, Rect};
 use crate::output::{Output, Sample, Target};
 use crate::syntax::frame::{ColorSpace, Frame, Process};
 use crate::syntax::segments::Segments;
@@ -56,6 +56,19 @@ enum Destination<'o, S> {
     Pixels(Target<'o, S>),
     /// The buffer, and the stride of each plane, which follow each other.
     Planes(&'o mut [S], &'o [usize]),
+}
+
+/// The rectangle of the scaled image that `options` decode: the whole image, or its crop
+/// ([`Header::cropped_rect`]).
+fn decoded_rect(header: &Header, options: &DecodeOptions) -> Result<Rect> {
+    let eighths = options.scale_eighths;
+    match options.crop {
+        Some(crop) => header.cropped_rect(eighths, crop).ok_or(Error::InvalidCrop),
+        None => {
+            let (width, height) = header.scaled_size(eighths);
+            Ok(Rect::new(0, 0, width, height))
+        }
+    }
 }
 
 /// A bound of the bytes that decoding `frame` allocates, samples of `sample_bytes`.
@@ -112,6 +125,9 @@ impl Decoder {
     /// scaled as `options` says ([`Header::scaled_size`]), `stride` bytes apart, each
     /// `width * bytes_per_pixel` long. The bytes between rows are left as they are. Returns the
     /// header of the image.
+    ///
+    /// With a crop ([`DecodeOptions::with_crop`]), the rows are those of the rectangle that
+    /// [`Header::cropped_rect`] gives, its first pixel at the start of `out`.
     pub fn decode_into(
         &mut self,
         data: &[u8],
@@ -170,7 +186,7 @@ impl Decoder {
         out: &mut [u16],
         stride: usize,
     ) -> Result<Header> {
-        let (width, height) = header.scaled_size(options.scale_eighths);
+        let Rect { width, height, .. } = decoded_rect(header, options)?;
         let row = (width as usize)
             .checked_mul(options.format.bytes_per_pixel())
             .filter(|&len| len <= stride)
@@ -203,7 +219,7 @@ impl Decoder {
     /// component at its own size ([`Header::plane_size`]), as libjpeg's `jpeg_read_raw_data()`
     /// and TurboJPEG's `tj3DecompressToYUV8()` give them. The planes follow each other in `out`:
     /// plane `i` has rows `strides[i]` bytes apart, as many as its height, the next plane starts
-    /// after its last row. Full size only; `options.format` is not used.
+    /// after its last row. Full size only, and not cropped; `options.format` is not used.
     pub fn decode_planes_into(
         &mut self,
         data: &[u8],
@@ -282,7 +298,9 @@ impl Decoder {
         let cmyk_to_gray = options.format == PixelFormat::Gray
             && matches!(color_space, ColorSpace::Cmyk | ColorSpace::Ycck);
         let eighths = options.scale_eighths.clamp(1, 8);
-        if is_lossless && (frame.is_arithmetic || needs_conversion)
+        let is_cropped = options.crop.is_some();
+        if is_lossless && (frame.is_arithmetic || needs_conversion || is_cropped)
+            || is_raw && is_cropped
             || !is_raw && cmyk_to_gray
             || (S::IS_WIDE || is_raw) && eighths != 8 && !is_lossless
             || S::IS_WIDE && matches!(color_space, ColorSpace::Cmyk | ColorSpace::Ycck)
@@ -290,7 +308,8 @@ impl Decoder {
             return Err(Error::Unsupported);
         }
 
-        let (width, height) = header.scaled_size(eighths);
+        let rect = decoded_rect(&header, options)?;
+        let (width, height) = (rect.width, rect.height);
         match &destination {
             Destination::Pixels(target) => {
                 let row_len = (width as usize).checked_mul(target.format.bytes_per_pixel());
@@ -351,7 +370,8 @@ impl Decoder {
         let planes = core::mem::take(S::planes(&mut self.scratch));
         let mut output = match destination {
             Destination::Pixels(target) => {
-                Output::new(frame, color_space, eighths, planes, target, None)?
+                let crop = options.crop.map(|_| rect);
+                Output::new(frame, color_space, eighths, planes, target, None, crop)?
             }
             Destination::Planes(out, strides) => {
                 let target = Target {
@@ -359,7 +379,15 @@ impl Decoder {
                     stride: 0,
                     format: options.format,
                 };
-                Output::new(frame, color_space, eighths, planes, target, Some(strides))?
+                Output::new(
+                    frame,
+                    color_space,
+                    eighths,
+                    planes,
+                    target,
+                    Some(strides),
+                    None,
+                )?
             }
         };
         let result = frame_decoder.decode(&mut output, &mut self.scratch);

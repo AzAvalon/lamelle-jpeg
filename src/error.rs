@@ -43,6 +43,9 @@ pub enum Error {
     WrongSampleType,
     /// For what the types allow and the code rules out.
     Internal,
+    /// The crop of [`crate::DecodeOptions::with_crop`] is empty (no width or no height), or not
+    /// within the scaled image: both are this error.
+    InvalidCrop,
 }
 
 impl fmt::Display for Error {
@@ -70,6 +73,7 @@ impl fmt::Display for Error {
             Self::LimitExceeded => "image over the decoding limits",
             Self::WrongSampleType => "image of another sample size",
             Self::Internal => "internal error",
+            Self::InvalidCrop => "crop empty or outside the image",
         })
     }
 }

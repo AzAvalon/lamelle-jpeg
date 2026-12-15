@@ -101,8 +101,9 @@ fn store<S: Simd<L>, const L: usize, const CHANNELS: usize>(
     true
 }
 
+/// `BGR`: blue first.
 #[inline(always)]
-pub(super) fn ycc<S: Simd<L>, const L: usize, const CHANNELS: usize>(
+pub(super) fn ycc<S: Simd<L>, const L: usize, const CHANNELS: usize, const BGR: bool>(
     s: S,
     y: &[u16],
     cb: &[u16],
@@ -118,8 +119,9 @@ pub(super) fn ycc<S: Simd<L>, const L: usize, const CHANNELS: usize>(
         else {
             break;
         };
-        let rgb = convert(s, y, cb, cr);
-        if !store::<S, L, CHANNELS>(s, rgb, alpha, out, at.map(|it| CHANNELS * it)) {
+        let [r, g, b] = convert(s, y, cb, cr);
+        let pixels = if BGR { [b, g, r] } else { [r, g, b] };
+        if !store::<S, L, CHANNELS>(s, pixels, alpha, out, at.map(|it| CHANNELS * it)) {
             break;
         }
         x += step;
@@ -160,7 +162,7 @@ fn ycc_to_rgb<S: Simd<L>, const L: usize>(
     cr: &[u16],
     out: &mut [u16],
 ) -> usize {
-    ycc::<S, L, 3>(s, y, cb, cr, out)
+    ycc::<S, L, 3, false>(s, y, cb, cr, out)
 }
 
 #[inline(always)]
@@ -171,7 +173,29 @@ fn ycc_to_rgba<S: Simd<L>, const L: usize>(
     cr: &[u16],
     out: &mut [u16],
 ) -> usize {
-    ycc::<S, L, 4>(s, y, cb, cr, out)
+    ycc::<S, L, 4, false>(s, y, cb, cr, out)
+}
+
+#[inline(always)]
+fn ycc_to_bgr<S: Simd<L>, const L: usize>(
+    s: S,
+    y: &[u16],
+    cb: &[u16],
+    cr: &[u16],
+    out: &mut [u16],
+) -> usize {
+    ycc::<S, L, 3, true>(s, y, cb, cr, out)
+}
+
+#[inline(always)]
+fn ycc_to_bgra<S: Simd<L>, const L: usize>(
+    s: S,
+    y: &[u16],
+    cb: &[u16],
+    cr: &[u16],
+    out: &mut [u16],
+) -> usize {
+    ycc::<S, L, 4, true>(s, y, cb, cr, out)
 }
 
 #[inline(always)]
@@ -315,6 +339,14 @@ dispatch! {
 dispatch! {
     /// 12-bit YCbCr to RGBA, alpha 4095. Returns how many pixels are done.
     pub(crate) fn ycc12_rgba_row(y: &[u16], cb: &[u16], cr: &[u16], out: &mut [u16]) -> usize = ycc_to_rgba or 0
+}
+dispatch! {
+    /// 12-bit YCbCr to BGR. Returns how many pixels are done.
+    pub(crate) fn ycc12_bgr_row(y: &[u16], cb: &[u16], cr: &[u16], out: &mut [u16]) -> usize = ycc_to_bgr or 0
+}
+dispatch! {
+    /// 12-bit YCbCr to BGRA, alpha 4095. Returns how many pixels are done.
+    pub(crate) fn ycc12_bgra_row(y: &[u16], cb: &[u16], cr: &[u16], out: &mut [u16]) -> usize = ycc_to_bgra or 0
 }
 dispatch! {
     /// Three rows interleaved into RGB pixels. Returns how many pixels are done.

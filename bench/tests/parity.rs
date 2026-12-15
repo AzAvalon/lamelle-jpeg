@@ -53,7 +53,13 @@ fn lamelle_jpeg_gives_the_bytes_of_libjpeg_turbo() {
                 .0
                 .read_header(&tile.data)
                 .is_ok_and(|it| it.coding == lamelle_jpeg::Coding::Lossless);
-            for format in [Format::Rgb, Format::Rgba, Format::Gray] {
+            for format in [
+                Format::Rgb,
+                Format::Rgba,
+                Format::Gray,
+                Format::Bgr,
+                Format::Bgra,
+            ] {
                 for eighths in if lossless { 8..=8 } else { 1..=8 } {
                     // What libjpeg-turbo refuses (gray from lossless RGB) is not compared.
                     let Ok(expected) = decode(&mut turbo, &tile.data, format, eighths) else {
@@ -132,7 +138,13 @@ fn wide_samples_are_those_of_libjpeg_turbo() {
     let mut checks = 0;
     for tile in wide_files() {
         let header = lamelle.read_header(&tile.data).unwrap();
-        for format in [Format::Rgb, Format::Rgba, Format::Gray] {
+        for format in [
+            Format::Rgb,
+            Format::Rgba,
+            Format::Gray,
+            Format::Bgr,
+            Format::Bgra,
+        ] {
             let (expected, got) = if header.is_wide() {
                 let Ok(expected) = turbo.decode_wide(&tile.data, format) else {
                     continue;
@@ -141,6 +153,8 @@ fn wide_samples_are_those_of_libjpeg_turbo() {
                     Format::Rgb => lamelle_jpeg::PixelFormat::Rgb,
                     Format::Rgba => lamelle_jpeg::PixelFormat::Rgba,
                     Format::Gray => lamelle_jpeg::PixelFormat::Gray,
+                    Format::Bgr => lamelle_jpeg::PixelFormat::Bgr,
+                    Format::Bgra => lamelle_jpeg::PixelFormat::Bgra,
                 };
                 let stride = header.width as usize * format.bytes_per_pixel();
                 let mut got = vec![0u16; stride * header.height as usize];
@@ -223,4 +237,164 @@ fn raw_planes_are_those_of_libjpeg_turbo() {
     }
     assert!(failures.is_empty(), "{}", failures.join("\n"));
     assert!(checks > 10, "{checks} checks");
+}
+
+/// Images made with libjpeg-turbo on the spot: every subsampling, restart intervals of one MCU,
+/// a few, a row and more than a row, progressive and arithmetic coding, and an NDPI-like strip.
+fn encoded_images() -> Vec<(String, Vec<u8>)> {
+    use lamelle_jpeg_bench::reference::{Encoder, Encoding, picture};
+    let mut encoder = Encoder::new().unwrap();
+    let mut images = Vec::new();
+    for (width, height) in [(203, 77), (3840, 8), (64, 40)] {
+        let rgb = picture(width, height, (width * height) as u32);
+        for subsampling in 0..=5 {
+            // MCUs of 8, 16 or 32 pixels across
+            let mcu = [8, 16, 16, 8, 8, 32][subsampling as usize];
+            let row = width.div_ceil(mcu) as i32;
+            for (restart_mcus, progressive, arithmetic) in [
+                (0, false, false),
+                (1, false, false),
+                (3, false, false),
+                (row, false, false),
+                (2 * row + 1, false, false),
+                (0, true, false),
+                (5, true, false),
+                (2, false, true),
+            ] {
+                let encoding = Encoding {
+                    subsampling,
+                    quality: 85,
+                    restart_mcus,
+                    progressive,
+                    arithmetic,
+                };
+                let data = encoder.encode(&rgb, width, height, encoding).unwrap();
+                images.push((format!("{width}x{height} {encoding:?}"), data));
+            }
+        }
+    }
+    images
+}
+
+/// lamelle-jpeg's crops (`DecodeOptions::with_crop`) are rectangles of libjpeg-turbo's whole
+/// image, byte for byte, in every format and at several scales: those of the synthetic files and
+/// of the files of `encoded_images`.
+#[test]
+fn crops_are_rectangles_of_libjpeg_turbos_image() {
+    let (mut lamelle, mut turbo) = (lamelle_jpeg::Decoder::new(), Turbo::new().unwrap());
+    let mut files = encoded_images();
+    for tile in read_dir(&synthetic_dir()).unwrap() {
+        files.push((tile.name, tile.data));
+    }
+    let (mut checks, mut failures) = (0, Vec::new());
+    let mut seed = 0x9E37_79B9_7F4A_7C15_u64;
+    let mut random = |n: usize| {
+        seed ^= seed << 13;
+        seed ^= seed >> 7;
+        seed ^= seed << 17;
+        (seed % n.max(1) as u64) as usize
+    };
+    for (name, data) in &files {
+        let Ok(header) = lamelle.read_header(data) else {
+            continue;
+        };
+        if header.coding == lamelle_jpeg::Coding::Lossless {
+            continue;
+        }
+        for (format, pixel_format) in [
+            (Format::Rgb, lamelle_jpeg::PixelFormat::Rgb),
+            (Format::Rgba, lamelle_jpeg::PixelFormat::Rgba),
+            (Format::Gray, lamelle_jpeg::PixelFormat::Gray),
+            (Format::Bgra, lamelle_jpeg::PixelFormat::Bgra),
+        ] {
+            for eighths in [8, 5, 4, 2, 1] {
+                let Ok(whole) = decode(&mut turbo, data, format, eighths) else {
+                    continue;
+                };
+                let (width, height) = header.scaled_size(eighths);
+                let (width, height) = (width as usize, height as usize);
+                let bytes = format.bytes_per_pixel();
+                for _ in 0..12 {
+                    let (x, y) = (random(width), random(height));
+                    let (w, h) = (1 + random(width - x), 1 + random(height - y));
+                    let crop = lamelle_jpeg::Rect::new(x as u32, y as u32, w as u32, h as u32);
+                    let rect = header.cropped_rect(eighths, crop).unwrap();
+                    let row = rect.width as usize * bytes;
+                    let expected: Vec<u8> = whole
+                        .chunks(width * bytes)
+                        .skip(y)
+                        .take(h)
+                        .flat_map(|it| &it[rect.x as usize * bytes..][..row])
+                        .copied()
+                        .collect();
+                    let mut got = vec![0; row * h];
+                    let options = lamelle_jpeg::DecodeOptions::new(pixel_format)
+                        .with_scale(eighths)
+                        .with_crop(crop.x, crop.y, crop.width, crop.height);
+                    checks += 1;
+                    match lamelle.decode_into(data, &options, &mut got, row) {
+                        Ok(_) if got == expected => {}
+                        Ok(_) => failures.push(format!("{name} {format:?} {eighths}/8 {crop:?}")),
+                        Err(error) => failures
+                            .push(format!("{name} {format:?} {eighths}/8 {crop:?}: {error}")),
+                    }
+                }
+            }
+        }
+    }
+    assert!(
+        failures.is_empty(),
+        "{} of {checks} crops differ:\n{}",
+        failures.len(),
+        failures.join("\n")
+    );
+    assert!(checks > 5000, "{checks} checks");
+}
+
+/// What libjpeg-turbo's own crop (`jpeg_crop_scanline()`) gives at the edges of a crop of 4:2:0
+/// and 4:2:2 images: it upsamples the cropped columns as an image of their own, so the first
+/// column (and the last, when the crop ends on an iMCU) differs from its whole image, which
+/// lamelle-jpeg's crops keep.
+#[test]
+fn libjpeg_turbos_own_crop_differs_at_its_edges() {
+    use lamelle_jpeg_bench::reference::{Encoder, Encoding, picture};
+    let (mut turbo, mut raw) = (Turbo::new().unwrap(), TurboRaw::new().unwrap());
+    let (width, height) = (203, 77);
+    let rgb = picture(width, height, 7);
+    for subsampling in [0, 1, 2] {
+        let encoding = Encoding {
+            subsampling,
+            quality: 85,
+            restart_mcus: 0,
+            progressive: false,
+            arithmetic: false,
+        };
+        let data = Encoder::new()
+            .unwrap()
+            .encode(&rgb, width, height, encoding)
+            .unwrap();
+        let whole = decode(&mut turbo, &data, Format::Rgb, 8).unwrap();
+        for [x, y, w, h] in [[32, 20, 61, 30], [32, 20, 64, 30]] {
+            let theirs = raw
+                .decode_cropped(&data, Format::Rgb, 8, [x, y, w, h])
+                .unwrap();
+            let columns_differ: Vec<usize> = (0..w)
+                .filter(|&column| {
+                    (0..h).any(|row| {
+                        let at = 3 * ((y + row) * width + x + column);
+                        whole[at..at + 3] != theirs[3 * (row * w + column)..][..3]
+                    })
+                })
+                .collect();
+            eprintln!(
+                "subsampling {subsampling}, {w} wide: columns that differ {columns_differ:?}"
+            );
+            if subsampling == 0 {
+                assert!(columns_differ.is_empty());
+            } else {
+                assert!(columns_differ.iter().all(|&it| it == 0 || it == w - 1));
+                assert!(columns_differ.first() == Some(&0));
+            }
+        }
+    }
 }

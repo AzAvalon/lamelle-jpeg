@@ -79,16 +79,32 @@ fn check_colour<S: Simd<L>, const L: usize>(s: S) {
         .collect();
 
     let mut rgb = vec![0; 3 * y.len()];
-    let done = super::rows::ycc::<S, L, 3>(s, &y, &cb, &cr, &mut rgb);
+    let done = super::rows::ycc::<S, L, 3, false>(s, &y, &cb, &cr, &mut rgb);
     assert_eq!(done, y.len() / (16 * L) * 16 * L);
     assert_eq!(rgb[..3 * done], expected[..done].as_flattened()[..]);
     let mut rgba = vec![0; 4 * y.len()];
-    let done = super::rows::ycc::<S, L, 4>(s, &y, &cb, &cr, &mut rgba);
+    let done = super::rows::ycc::<S, L, 4, false>(s, &y, &cb, &cr, &mut rgba);
     let expected_rgba: Vec<u8> = expected[..done]
         .iter()
         .flat_map(|&[r, g, b]| [r, g, b, 255])
         .collect();
     assert_eq!(rgba[..4 * done], expected_rgba[..]);
+    // blue first
+    let mut bgr = vec![0; 3 * y.len()];
+    let done = super::rows::ycc::<S, L, 3, true>(s, &y, &cb, &cr, &mut bgr);
+    assert_eq!(done, y.len() / (16 * L) * 16 * L);
+    let expected_bgr: Vec<u8> = expected[..done]
+        .iter()
+        .flat_map(|&[r, g, b]| [b, g, r])
+        .collect();
+    assert_eq!(bgr[..3 * done], expected_bgr[..]);
+    let mut bgra = vec![0; 4 * y.len()];
+    let done = super::rows::ycc::<S, L, 4, true>(s, &y, &cb, &cr, &mut bgra);
+    let expected_bgra: Vec<u8> = expected[..done]
+        .iter()
+        .flat_map(|&[r, g, b]| [b, g, r, 255])
+        .collect();
+    assert_eq!(bgra[..4 * done], expected_bgra[..]);
 
     // Interleaving alone, from three rows.
     let mut out = vec![0; 3 * y.len()];
@@ -170,23 +186,35 @@ fn check_fused<S: Simd<L>, const L: usize>(s: S) {
             let expected: Vec<[u8; 3]> = (0..width)
                 .map(|x| ycc_to_rgb(y[x], upsampled(&cb, x), upsampled(&cr, x)))
                 .collect();
+            let far = usize::from(two_rows);
+            let (cb, cr) = ([&cb[0][..], &cb[far][..]], [&cr[0][..], &cr[far][..]]);
+            // the same pixels in RGBA, BGR and BGRA, from the same number done
+            let others: [(usize, [usize; 3], Option<u8>); 3] = [
+                (4, [0, 1, 2], Some(255)),
+                (3, [2, 1, 0], None),
+                (4, [2, 1, 0], Some(255)),
+            ];
+            for (nth, (bytes, order, alpha)) in others.into_iter().enumerate() {
+                let mut got = vec![0; bytes * width];
+                let done = match (two_rows, nth) {
+                    (true, 0) => super::rows::h2v2_rgba::<S, L>(s, &y, cb, cr, &mut got),
+                    (true, 1) => super::rows::h2v2_bgr::<S, L>(s, &y, cb, cr, &mut got),
+                    (true, _) => super::rows::h2v2_bgra::<S, L>(s, &y, cb, cr, &mut got),
+                    (false, 0) => super::rows::h2v1_rgba::<S, L>(s, &y, cb, cr, &mut got),
+                    (false, 1) => super::rows::h2v1_bgr::<S, L>(s, &y, cb, cr, &mut got),
+                    (false, _) => super::rows::h2v1_bgra::<S, L>(s, &y, cb, cr, &mut got),
+                };
+                let expected: Vec<u8> = expected[..done]
+                    .iter()
+                    .flat_map(|pixel| order.map(|it| pixel[it]).into_iter().chain(alpha))
+                    .collect();
+                assert_eq!(got[..bytes * done], expected[..], "width {width}, {nth}");
+            }
             let mut rgb = vec![0; 3 * width];
             let done = if two_rows {
-                super::rows::h2v2_rgb::<S, L>(
-                    s,
-                    &y,
-                    [&cb[0][..], &cb[usize::from(two_rows)][..]],
-                    [&cr[0][..], &cr[usize::from(two_rows)][..]],
-                    &mut rgb,
-                )
+                super::rows::h2v2_rgb::<S, L>(s, &y, cb, cr, &mut rgb)
             } else {
-                super::rows::h2v1_rgb::<S, L>(
-                    s,
-                    &y,
-                    [&cb[0][..], &cb[usize::from(two_rows)][..]],
-                    [&cr[0][..], &cr[usize::from(two_rows)][..]],
-                    &mut rgb,
-                )
+                super::rows::h2v1_rgb::<S, L>(s, &y, cb, cr, &mut rgb)
             };
             // none on SSE2
             #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
@@ -215,6 +243,12 @@ fn check<S: Simd<L>, const L: usize>(s: S) {
     check_colour(s);
     check_fused(s);
     check_upsampling(s);
+    check_transforms(s);
+}
+
+/// The 8 by 8, 4 by 4 and 2 by 2 transforms, of whole blocks and of top-left quarters.
+#[inline(always)]
+fn check_transforms<S: Simd<L>, const L: usize>(s: S) {
     for quant in &quants() {
         for chunk in blocks().as_chunks::<L>().0 {
             let refs: [&Block; L] = chunk.each_ref();
@@ -278,10 +312,30 @@ fn sse2_kernels_are_the_scalar_code() {
     check(super::vector::Sse2);
 }
 
+/// [`check`] with AVX2, each part in a function, and a stack frame, of its own: the kernels all
+/// inlined into one frame need more than the 2 MiB stack of a test thread in an unoptimised build
+/// (MemorySanitizer).
 #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
-#[target_feature(enable = "avx2")]
 fn check_avx2(s: super::vector::Avx2) {
-    check(s);
+    macro_rules! on_avx2 {
+        ($($part:ident),+) => {$({
+            #[target_feature(enable = "avx2")]
+            #[inline(never)]
+            fn part(s: super::vector::Avx2) {
+                $part(s);
+            }
+            // SAFETY: an `Avx2` exists only on a processor with AVX2 (`Avx2::detect`).
+            unsafe { part(s) };
+        })+};
+    }
+    on_avx2!(
+        check_12,
+        check_wide,
+        check_colour,
+        check_fused,
+        check_upsampling,
+        check_transforms
+    );
 }
 
 #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
@@ -291,8 +345,7 @@ fn avx2_kernels_are_the_scalar_code() {
         eprintln!("no AVX2 here: not tested");
         return;
     };
-    // SAFETY: the processor has AVX2.
-    unsafe { check_avx2(s) };
+    check_avx2(s);
 }
 
 #[cfg(target_arch = "aarch64")]
@@ -448,7 +501,12 @@ fn check_wide<S: Simd<L>, const L: usize>(s: S) {
     for len in [0, 7, 8, 16, 17, 33, 100, 257] {
         for _ in 0..if cfg!(miri) { 1 } else { 20 } {
             let [a, b, c] = [(); 3].map(|()| wide_rows(&mut random, len + 2, 4095));
-            for (channels, format) in [(3, PixelFormat::Rgb), (4, PixelFormat::Rgba)] {
+            for (channels, format) in [
+                (3, PixelFormat::Rgb),
+                (4, PixelFormat::Rgba),
+                (3, PixelFormat::Bgr),
+                (4, PixelFormat::Bgra),
+            ] {
                 let mut expected = vec![0; channels * len];
                 wide::ycc(
                     &a[..len],
@@ -460,9 +518,12 @@ fn check_wide<S: Simd<L>, const L: usize>(s: S) {
                     false,
                 );
                 let mut got = vec![0; channels * len];
-                let done = match channels {
-                    3 => super::wide::ycc::<S, L, 3>(s, &a[..len], &b[..len], &c[..len], &mut got),
-                    _ => super::wide::ycc::<S, L, 4>(s, &a[..len], &b[..len], &c[..len], &mut got),
+                let (y, cb, cr) = (&a[..len], &b[..len], &c[..len]);
+                let done = match format {
+                    PixelFormat::Rgb => super::wide::ycc::<S, L, 3, false>(s, y, cb, cr, &mut got),
+                    PixelFormat::Rgba => super::wide::ycc::<S, L, 4, false>(s, y, cb, cr, &mut got),
+                    PixelFormat::Bgr => super::wide::ycc::<S, L, 3, true>(s, y, cb, cr, &mut got),
+                    _ => super::wide::ycc::<S, L, 4, true>(s, y, cb, cr, &mut got),
                 };
                 assert_eq!(got[..channels * done], expected[..channels * done]);
                 assert!(len - done < 8 * L);

@@ -11,13 +11,17 @@ pub enum PixelFormat {
     Rgba,
     /// Luminance (L): the Y of YCbCr, or computed from RGB as libjpeg does.
     Gray,
+    /// Blue, green, red: [`Self::Rgb`] the other way round, as libjpeg-turbo's `JCS_EXT_BGR`.
+    Bgr,
+    /// Blue, green, red, and alpha 255, as libjpeg-turbo's `JCS_EXT_BGRA`.
+    Bgra,
 }
 
 impl PixelFormat {
     pub const fn bytes_per_pixel(self) -> usize {
         match self {
-            Self::Rgb => 3,
-            Self::Rgba => 4,
+            Self::Rgb | Self::Bgr => 3,
+            Self::Rgba | Self::Bgra => 4,
             Self::Gray => 1,
         }
     }
@@ -41,8 +45,9 @@ pub enum ColorTransform {
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 #[non_exhaustive]
 pub struct Limits {
-    /// Pixels of the frame (width times height). No limit by default: the caller's buffer
-    /// holds them.
+    /// Pixels of the frame (width times height), as its header declares them, whatever the
+    /// scale or the crop ([`DecodeOptions::with_crop`]): a crop of a frame over the limit is
+    /// refused too. No limit by default: the caller's buffer holds them.
     pub max_pixels: u64,
     /// Bytes that the decoder allocates for itself: the rows of samples it works on and, for
     /// progressive and other multi-scan images, the coefficients of the whole frame. 1 GiB by
@@ -86,6 +91,38 @@ impl Limits {
     }
 }
 
+/// A rectangle of pixels of the decoded image, scaled as the decode is: what
+/// [`DecodeOptions::with_crop`] asks for, and what [`Header::cropped_rect`](crate::Header::cropped_rect)
+/// says is decoded.
+///
+/// Its four fields are all there is to a rectangle, and stay so: it is not `#[non_exhaustive]`,
+/// so that it can be built with a struct literal and taken apart with a pattern.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+pub struct Rect {
+    /// The first column, from the left of the image.
+    pub x: u32,
+    /// The first row, from the top of the image.
+    pub y: u32,
+    /// Columns, from `x`: the rectangle ends before column `x + width`.
+    pub width: u32,
+    /// Rows, from `y`: the rectangle ends before row `y + height`.
+    pub height: u32,
+}
+
+impl Rect {
+    /// The rectangle of `width` by `height` pixels from column `x` and row `y`. Nothing is
+    /// checked: an empty rectangle, or one past `u32::MAX`, is a crop that the decode refuses
+    /// ([`crate::Error::InvalidCrop`]).
+    pub const fn new(x: u32, y: u32, width: u32, height: u32) -> Self {
+        Self {
+            x,
+            y,
+            width,
+            height,
+        }
+    }
+}
+
 /// What [`Decoder::decode_into`](crate::Decoder::decode_into) produces.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 #[non_exhaustive]
@@ -104,6 +141,8 @@ pub struct DecodeOptions {
     /// header that declares more is an error ([`crate::Error::FrameTooLarge`]).
     pub max_frame: Option<(u32, u32)>,
     pub limits: Limits,
+    /// Only this rectangle of the scaled image, if any: see [`Self::with_crop`].
+    pub crop: Option<Rect>,
 }
 
 impl Default for DecodeOptions {
@@ -126,6 +165,7 @@ impl DecodeOptions {
                 max_memory: 1 << 30,
                 max_retained: 256 << 20,
             },
+            crop: None,
         }
     }
 
@@ -159,6 +199,46 @@ impl DecodeOptions {
     #[must_use]
     pub const fn with_limits(mut self, limits: Limits) -> Self {
         self.limits = limits;
+        self
+    }
+
+    /// Decodes only the pixels of `width` by `height` from column `x` and row `y` of the image
+    /// scaled as [`Self::with_scale`] says, as libjpeg-turbo's `jpeg_crop_scanline()` and
+    /// `jpeg_skip_scanlines()` do. The left edge moves left to a whole iMCU (the scaled MCU
+    /// width, or the scaled block width for one component), and the width grows by as much: the
+    /// right edge, the top and the height stay. [`Header::cropped_rect`](crate::Header::cropped_rect)
+    /// gives that rectangle, whose rows the buffer holds (`decode_into` writes its first pixel
+    /// at the start of the buffer).
+    ///
+    /// The pixels are those of the whole image at the same place, byte for byte, the edges too:
+    /// the columns and rows next to the rectangle that chroma upsampling blends in are decoded as
+    /// well. (libjpeg-turbo's own crop upsamples the rectangle as an image of its own: with
+    /// chroma upsampled across, as in 4:2:0 and 4:2:2, the first column of a crop that does not
+    /// start the image, and the last of one that ends on an iMCU inside it, differ from its
+    /// whole image.)
+    ///
+    /// What the crop saves: the inverse DCT, the upsampling and the colour conversion of the
+    /// blocks outside it, and everything after its last row. Huffman decoding is serial: the
+    /// MCUs before the last row are decoded too, except whole restart intervals that hold no
+    /// MCU of the crop, which strict decoding passes over (to the next restart marker) without
+    /// decoding them. So the data of those intervals and after the last row is not checked: a
+    /// crop may succeed where the whole image fails. Lenient decoding decodes every interval
+    /// before the last row, and gives the pixels of the whole image whatever the data.
+    ///
+    /// A crop that is empty or not within the scaled image is [`crate::Error::InvalidCrop`] (one
+    /// error for both).
+    /// The planes ([`Decoder::decode_planes_into`](crate::Decoder::decode_planes_into)) and
+    /// lossless images are not cropped ([`crate::Error::Unsupported`]).
+    #[must_use]
+    pub const fn with_crop(self, x: u32, y: u32, width: u32, height: u32) -> Self {
+        self.with_crop_rect(Rect::new(x, y, width, height))
+    }
+
+    /// [`Self::with_crop`] of a [`Rect`], as [`Header::cropped_rect`](crate::Header::cropped_rect)
+    /// takes it.
+    #[must_use]
+    pub const fn with_crop_rect(mut self, crop: Rect) -> Self {
+        self.crop = Some(crop);
         self
     }
 }

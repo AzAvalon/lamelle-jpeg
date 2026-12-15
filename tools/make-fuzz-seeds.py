@@ -47,6 +47,9 @@ for name in sorted(os.listdir(SYNTHETIC)):
     if stem.startswith("odd-"):
         # the planes of the components (colour transform 3)
         write("decode", "%s-planes" % stem, bytes([0x7C]) + data)
+    # crops: the middle in RGB at full size, the right and bottom edges in gray at 3/8
+    write("crop", "%s-rgb" % stem, bytes([0x1C, 85, 85, 85, 85]) + data)
+    write("crop", "%s-gray-3-8" % stem, bytes([0x2A, 200, 160, 255, 255]) + data)
 
 # 12-bit and lossless files: RGB strict, and gray lenient (mode bit 7) for every other one.
 for nth, name in enumerate(sorted(n for n in os.listdir(WIDE) if n.endswith(".jpg"))):

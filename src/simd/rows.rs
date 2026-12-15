@@ -10,8 +10,9 @@ use super::fused::ycc_upsampled;
 use super::upsample;
 use super::vector::Simd;
 
+/// `BGR`: blue first.
 #[inline(always)]
-pub(super) fn ycc<S: Simd<L>, const L: usize, const BYTES: usize>(
+pub(super) fn ycc<S: Simd<L>, const L: usize, const BYTES: usize, const BGR: bool>(
     s: S,
     y: &[u8],
     cb: &[u8],
@@ -23,15 +24,15 @@ pub(super) fn ycc<S: Simd<L>, const L: usize, const BYTES: usize>(
     {
         let _ = s;
         // SAFETY: NEON is part of every arm64 target.
-        unsafe { super::fused_neon::ycc::<BYTES>(y, cb, cr, out) }
+        unsafe { super::fused_neon::ycc::<BYTES, BGR>(y, cb, cr, out) }
     }
     #[cfg(not(target_arch = "aarch64"))]
-    ycc_generic::<S, L, BYTES>(s, y, cb, cr, out)
+    ycc_generic::<S, L, BYTES, BGR>(s, y, cb, cr, out)
 }
 
 #[cfg(not(target_arch = "aarch64"))]
 #[inline(always)]
-fn ycc_generic<S: Simd<L>, const L: usize, const BYTES: usize>(
+fn ycc_generic<S: Simd<L>, const L: usize, const BYTES: usize, const BGR: bool>(
     s: S,
     y: &[u8],
     cb: &[u8],
@@ -47,7 +48,9 @@ fn ycc_generic<S: Simd<L>, const L: usize, const BYTES: usize>(
         else {
             break;
         };
-        if !store16::<S, L, BYTES>(s, ycc16(s, y, cb, cr), out, at.map(|it| BYTES * it)) {
+        let [r, g, b] = ycc16(s, y, cb, cr);
+        let pixels = if BGR { [b, g, r] } else { [r, g, b] };
+        if !store16::<S, L, BYTES>(s, pixels, out, at.map(|it| BYTES * it)) {
             break;
         }
         x += step;
@@ -87,7 +90,7 @@ fn ycc_to_rgb<S: Simd<L>, const L: usize>(
     cr: &[u8],
     out: &mut [u8],
 ) -> usize {
-    ycc::<S, L, 3>(s, y, cb, cr, out)
+    ycc::<S, L, 3, false>(s, y, cb, cr, out)
 }
 
 #[inline(always)]
@@ -98,7 +101,29 @@ fn ycc_to_rgba<S: Simd<L>, const L: usize>(
     cr: &[u8],
     out: &mut [u8],
 ) -> usize {
-    ycc::<S, L, 4>(s, y, cb, cr, out)
+    ycc::<S, L, 4, false>(s, y, cb, cr, out)
+}
+
+#[inline(always)]
+fn ycc_to_bgr<S: Simd<L>, const L: usize>(
+    s: S,
+    y: &[u8],
+    cb: &[u8],
+    cr: &[u8],
+    out: &mut [u8],
+) -> usize {
+    ycc::<S, L, 3, true>(s, y, cb, cr, out)
+}
+
+#[inline(always)]
+fn ycc_to_bgra<S: Simd<L>, const L: usize>(
+    s: S,
+    y: &[u8],
+    cb: &[u8],
+    cr: &[u8],
+    out: &mut [u8],
+) -> usize {
+    ycc::<S, L, 4, true>(s, y, cb, cr, out)
 }
 
 #[inline(always)]
@@ -147,6 +172,14 @@ dispatch! {
     pub(crate) fn ycc_rgba_row(y: &[u8], cb: &[u8], cr: &[u8], out: &mut [u8]) -> usize = ycc_to_rgba or 0
 }
 dispatch! {
+    /// YCbCr rows to BGR pixels.
+    pub(crate) fn ycc_bgr_row(y: &[u8], cb: &[u8], cr: &[u8], out: &mut [u8]) -> usize = ycc_to_bgr or 0
+}
+dispatch! {
+    /// YCbCr rows to BGRA pixels.
+    pub(crate) fn ycc_bgra_row(y: &[u8], cb: &[u8], cr: &[u8], out: &mut [u8]) -> usize = ycc_to_bgra or 0
+}
+dispatch! {
     /// Three rows to RGB pixels.
     pub(crate) fn rgb_row(r: &[u8], g: &[u8], b: &[u8], out: &mut [u8]) -> usize = to_rgb or 0
 }
@@ -163,8 +196,10 @@ dispatch! {
     pub(crate) fn upsample_h2v2(near: &[u8], far: &[u8], width: usize, out: &mut [u8]) -> usize = h2v2 or 0
 }
 
+/// YCbCr with the chroma upsampled 2 by 2 (`TWO_ROWS`) or 2 by 1 on the way, to pixels of
+/// `BYTES` (`BGR`: blue first).
 #[inline(always)]
-pub(super) fn h2v2_rgb<S: Simd<L>, const L: usize>(
+fn fused<S: Simd<L>, const L: usize, const BYTES: usize, const TWO_ROWS: bool, const BGR: bool>(
     s: S,
     y: &[u8],
     cb: [&[u8]; 2],
@@ -176,10 +211,21 @@ pub(super) fn h2v2_rgb<S: Simd<L>, const L: usize>(
     {
         let _ = s;
         // SAFETY: NEON is part of every arm64 target.
-        unsafe { super::fused_neon::ycc_upsampled::<3, true>(y, cb, cr, out) }
+        unsafe { super::fused_neon::ycc_upsampled::<BYTES, TWO_ROWS, BGR>(y, cb, cr, out) }
     }
     #[cfg(not(target_arch = "aarch64"))]
-    ycc_upsampled::<S, L, 3, true>(s, y, cb, cr, out)
+    ycc_upsampled::<S, L, BYTES, TWO_ROWS, BGR>(s, y, cb, cr, out)
+}
+
+#[inline(always)]
+pub(super) fn h2v2_rgb<S: Simd<L>, const L: usize>(
+    s: S,
+    y: &[u8],
+    cb: [&[u8]; 2],
+    cr: [&[u8]; 2],
+    out: &mut [u8],
+) -> usize {
+    fused::<S, L, 3, true, false>(s, y, cb, cr, out)
 }
 
 #[inline(always)]
@@ -190,15 +236,29 @@ pub(super) fn h2v2_rgba<S: Simd<L>, const L: usize>(
     cr: [&[u8]; 2],
     out: &mut [u8],
 ) -> usize {
-    // On arm64 only NEON gets here: its own kernel.
-    #[cfg(target_arch = "aarch64")]
-    {
-        let _ = s;
-        // SAFETY: NEON is part of every arm64 target.
-        unsafe { super::fused_neon::ycc_upsampled::<4, true>(y, cb, cr, out) }
-    }
-    #[cfg(not(target_arch = "aarch64"))]
-    ycc_upsampled::<S, L, 4, true>(s, y, cb, cr, out)
+    fused::<S, L, 4, true, false>(s, y, cb, cr, out)
+}
+
+#[inline(always)]
+pub(super) fn h2v2_bgr<S: Simd<L>, const L: usize>(
+    s: S,
+    y: &[u8],
+    cb: [&[u8]; 2],
+    cr: [&[u8]; 2],
+    out: &mut [u8],
+) -> usize {
+    fused::<S, L, 3, true, true>(s, y, cb, cr, out)
+}
+
+#[inline(always)]
+pub(super) fn h2v2_bgra<S: Simd<L>, const L: usize>(
+    s: S,
+    y: &[u8],
+    cb: [&[u8]; 2],
+    cr: [&[u8]; 2],
+    out: &mut [u8],
+) -> usize {
+    fused::<S, L, 4, true, true>(s, y, cb, cr, out)
 }
 
 #[inline(always)]
@@ -209,15 +269,7 @@ pub(super) fn h2v1_rgb<S: Simd<L>, const L: usize>(
     cr: [&[u8]; 2],
     out: &mut [u8],
 ) -> usize {
-    // On arm64 only NEON gets here: its own kernel.
-    #[cfg(target_arch = "aarch64")]
-    {
-        let _ = s;
-        // SAFETY: NEON is part of every arm64 target.
-        unsafe { super::fused_neon::ycc_upsampled::<3, false>(y, cb, cr, out) }
-    }
-    #[cfg(not(target_arch = "aarch64"))]
-    ycc_upsampled::<S, L, 3, false>(s, y, cb, cr, out)
+    fused::<S, L, 3, false, false>(s, y, cb, cr, out)
 }
 
 #[inline(always)]
@@ -228,15 +280,29 @@ pub(super) fn h2v1_rgba<S: Simd<L>, const L: usize>(
     cr: [&[u8]; 2],
     out: &mut [u8],
 ) -> usize {
-    // On arm64 only NEON gets here: its own kernel.
-    #[cfg(target_arch = "aarch64")]
-    {
-        let _ = s;
-        // SAFETY: NEON is part of every arm64 target.
-        unsafe { super::fused_neon::ycc_upsampled::<4, false>(y, cb, cr, out) }
-    }
-    #[cfg(not(target_arch = "aarch64"))]
-    ycc_upsampled::<S, L, 4, false>(s, y, cb, cr, out)
+    fused::<S, L, 4, false, false>(s, y, cb, cr, out)
+}
+
+#[inline(always)]
+pub(super) fn h2v1_bgr<S: Simd<L>, const L: usize>(
+    s: S,
+    y: &[u8],
+    cb: [&[u8]; 2],
+    cr: [&[u8]; 2],
+    out: &mut [u8],
+) -> usize {
+    fused::<S, L, 3, false, true>(s, y, cb, cr, out)
+}
+
+#[inline(always)]
+pub(super) fn h2v1_bgra<S: Simd<L>, const L: usize>(
+    s: S,
+    y: &[u8],
+    cb: [&[u8]; 2],
+    cr: [&[u8]; 2],
+    out: &mut [u8],
+) -> usize {
+    fused::<S, L, 4, false, true>(s, y, cb, cr, out)
 }
 
 dispatch! {
@@ -254,4 +320,20 @@ dispatch! {
 dispatch! {
     /// YCbCr to RGBA with chroma upsampled 2 by 1 on the way.
     pub(crate) fn ycc_h2v1_rgba_row(y: &[u8], cb: [&[u8]; 2], cr: [&[u8]; 2], out: &mut [u8]) -> usize = h2v1_rgba or 0
+}
+dispatch! {
+    /// YCbCr to BGR with chroma upsampled 2 by 2 on the way.
+    pub(crate) fn ycc_h2v2_bgr_row(y: &[u8], cb: [&[u8]; 2], cr: [&[u8]; 2], out: &mut [u8]) -> usize = h2v2_bgr or 0
+}
+dispatch! {
+    /// YCbCr to BGRA with chroma upsampled 2 by 2 on the way.
+    pub(crate) fn ycc_h2v2_bgra_row(y: &[u8], cb: [&[u8]; 2], cr: [&[u8]; 2], out: &mut [u8]) -> usize = h2v2_bgra or 0
+}
+dispatch! {
+    /// YCbCr to BGR with chroma upsampled 2 by 1 on the way.
+    pub(crate) fn ycc_h2v1_bgr_row(y: &[u8], cb: [&[u8]; 2], cr: [&[u8]; 2], out: &mut [u8]) -> usize = h2v1_bgr or 0
+}
+dispatch! {
+    /// YCbCr to BGRA with chroma upsampled 2 by 1 on the way.
+    pub(crate) fn ycc_h2v1_bgra_row(y: &[u8], cb: [&[u8]; 2], cr: [&[u8]; 2], out: &mut [u8]) -> usize = h2v1_bgra or 0
 }

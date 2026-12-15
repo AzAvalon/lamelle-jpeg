@@ -65,13 +65,15 @@ pub(crate) trait Sample: Copy + Default + Send + Sync + 'static {
         0
     }
 
-    /// YCbCr upsampled and converted in one pass. Returns false if there is no such kernel.
+    /// YCbCr upsampled and converted in one pass, row `y` from pixel `x` on. Returns false if
+    /// there is no such kernel.
     #[inline(always)]
     fn fused(
         _luma: &[Self],
         _cb: &Plane<Self>,
         _cr: &Plane<Self>,
         _y: usize,
+        _x: usize,
         _out: &mut [Self],
         _format: PixelFormat,
     ) -> bool {
@@ -148,19 +150,24 @@ impl Sample for u8 {
         cb: &Plane<Self>,
         cr: &Plane<Self>,
         y: usize,
+        x: usize,
         out: &mut [Self],
         format: PixelFormat,
     ) -> bool {
         let (Some((cb, two_rows)), Some((cr, two_rows_too))) =
-            (cb.chroma_rows(y), cr.chroma_rows(y))
+            (cb.chroma_rows(y, x), cr.chroma_rows(y, x))
         else {
             return false;
         };
         let kernel = match (format, two_rows, two_rows_too) {
             (PixelFormat::Rgb, true, true) => simd::ycc_h2v2_rgb_row,
             (PixelFormat::Rgba, true, true) => simd::ycc_h2v2_rgba_row,
+            (PixelFormat::Bgr, true, true) => simd::ycc_h2v2_bgr_row,
+            (PixelFormat::Bgra, true, true) => simd::ycc_h2v2_bgra_row,
             (PixelFormat::Rgb, false, false) => simd::ycc_h2v1_rgb_row,
             (PixelFormat::Rgba, false, false) => simd::ycc_h2v1_rgba_row,
+            (PixelFormat::Bgr, false, false) => simd::ycc_h2v1_bgr_row,
+            (PixelFormat::Bgra, false, false) => simd::ycc_h2v1_bgra_row,
             _ => return false,
         };
         match kernel(luma, cb, cr, out) {

@@ -250,6 +250,11 @@ impl Restarts {
         Some(number)
     }
 
+    /// MCUs up to the next marker.
+    pub(crate) fn left(&self) -> usize {
+        self.left
+    }
+
     /// Counts off `count` MCUs, unless a marker comes before the last.
     pub(crate) fn skip(&mut self, count: usize) -> bool {
         count <= self.left && self.advance(count) == count

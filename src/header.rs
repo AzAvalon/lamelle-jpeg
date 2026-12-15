@@ -1,5 +1,6 @@
 //! What the frame header and the markers before the first scan say.
 
+use crate::options::Rect;
 use crate::syntax::frame::{ColorSpace, Frame, Process};
 use core::num::NonZeroU64;
 
@@ -123,5 +124,35 @@ impl Header {
         // No larger than the size, so it fits.
         let scale = |n: u32| (u64::from(n) * u64::from(eighths)).div_ceil(8) as u32;
         (scale(self.width), scale(self.height))
+    }
+
+    /// The rectangle that a decode cropped to `crop` ([`crate::DecodeOptions::with_crop`]) at
+    /// `eighths / 8` writes, as libjpeg-turbo's `jpeg_crop_scanline()` widens it: its left edge
+    /// moved left to a multiple of the iMCU width (the scaled block width times the largest
+    /// horizontal sampling factor, or the scaled block width alone for one component), its width
+    /// grown by as much; the rest as `crop` has it. None if `crop` is empty or not within
+    /// [`Self::scaled_size`].
+    ///
+    /// The rectangle depends on the header alone, not on whether the decode takes a crop: for a
+    /// lossless image ([`Coding::Lossless`]) this gives the rectangle (`crop` itself, its blocks
+    /// being one pixel), but a decode of it with a crop is [`crate::Error::Unsupported`].
+    pub fn cropped_rect(&self, eighths: u8, crop: Rect) -> Option<Rect> {
+        let (width, height) = self.scaled_size(eighths);
+        let right = crop.x.checked_add(crop.width)?;
+        let bottom = crop.y.checked_add(crop.height)?;
+        if crop.width == 0 || crop.height == 0 || right > width || bottom > height {
+            return None;
+        }
+        let block = match self.coding {
+            Coding::Lossless => 1,
+            _ => u32::from(eighths.clamp(1, 8)),
+        };
+        let components = self.sampling.get(..self.components.into())?;
+        let max_h = match components {
+            [_] => 1,
+            _ => components.iter().map(|it| u32::from(it.0)).max()?.max(1),
+        };
+        let x = crop.x - crop.x % (block * max_h);
+        Some(Rect::new(x, crop.y, right - x, crop.height))
     }
 }
