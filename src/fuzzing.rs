@@ -110,7 +110,8 @@ pub fn wants_planes(mode: u8) -> bool {
 /// Decodes `data` with `decoder`; `None` if its frame is too large to try, once it is refused. An
 /// image of more than 8 bits gives its samples little-endian ([`Decoder::decode_into_u16`]); one
 /// of 8 bits at most is decoded by `decode_into_u16` too, which must give the same samples,
-/// widened. The rows are a few samples apart in the buffer, and given without the gaps.
+/// widened, and be refused alike. The rows are a few samples apart in the buffer, and given
+/// without the gaps.
 pub fn decode_with(
     decoder: &mut Decoder,
     data: &[u8],
@@ -129,6 +130,11 @@ pub fn decode_with(
                 decoder.decode_into(data, options, &mut [], 0)
             }
         });
+        if !header.is_wide() {
+            refuse_without_buffer(&header, options, None, |options| {
+                decoder.decode_into_u16(data, options, &mut [], 0)
+            });
+        }
         return None;
     }
     let row = width as usize * options.format.bytes_per_pixel();

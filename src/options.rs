@@ -51,7 +51,8 @@ pub struct Limits {
     pub max_pixels: u64,
     /// Bytes that the decoder allocates for itself: the rows of samples it works on and, for
     /// progressive and other multi-scan images, the coefficients of the whole frame. 1 GiB by
-    /// default.
+    /// default. The 8-bit image that [`Decoder::decode_into_u16`](crate::Decoder::decode_into_u16)
+    /// widens is not counted: it is the size of the output, half the bytes of the caller's buffer.
     pub max_memory: u64,
     /// Bytes of working memory that a [`Decoder`](crate::Decoder) keeps after an image, for the
     /// next one: the sample rows, and the coefficients of multi-scan images. A decode that
