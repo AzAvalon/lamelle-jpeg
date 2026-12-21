@@ -12,7 +12,7 @@ license = "MIT OR Apache-2.0"
 
 [package]
 name = "lamelle-jpeg"
-version = "0.2.0"
+version = "0.2.1"
 edition = "2024"
 rust-version = "1.99"
 description = "Pure-Rust JPEG decoder, byte-exact with libjpeg-turbo, for whole-slide image tiles"
