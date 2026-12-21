@@ -7,6 +7,7 @@ use crate::header::Header;
 use crate::header::{Coding, ColorCoding};
 use crate::options::{DecodeOptions, PixelFormat, Rect};
 use crate::output::{Output, Sample, Target};
+use crate::slices::fill_up;
 use crate::syntax::frame::{ColorSpace, Frame, Process};
 use crate::syntax::segments::Segments;
 use crate::syntax::tables::Tables;
@@ -56,6 +57,46 @@ enum Destination<'o, S> {
     Pixels(Target<'o, S>),
     /// The buffer, and the stride of each plane, which follow each other.
     Planes(&'o mut [S], &'o [usize]),
+}
+
+impl<S> Destination<'_, S> {
+    fn room(&self) -> Room<'_> {
+        match self {
+            Self::Pixels(target) => Room::Pixels {
+                len: target.pixels.len(),
+                stride: target.stride,
+                format: target.format,
+            },
+            Self::Planes(out, strides) => Room::Planes {
+                len: out.len(),
+                strides,
+            },
+        }
+    }
+}
+
+/// What the checks of a decode see of its destination: how many samples its buffer has, and how
+/// they are laid out.
+#[derive(Clone, Copy)]
+enum Room<'o> {
+    /// Rows of pixels of `format`, `stride` samples apart.
+    Pixels {
+        len: usize,
+        stride: usize,
+        format: PixelFormat,
+    },
+    /// Planes, the rows of each `strides` samples apart.
+    Planes { len: usize, strides: &'o [usize] },
+}
+
+/// A decode that its checks admitted ([`Decoder::admit`]): the header, the frame ready to decode,
+/// and how to decode it. Nothing is allocated for it yet.
+struct Admitted<'a> {
+    header: Header,
+    frame_decoder: FrameDecoder<'a>,
+    color_space: ColorSpace,
+    eighths: u8,
+    rect: Rect,
 }
 
 /// The rectangle of the scaled image that `options` decode: the whole image, or its crop
@@ -153,11 +194,12 @@ impl Decoder {
     /// An image of 8 bits at most gives the samples of [`Self::decode_into`] (0 to 255) widened to
     /// `u16`, at every scale and in every format that `decode_into` takes: it is decoded as 8
     /// bits, into a buffer that the decoder keeps with its other buffers
-    /// ([`Self::retained_bytes`]), and its rows are widened. An image of more than 8 bits (12-bit
-    /// DCT images, baseline, extended or progressive, and lossless images of 9 to 16 bits) is
-    /// decoded at full size only (a scale of a 12-bit DCT image gives [`Error::Unsupported`]; a
-    /// lossless image keeps its size whatever the scale). [`Header::precision`] still tells the
-    /// precision.
+    /// ([`Self::retained_bytes`]), and its rows are widened. That buffer is allocated once the
+    /// decode passes the checks of `decode_into` (on `out`): a decode that they refuse gives the
+    /// same error, and does not allocate it. An image of more than 8 bits (12-bit DCT images,
+    /// baseline, extended or progressive, and lossless images of 9 to 16 bits) is decoded at full
+    /// size only (a scale of a 12-bit DCT image gives [`Error::Unsupported`]; a lossless image
+    /// keeps its size whatever the scale). [`Header::precision`] still tells the precision.
     pub fn decode_into_u16(
         &mut self,
         data: &[u8],
@@ -166,52 +208,67 @@ impl Decoder {
         stride: usize,
     ) -> Result<Header> {
         let header = self.read_header(data)?;
-        if !header.is_wide() {
-            return self.decode_widened(data, options, &header, out, stride);
-        }
         let target = Target {
             pixels: out,
             stride,
             format: options.format,
         };
+        if !header.is_wide() {
+            return self.decode_widened(data, options, target);
+        }
         self.decode(data, options, Destination::Pixels(target))
     }
 
-    /// An image of 8 bits at most into `out`: decoded as 8 bits into `self.widening`, then widened.
+    /// An image of 8 bits at most into `target`: decoded as 8 bits into `self.widening`, then
+    /// widened.
     fn decode_widened(
         &mut self,
         data: &[u8],
         options: &DecodeOptions,
-        header: &Header,
-        out: &mut [u16],
-        stride: usize,
+        target: Target<'_, u16>,
     ) -> Result<Header> {
-        let Rect { width, height, .. } = decoded_rect(header, options)?;
-        let row = (width as usize)
-            .checked_mul(options.format.bytes_per_pixel())
-            .filter(|&len| len <= stride)
-            .ok_or(Error::InvalidBufferSize)?;
-        let rows = height as usize;
-        let out = rows
-            .saturating_sub(1)
-            .checked_mul(stride)
-            .and_then(|it| it.checked_add(row))
-            .and_then(|needed| out.get_mut(..needed))
-            .ok_or(Error::InvalidBufferSize)?;
         let mut pixels = core::mem::take(&mut self.widening);
-        pixels.clear();
-        pixels.resize(row * rows, 0);
-        let result = self.decode_into(data, options, &mut pixels, row);
-        if result.is_ok() {
-            for (from, to) in pixels.chunks_exact(row).zip(out.chunks_mut(stride)) {
-                for (to, &from) in to.iter_mut().zip(from) {
-                    *to = u16::from(from);
-                }
-            }
-        }
+        let result = self.widen_with_scratch(data, options, target, &mut pixels);
         self.widening = pixels;
         self.trim(options, result.is_err());
         result
+    }
+
+    /// [`Self::decode_widened`] with `pixels` for the 8-bit samples: admitted into the caller's
+    /// buffer, as [`Self::decode_into`] would admit it, before `pixels` grows.
+    fn widen_with_scratch(
+        &mut self,
+        data: &[u8],
+        options: &DecodeOptions,
+        target: Target<'_, u16>,
+        pixels: &mut Vec<u8>,
+    ) -> Result<Header> {
+        let room = Room::Pixels {
+            len: target.pixels.len(),
+            stride: target.stride,
+            format: target.format,
+        };
+        let admitted = self.admit::<u8>(data, options, room)?;
+        let Rect { width, height, .. } = admitted.rect;
+        // the rows packed: no larger than `target`, whose room was checked
+        let row = width as usize * target.format.bytes_per_pixel();
+        pixels.clear();
+        fill_up(pixels, row * height as usize, 0)?;
+        let narrow = Target {
+            pixels,
+            stride: row,
+            format: target.format,
+        };
+        let header = self.decode_admitted(admitted, options, Destination::Pixels(narrow))?;
+        for (from, to) in pixels
+            .chunks_exact(row)
+            .zip(target.pixels.chunks_mut(target.stride))
+        {
+            for (to, &from) in to.iter_mut().zip(from) {
+                *to = u16::from(from);
+            }
+        }
+        Ok(header)
     }
 
     /// Decodes `data` (8 bits a sample at most) into the planes of its components as coded,
@@ -271,6 +328,20 @@ impl Decoder {
         options: &DecodeOptions,
         destination: Destination<'_, S>,
     ) -> Result<Header> {
+        let admitted = self.admit::<S>(data, options, destination.room())?;
+        self.decode_admitted(admitted, options, destination)
+    }
+
+    /// Reads the headers of `data` and checks all that decoding it into `room` as samples `S`
+    /// depends on, before anything is allocated for it: the sample type, the frame against
+    /// `max_frame` and the limits, the mode, the room of the buffer, the working memory and, in
+    /// strict decoding, enough scan data.
+    fn admit<'a, S: Sample>(
+        &self,
+        data: &'a [u8],
+        options: &DecodeOptions,
+        room: Room<'_>,
+    ) -> Result<Admitted<'a>> {
         let (header, mut frame_decoder) = read(data, &self.tables)?;
         frame_decoder.strict = options.strict;
         if header.is_wide() != S::IS_WIDE {
@@ -289,7 +360,7 @@ impl Decoder {
             .segments
             .color_space(frame, options.color_transform);
         let is_lossless = frame.process == Process::Lossless;
-        let is_raw = matches!(destination, Destination::Planes(..));
+        let is_raw = matches!(room, Room::Planes { .. });
         let needs_conversion = !is_raw
             && !matches!(
                 color_space,
@@ -310,20 +381,27 @@ impl Decoder {
 
         let rect = decoded_rect(&header, options)?;
         let (width, height) = (rect.width, rect.height);
-        match &destination {
-            Destination::Pixels(target) => {
-                let row_len = (width as usize).checked_mul(target.format.bytes_per_pixel());
+        match room {
+            Room::Pixels {
+                len: available,
+                stride,
+                format,
+            } => {
+                let row_len = (width as usize).checked_mul(format.bytes_per_pixel());
                 let row_len = row_len
-                    .filter(|&len| len <= target.stride)
+                    .filter(|&len| len <= stride)
                     .ok_or(Error::InvalidBufferSize)?;
                 let needed = (height as usize - 1)
-                    .checked_mul(target.stride)
+                    .checked_mul(stride)
                     .and_then(|it| it.checked_add(row_len));
-                if needed.is_none_or(|needed| needed > target.pixels.len()) {
+                if needed.is_none_or(|needed| needed > available) {
                     return Err(Error::InvalidBufferSize);
                 }
             }
-            Destination::Planes(out, strides) => {
+            Room::Planes {
+                len: available,
+                strides,
+            } => {
                 if strides.len() != usize::from(header.components) {
                     return Err(Error::InvalidBufferSize);
                 }
@@ -338,7 +416,7 @@ impl Decoder {
                         .and_then(|len| needed.checked_add(len))
                         .ok_or(Error::InvalidBufferSize)?;
                 }
-                if needed > out.len() {
+                if needed > available {
                     return Err(Error::InvalidBufferSize);
                 }
             }
@@ -367,6 +445,30 @@ impl Decoder {
         if is_only_scan {
             frame.ignore_lone_sampling();
         }
+        Ok(Admitted {
+            header,
+            frame_decoder,
+            color_space,
+            eighths,
+            rect,
+        })
+    }
+
+    /// Decodes what [`Self::admit`] admitted into `destination`, the room it checked.
+    fn decode_admitted<S: Sample>(
+        &mut self,
+        admitted: Admitted<'_>,
+        options: &DecodeOptions,
+        destination: Destination<'_, S>,
+    ) -> Result<Header> {
+        let Admitted {
+            header,
+            frame_decoder,
+            color_space,
+            eighths,
+            rect,
+        } = admitted;
+        let frame = &frame_decoder.frame;
         let planes = core::mem::take(S::planes(&mut self.scratch));
         let mut output = match destination {
             Destination::Pixels(target) => {
