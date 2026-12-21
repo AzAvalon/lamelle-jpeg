@@ -4,7 +4,8 @@
 //! lenient (mode bit 7). Beyond the range the pixels follow Bun's rule (the same on every
 //! processor), not libjpeg-turbo's. Images of more than 8 bits (12-bit DCT, lossless) are
 //! compared with `tj3Decompress12()` and `tj3Decompress16()`, which run the same C code on every
-//! processor: there every stream gives libjpeg-turbo's samples.
+//! processor: there every stream gives libjpeg-turbo's samples. Streams whose entropy-coded data
+//! holds fill bytes before a stuffed zero (`FF FF 00`) are not compared (`fill_before_stuffed_ff`).
 #![no_main]
 
 use lamelle_jpeg::fuzzing::{
@@ -65,6 +66,16 @@ fn turbo_wide(
     (status == 0).then(|| out.iter().flat_map(|it| it.to_le_bytes()).collect())
 }
 
+/// Whether `stream` holds 0xFF fill bytes before a stuffed zero (`FF FF 00`, a 0xFF of data).
+/// libjpeg-turbo's fast Huffman path takes `FF FF` for a marker, decodes the rest of the MCU from
+/// zero bits, then hands the MCU to its slow path, which decodes it right but writes only the
+/// nonzero coefficients: those the fast path wrote stay. Its pixels are wrong there, and it does
+/// not warn (lamelle-jpeg gives the pixels of the stream without the fill bytes, as libjpeg's
+/// slow path does).
+fn fill_before_stuffed_ff(stream: &[u8]) -> bool {
+    stream.windows(3).any(|it| it == [0xFF, 0xFF, 0x00])
+}
+
 /// `ours` and whether its coefficients are in range, or where the memory limit of the targets
 /// refused the image, those of a decode with the default limits, which has to give the image:
 /// libjpeg-turbo, which has no such limit, decodes it, so an estimate of the memory far over what
@@ -101,6 +112,9 @@ libfuzzer_sys::fuzz_target!(|data: &[u8]| {
     let Ok(header) = Decoder::new().read_header(stream) else {
         return;
     };
+    if fill_before_stuffed_ff(stream) {
+        return;
+    }
     if header.is_wide() {
         let (width, height) = (header.width as usize, header.height as usize);
         if options.scale_eighths != 8 {
