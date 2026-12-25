@@ -1,6 +1,8 @@
 //! The row kernels as the decoder calls them: each returns how many pixels (or samples) it did,
 //! and the scalar code does the rest of the row.
 
+#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+use super::color::last_vector;
 #[cfg(not(target_arch = "aarch64"))]
 use super::color::ycc16;
 use super::color::{load16, store16};
@@ -9,6 +11,23 @@ use super::dispatch::dispatch;
 use super::fused::ycc_upsampled;
 use super::upsample;
 use super::vector::Simd;
+
+/// Where the next vector of a row of `width` starts, `x` being that of the whole vectors: on
+/// AVX2 the last one is over the one before (the others leave the rest to the scalar code).
+#[cfg(not(target_arch = "aarch64"))]
+#[inline(always)]
+fn next_vector<S: Simd<L>, const L: usize>(width: usize, x: usize) -> Option<usize> {
+    let step = 16 * L;
+    if x + step <= width {
+        return Some(x);
+    }
+    #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+    if S::BYTE_SHUFFLE {
+        // none once `x` is past the row
+        return last_vector(width, step, x);
+    }
+    None
+}
 
 /// `BGR`: blue first.
 #[inline(always)]
@@ -40,9 +59,9 @@ fn ycc_generic<S: Simd<L>, const L: usize, const BYTES: usize, const BGR: bool>(
     out: &mut [u8],
 ) -> usize {
     let (step, width) = (16 * L, y.len().min(cb.len()).min(cr.len()));
-    let mut x = 0;
-    while x + step <= width {
-        let at: [usize; L] = core::array::from_fn(|part| x + 16 * part);
+    let (mut x, mut done) = (0, 0);
+    while let Some(from) = next_vector::<S, L>(width, x) {
+        let at: [usize; L] = core::array::from_fn(|part| from + 16 * part);
         let (Some(y), Some(cb), Some(cr)) =
             (load16(s, y, at), load16(s, cb, at), load16(s, cr, at))
         else {
@@ -53,9 +72,10 @@ fn ycc_generic<S: Simd<L>, const L: usize, const BYTES: usize, const BGR: bool>(
         if !store16::<S, L, BYTES>(s, pixels, out, at.map(|it| BYTES * it)) {
             break;
         }
+        done = from + step;
         x += step;
     }
-    x
+    done
 }
 
 #[inline(always)]
