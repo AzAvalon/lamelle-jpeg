@@ -16,8 +16,8 @@ use core::ops::Range;
 /// The length of the buffer that [`Sequential`] decodes into. A `u8` indexes it without a bounds check.
 pub(crate) const BATCH_ROOM: usize = 256;
 
-const QUICK_BITS: u32 = 9;
-const MAX_QUICK_LENGTH: u32 = 16;
+const QUICK_BITS: u32 = 10;
+const MAX_QUICK_LENGTH: u32 = 15;
 /// After this many, enough bits are left to look up the next step.
 const QUICK_STEPS_IN_REFILL: u32 = (BITS_IN_REFILL - QUICK_BITS) / MAX_QUICK_LENGTH;
 /// Below this many bytes of data, building pairs costs more than they save.
