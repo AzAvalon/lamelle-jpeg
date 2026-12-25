@@ -348,6 +348,47 @@ fn avx2_kernels_are_the_scalar_code() {
     check_avx2(s);
 }
 
+/// Whether the AVX-512 tests run here.
+#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+fn avx512() -> bool {
+    let has = super::isa::has_avx512();
+    if !has {
+        eprintln!("no AVX-512 here: not tested");
+    }
+    has
+}
+
+/// The AVX-512 8 by 8 transform, on rows of every length around its pairs, of blocks of every
+/// kind in every order.
+#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+#[test]
+fn avx512_transform_is_the_scalar_code() {
+    if !avx512() {
+        return;
+    }
+    let blocks = sparse_blocks();
+    for quant in &quants() {
+        for len in [1, 2, 3, 4, 5, 37] {
+            for row in blocks.chunks(len) {
+                let stride = 8 * row.len() + 3;
+                let mut expected = vec![0; stride * 8];
+                inverse_transform_scalar(row, quant, 8, &mut expected, stride).unwrap();
+                let mut got = vec![0; stride * 8];
+                let mut out = super::Out {
+                    samples: &mut got,
+                    stride,
+                    size: 8,
+                    misfit: false,
+                };
+                // SAFETY: the processor has AVX-512 (`avx512`).
+                unsafe { super::idct_avx512::transform_8(row, quant, &mut out) };
+                assert!(!out.misfit);
+                assert_eq!(got, expected, "{len} blocks");
+            }
+        }
+    }
+}
+
 #[cfg(target_arch = "aarch64")]
 #[test]
 fn neon_kernels_are_the_scalar_code() {
