@@ -254,7 +254,13 @@ pub(crate) fn inverse_transform(
     }
     match Isa::current() {
         #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
-        Isa::Avx2 => match Avx2::detect() {
+        Isa::Avx512 if size == 8 && super::isa::has_avx512() => {
+            // SAFETY: the processor has the AVX-512 extensions (`has_avx512`), and AVX2.
+            unsafe { super::idct_avx512::transform_8(blocks, quant, out) };
+            true
+        }
+        #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+        Isa::Avx2 | Isa::Avx512 => match Avx2::detect() {
             Some(_) if size == 8 => {
                 // SAFETY: the processor has AVX2 (`Avx2::detect`).
                 unsafe { super::idct_avx2::transform_8(blocks, quant, out) };

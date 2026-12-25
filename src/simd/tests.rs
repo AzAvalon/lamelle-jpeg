@@ -70,8 +70,18 @@ fn check_colour<S: Simd<L>, const L: usize>(s: S) {
     for (cb, cr) in [(0u8, 0u8), (255, 255), (0, 255), (128, 128), (90, 200)] {
         triples.extend((0..=255u8).map(|y| [y, cb, cr]));
     }
-    // A width that is not a whole number of steps: the kernel leaves the rest.
+    // A width that is not a whole number of steps: AVX2 ends with a vector over the one before
+    // (on a pixel pair), the others leave the rest.
     let triples = &triples[..triples.len() - 7];
+    #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+    let overlaps = S::BYTE_SHUFFLE;
+    #[cfg(not(any(target_arch = "x86", target_arch = "x86_64")))]
+    let overlaps = false;
+    let whole = if overlaps && !triples.len().is_multiple_of(16 * L) {
+        triples.len() & !1
+    } else {
+        triples.len() / (16 * L) * 16 * L
+    };
     let [y, cb, cr] = [0, 1, 2].map(|i| triples.iter().map(|it| it[i]).collect::<Vec<_>>());
     let expected: Vec<[u8; 3]> = triples
         .iter()
@@ -80,7 +90,7 @@ fn check_colour<S: Simd<L>, const L: usize>(s: S) {
 
     let mut rgb = vec![0; 3 * y.len()];
     let done = super::rows::ycc::<S, L, 3, false>(s, &y, &cb, &cr, &mut rgb);
-    assert_eq!(done, y.len() / (16 * L) * 16 * L);
+    assert_eq!(done, whole);
     assert_eq!(rgb[..3 * done], expected[..done].as_flattened()[..]);
     let mut rgba = vec![0; 4 * y.len()];
     let done = super::rows::ycc::<S, L, 4, false>(s, &y, &cb, &cr, &mut rgba);
@@ -92,7 +102,7 @@ fn check_colour<S: Simd<L>, const L: usize>(s: S) {
     // blue first
     let mut bgr = vec![0; 3 * y.len()];
     let done = super::rows::ycc::<S, L, 3, true>(s, &y, &cb, &cr, &mut bgr);
-    assert_eq!(done, y.len() / (16 * L) * 16 * L);
+    assert_eq!(done, whole);
     let expected_bgr: Vec<u8> = expected[..done]
         .iter()
         .flat_map(|&[r, g, b]| [b, g, r])
@@ -111,6 +121,29 @@ fn check_colour<S: Simd<L>, const L: usize>(s: S) {
     let done = super::rows::interleave::<S, L, 3>(s, &y, &cb, &cr, &mut out);
     let expected: Vec<u8> = triples[..done].as_flattened().to_vec();
     assert_eq!(out[..3 * done], expected[..]);
+}
+
+/// The same rows of every length around the vector, the end of each done as the rest.
+#[inline(always)]
+fn check_colour_lengths<S: Simd<L>, const L: usize>(s: S) {
+    let mut random = Random(0x1E46);
+    for len in 0..=5 * 16 * L + 1 {
+        let [y, cb, cr] =
+            [(); 3].map(|()| (0..len).map(|_| random.next() as u8).collect::<Vec<u8>>());
+        let mut got = vec![0; 3 * len];
+        let done = super::rows::ycc::<S, L, 3, false>(s, &y, &cb, &cr, &mut got);
+        assert!(done <= len && len - done < 16 * L);
+        let expected: Vec<u8> = (0..done)
+            .flat_map(|x| ycc_to_rgb(y[x], cb[x], cr[x]))
+            .collect();
+        assert_eq!(got[..3 * done], expected[..], "ycc, {len}");
+        assert!(got[3 * done..].iter().all(|&it| it == 0));
+        let mut got = vec![0; 3 * len];
+        let done = super::rows::interleave::<S, L, 3>(s, &y, &cb, &cr, &mut got);
+        assert!(done <= len && len - done < 16 * L);
+        let expected: Vec<u8> = (0..done).flat_map(|x| [y[x], cb[x], cr[x]]).collect();
+        assert_eq!(got[..3 * done], expected[..], "planar, {len}");
+    }
 }
 
 /// Fancy upsampling of random rows, against libjpeg's formulas.
@@ -241,6 +274,7 @@ fn check<S: Simd<L>, const L: usize>(s: S) {
     check_12(s);
     check_wide(s);
     check_colour(s);
+    check_colour_lengths(s);
     check_fused(s);
     check_upsampling(s);
     check_transforms(s);
@@ -332,6 +366,7 @@ fn check_avx2(s: super::vector::Avx2) {
         check_12,
         check_wide,
         check_colour,
+        check_colour_lengths,
         check_fused,
         check_upsampling,
         check_transforms
@@ -346,6 +381,161 @@ fn avx2_kernels_are_the_scalar_code() {
         return;
     };
     check_avx2(s);
+}
+
+/// Whether the AVX-512 tests run here.
+#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+fn avx512() -> bool {
+    let has = super::isa::has_avx512();
+    if !has {
+        eprintln!("no AVX-512 here: not tested");
+    }
+    has
+}
+
+/// The AVX-512 8 by 8 transform, on rows of every length around its pairs, of blocks of every
+/// kind in every order.
+#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+#[test]
+fn avx512_transform_is_the_scalar_code() {
+    if !avx512() {
+        return;
+    }
+    let blocks = sparse_blocks();
+    for quant in &quants() {
+        for len in [1, 2, 3, 4, 5, 37] {
+            for row in blocks.chunks(len) {
+                let stride = 8 * row.len() + 3;
+                let mut expected = vec![0; stride * 8];
+                inverse_transform_scalar(row, quant, 8, &mut expected, stride).unwrap();
+                let mut got = vec![0; stride * 8];
+                let mut out = super::Out {
+                    samples: &mut got,
+                    stride,
+                    size: 8,
+                    misfit: false,
+                };
+                // SAFETY: the processor has AVX-512 (`avx512`).
+                unsafe { super::idct_avx512::transform_8(row, quant, &mut out) };
+                assert!(!out.misfit);
+                assert_eq!(got, expected, "{len} blocks");
+            }
+        }
+    }
+}
+
+/// The AVX-512 row kernels against the scalar code, on random rows of every length around their
+/// vector, every format, with no room after.
+#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+#[test]
+fn avx512_rows_are_the_scalar_code() {
+    if !avx512() {
+        return;
+    }
+    let mut random = Random(0x0A5C_E55E);
+    for width in (64..=200).chain([240, 241, 256, 512, 3840]) {
+        let mut row = |len: usize| -> Vec<u8> {
+            // the extremes often, for the saturation
+            let byte = |it: u64| match it % 4 {
+                0 => 0,
+                1 => 255,
+                _ => (it >> 8) as u8,
+            };
+            (0..len).map(|_| byte(random.next())).collect()
+        };
+        let [y, cb, cr] = [(); 3].map(|()| row(width));
+        // chroma rows start one sample early and end one late
+        let [cb_near, cb_far, cr_near, cr_far] = [(); 4].map(|()| row(width.div_ceil(2) + 2));
+        check_avx512_format::<3, false>(&y, &cb, &cr, [[&cb_near, &cb_far], [&cr_near, &cr_far]]);
+        check_avx512_format::<4, false>(&y, &cb, &cr, [[&cb_near, &cb_far], [&cr_near, &cr_far]]);
+        check_avx512_format::<3, true>(&y, &cb, &cr, [[&cb_near, &cb_far], [&cr_near, &cr_far]]);
+        check_avx512_format::<4, true>(&y, &cb, &cr, [[&cb_near, &cb_far], [&cr_near, &cr_far]]);
+    }
+}
+
+/// [`avx512_rows_are_the_scalar_code`] for one pixel format.
+#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+fn check_avx512_format<const BYTES: usize, const BGR: bool>(
+    y: &[u8],
+    cb: &[u8],
+    cr: &[u8],
+    [cb_rows, cr_rows]: [[&[u8]; 2]; 2],
+) {
+    use super::fused_avx512 as wide;
+    let width = y.len();
+    let pixels = |colour: &dyn Fn(usize) -> [u8; 3], done: usize| -> Vec<u8> {
+        let mut out = vec![0; BYTES * width];
+        for (x, to) in out
+            .as_chunks_mut::<BYTES>()
+            .0
+            .iter_mut()
+            .take(done)
+            .enumerate()
+        {
+            let mut pixel = [255; 4];
+            pixel[..3].copy_from_slice(&colour(x));
+            if BGR {
+                pixel[..3].reverse();
+            }
+            to.copy_from_slice(&pixel[..BYTES]);
+        }
+        out
+    };
+    // the whole row, but its last pixel if that is odd and past the last whole vector
+    let whole = if width.is_multiple_of(64) {
+        width
+    } else {
+        width & !1
+    };
+
+    let mut got = vec![0; BYTES * width];
+    // SAFETY: the processor has AVX-512 (`avx512`).
+    let done = unsafe { wide::ycc::<BYTES, BGR>(y, cb, cr, &mut got) };
+    assert_eq!(done, whole, "width {width}");
+    let expected = pixels(&|x| ycc_to_rgb(y[x], cb[x], cr[x]), done);
+    assert_eq!(got, expected, "ycc, width {width}");
+
+    // three rows, blue first being the caller's order of them
+    if !BGR {
+        let mut got = vec![0; BYTES * width];
+        // SAFETY: as above.
+        let done = unsafe { wide::interleave::<BYTES>(y, cb, cr, &mut got) };
+        assert_eq!(done, whole, "width {width}");
+        assert_eq!(
+            got,
+            pixels(&|x| [y[x], cb[x], cr[x]], done),
+            "planar, {width}"
+        );
+    }
+
+    for two_rows in [false, true] {
+        let upsampled = |[near, far]: [&[u8]; 2], x: usize| -> u8 {
+            let (i, odd) = (x / 2 + 1, x % 2 == 1);
+            let side = if odd { i + 1 } else { i - 1 };
+            if two_rows {
+                let sum = |j: usize| 3 * u16::from(near[j]) + u16::from(far[j]);
+                ((3 * sum(i) + sum(side) + if odd { 7 } else { 8 }) >> 4) as u8
+            } else {
+                let sum = 3 * u16::from(near[i]) + u16::from(near[side]);
+                ((sum + if odd { 2 } else { 1 }) >> 2) as u8
+            }
+        };
+        let mut got = vec![0; BYTES * width];
+        let (cb, cr) = (cb_rows, cr_rows);
+        let done = if two_rows {
+            // SAFETY: as above.
+            unsafe { wide::ycc_upsampled::<BYTES, true, BGR>(y, cb, cr, &mut got) }
+        } else {
+            // SAFETY: as above.
+            unsafe { wide::ycc_upsampled::<BYTES, false, BGR>(y, cb, cr, &mut got) }
+        };
+        assert_eq!(done, whole, "width {width}");
+        let expected = pixels(
+            &|x| ycc_to_rgb(y[x], upsampled(cb, x), upsampled(cr, x)),
+            done,
+        );
+        assert_eq!(got, expected, "two rows {two_rows}, width {width}");
+    }
 }
 
 #[cfg(target_arch = "aarch64")]

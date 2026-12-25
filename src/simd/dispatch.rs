@@ -2,8 +2,10 @@
 
 /// Defines `$name`, which calls the generic kernel `$kernel` with the vector type of the current
 /// instruction set (an AVX2 kernel through a `target_feature` function), or returns `$none`.
+/// `wide` is the call of the AVX-512 kernel, for rows of which `$first` holds a whole vector.
 macro_rules! dispatch {
-    ($(#[$doc:meta])* $vis:vis fn $name:ident($($arg:ident: $ty:ty),* $(,)?) -> $ret:ty = $kernel:ident or $none:expr) => {
+    ($(#[$doc:meta])* $vis:vis fn $name:ident($($arg:ident: $ty:ty),* $(,)?) -> $ret:ty = $kernel:ident or $none:expr
+        $(, wide($first:ident) = $wide:expr)?) => {
         $(#[$doc])*
         $vis fn $name($($arg: $ty),*) -> $ret {
             #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
@@ -12,8 +14,18 @@ macro_rules! dispatch {
                 $kernel(s, $($arg),*)
             }
             match $crate::simd::isa::Isa::current() {
+                $(
+                    #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+                    $crate::simd::isa::Isa::Avx512
+                        if $first.len() >= $crate::simd::fused_avx512::STEP
+                            && $crate::simd::isa::has_avx512() =>
+                    {
+                        // SAFETY: the processor has the AVX-512 extensions (`has_avx512`).
+                        unsafe { $wide }
+                    }
+                )?
                 #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
-                $crate::simd::isa::Isa::Avx2 => match $crate::simd::vector::Avx2::detect() {
+                $crate::simd::isa::Isa::Avx2 | $crate::simd::isa::Isa::Avx512 => match $crate::simd::vector::Avx2::detect() {
                     // SAFETY: the processor has AVX2 (`Avx2::detect`).
                     Some(s) => unsafe { avx2(s, $($arg),*) },
                     None => $none,

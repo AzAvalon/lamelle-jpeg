@@ -60,8 +60,8 @@ test:
 	cargo test -p lamelle-jpeg --doc --all-features
 
 ## The tests with the vector kernels capped at each instruction set below the processor's best
-## (LAMELLE_JPEG_SIMD): on x86-64, scalar and SSE2 besides AVX2.
-ISAS ?= $(if $(filter x86_64,$(shell uname -m)),scalar sse2,scalar)
+## (LAMELLE_JPEG_SIMD): on x86-64, scalar, SSE2 and AVX2 besides the best.
+ISAS ?= $(if $(filter x86_64,$(shell uname -m)),scalar sse2 avx2,scalar)
 test-isa:
 	for isa in $(ISAS); do LAMELLE_JPEG_SIMD=$$isa cargo nextest run -p lamelle-jpeg --all-features --no-fail-fast; done
 

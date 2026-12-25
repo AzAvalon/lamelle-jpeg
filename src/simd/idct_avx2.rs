@@ -19,7 +19,7 @@ const SHIFT2: i32 = 18;
 /// For row `y` of pass 1, the weights of rows (0, 4), (2, 6), (1, 5) and (3, 7), in turn in each
 /// 32 bits, for `madd`.
 #[expect(clippy::indexing_slicing, reason = "evaluated by the compiler")]
-static PAIRS: [[[i16; 16]; 4]; 4] = {
+pub(super) static PAIRS: [[[i16; 16]; 4]; 4] = {
     const ROWS: [[usize; 2]; 4] = [[0, 4], [2, 6], [1, 5], [3, 7]];
     let mut pairs = [[[0; 16]; 4]; 4];
     let mut y = 0;
@@ -43,7 +43,7 @@ static PAIRS: [[[i16; 16]; 4]; 4] = {
 /// For samples 0 to 3, the weights of coefficients (0, 2), (4, 6), (1, 3) and (5, 7) in turn,
 /// twice (once per 128 bits).
 #[expect(clippy::indexing_slicing, reason = "evaluated by the compiler")]
-static SPREAD: [[i16; 16]; 4] = {
+pub(super) static SPREAD: [[i16; 16]; 4] = {
     const PAIRS: [[usize; 2]; 4] = [[0, 2], [4, 6], [1, 3], [5, 7]];
     let mut spread = [[0; 16]; 4];
     let mut p = 0;
@@ -64,7 +64,7 @@ static SPREAD: [[i16; 16]; 4] = {
 /// 16 weights of [`SPREAD`] or [`PAIRS`].
 #[inline]
 #[target_feature(enable = "avx2")]
-fn weights(p: &[i16; 16]) -> __m256i {
+pub(super) fn weights(p: &[i16; 16]) -> __m256i {
     // SAFETY: 16 `i16` are 32 bytes, readable; no alignment needed.
     unsafe { _mm256_loadu_si256(p.as_ptr().cast()) }
 }
@@ -83,7 +83,7 @@ fn broadcast(a: i8, b: i8) -> __m256i {
 /// Rows `2 * i` and `2 * i + 1` of `block`.
 #[inline]
 #[target_feature(enable = "avx2")]
-fn rows(block: &Block) -> [__m256i; 4] {
+pub(super) fn rows(block: &Block) -> [__m256i; 4] {
     let (chunks, _) = block.0.as_chunks::<16>();
     let mut out = [_mm256_setzero_si256(); 4];
     for (to, from) in out.iter_mut().zip(chunks) {
@@ -99,7 +99,7 @@ fn rows(block: &Block) -> [__m256i; 4] {
 /// `low` and `high` are writable for 8 bytes.
 #[inline]
 #[target_feature(enable = "avx2")]
-unsafe fn store_halves(v: __m128i, low: *mut u8, high: *mut u8) {
+pub(super) unsafe fn store_halves(v: __m128i, low: *mut u8, high: *mut u8) {
     // SAFETY: `low` is writable for 8 bytes (the caller).
     unsafe { _mm_storel_epi64(low.cast(), v) };
     // `_mm_storel_epi64`, not `_mm_storeh_pd`: the latter takes an `f64` pointer, 8-byte aligned.
@@ -168,7 +168,12 @@ fn vertical(inputs: &[__m256i; 4], pairs: &[[i16; 16]; 4], bias: __m256i) -> __m
 /// The 8 bytes from `first + y * stride` are writable, for `y` 0 to 7.
 #[inline]
 #[target_feature(enable = "avx2")]
-unsafe fn full(block: [__m256i; 4], quant: &[__m256i; 4], first: *mut u8, stride: usize) {
+pub(super) unsafe fn full(
+    block: [__m256i; 4],
+    quant: &[__m256i; 4],
+    first: *mut u8,
+    stride: usize,
+) {
     let [r01, r23, r45, r67] = block;
     let (r01, r23) = (
         _mm256_mullo_epi16(r01, quant[0]),
@@ -240,7 +245,7 @@ unsafe fn full(block: [__m256i; 4], quant: &[__m256i; 4], first: *mut u8, stride
 /// For pass 1 of blocks zero outside the top-left 4 by 4, rows `2 * i` and `2 * i + 1` (one per
 /// 128 bits): the weights of rows (0, 2), then those of rows (1, 3), in turn in each 32 bits.
 #[expect(clippy::indexing_slicing, reason = "evaluated by the compiler")]
-static QUARTER_PAIRS: [[[i16; 16]; 2]; 2] = {
+pub(super) static QUARTER_PAIRS: [[[i16; 16]; 2]; 2] = {
     let mut pairs = [[[0; 16]; 2]; 2];
     let mut i = 0;
     while i < 2 {
@@ -288,7 +293,12 @@ fn quarter_horizontal(rows: __m256i) -> __m256i {
 /// As [`full`].
 #[inline]
 #[target_feature(enable = "avx2")]
-unsafe fn quarter(block: [__m256i; 4], quant: &[__m256i; 4], first: *mut u8, stride: usize) {
+pub(super) unsafe fn quarter(
+    block: [__m256i; 4],
+    quant: &[__m256i; 4],
+    first: *mut u8,
+    stride: usize,
+) {
     let (r01, r23) = (
         _mm256_mullo_epi16(block[0], quant[0]),
         _mm256_mullo_epi16(block[1], quant[1]),
@@ -346,7 +356,7 @@ unsafe fn quarter(block: [__m256i; 4], quant: &[__m256i; 4], first: *mut u8, str
 /// As [`full`].
 #[inline]
 #[target_feature(enable = "avx2")]
-unsafe fn fill(value: u8, first: *mut u8, stride: usize) {
+pub(super) unsafe fn fill(value: u8, first: *mut u8, stride: usize) {
     let row = u64::from_ne_bytes([value; 8]);
     for y in 0..8 {
         // SAFETY: row `y` of the block, 8 bytes, is writable (the caller).

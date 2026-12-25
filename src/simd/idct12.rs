@@ -316,7 +316,7 @@ pub(crate) fn inverse_transform_12(
 ) -> bool {
     match Isa::current() {
         #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
-        Isa::Avx2 => match Avx2::detect() {
+        Isa::Avx2 | Isa::Avx512 => match Avx2::detect() {
             // SAFETY: the processor has AVX2 (`Avx2::detect`).
             Some(s) => unsafe { avx2(s, blocks, quant, out, stride) },
             None => false,
