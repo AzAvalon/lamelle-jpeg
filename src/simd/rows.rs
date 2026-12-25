@@ -165,27 +165,27 @@ pub(super) fn h2v2<S: Simd<L>, const L: usize>(
 
 dispatch! {
     /// YCbCr rows to RGB pixels.
-    pub(crate) fn ycc_rgb_row(y: &[u8], cb: &[u8], cr: &[u8], out: &mut [u8]) -> usize = ycc_to_rgb or 0
+    pub(crate) fn ycc_rgb_row(y: &[u8], cb: &[u8], cr: &[u8], out: &mut [u8]) -> usize = ycc_to_rgb or 0, wide(y) = super::fused_avx512::ycc::<3, false>(y, cb, cr, out)
 }
 dispatch! {
     /// YCbCr rows to RGBA pixels.
-    pub(crate) fn ycc_rgba_row(y: &[u8], cb: &[u8], cr: &[u8], out: &mut [u8]) -> usize = ycc_to_rgba or 0
+    pub(crate) fn ycc_rgba_row(y: &[u8], cb: &[u8], cr: &[u8], out: &mut [u8]) -> usize = ycc_to_rgba or 0, wide(y) = super::fused_avx512::ycc::<4, false>(y, cb, cr, out)
 }
 dispatch! {
     /// YCbCr rows to BGR pixels.
-    pub(crate) fn ycc_bgr_row(y: &[u8], cb: &[u8], cr: &[u8], out: &mut [u8]) -> usize = ycc_to_bgr or 0
+    pub(crate) fn ycc_bgr_row(y: &[u8], cb: &[u8], cr: &[u8], out: &mut [u8]) -> usize = ycc_to_bgr or 0, wide(y) = super::fused_avx512::ycc::<3, true>(y, cb, cr, out)
 }
 dispatch! {
     /// YCbCr rows to BGRA pixels.
-    pub(crate) fn ycc_bgra_row(y: &[u8], cb: &[u8], cr: &[u8], out: &mut [u8]) -> usize = ycc_to_bgra or 0
+    pub(crate) fn ycc_bgra_row(y: &[u8], cb: &[u8], cr: &[u8], out: &mut [u8]) -> usize = ycc_to_bgra or 0, wide(y) = super::fused_avx512::ycc::<4, true>(y, cb, cr, out)
 }
 dispatch! {
     /// Three rows to RGB pixels.
-    pub(crate) fn rgb_row(r: &[u8], g: &[u8], b: &[u8], out: &mut [u8]) -> usize = to_rgb or 0
+    pub(crate) fn rgb_row(r: &[u8], g: &[u8], b: &[u8], out: &mut [u8]) -> usize = to_rgb or 0, wide(r) = super::fused_avx512::interleave::<3>(r, g, b, out)
 }
 dispatch! {
     /// Three rows to RGBA pixels.
-    pub(crate) fn rgba_row(r: &[u8], g: &[u8], b: &[u8], out: &mut [u8]) -> usize = to_rgba or 0
+    pub(crate) fn rgba_row(r: &[u8], g: &[u8], b: &[u8], out: &mut [u8]) -> usize = to_rgba or 0, wide(r) = super::fused_avx512::interleave::<4>(r, g, b, out)
 }
 dispatch! {
     /// Fancy upsampling by 2 across; `row` starts one sample before the first of `width`.
@@ -307,33 +307,33 @@ pub(super) fn h2v1_bgra<S: Simd<L>, const L: usize>(
 
 dispatch! {
     /// YCbCr to RGB with chroma upsampled 2 by 2 on the way.
-    pub(crate) fn ycc_h2v2_rgb_row(y: &[u8], cb: [&[u8]; 2], cr: [&[u8]; 2], out: &mut [u8]) -> usize = h2v2_rgb or 0
+    pub(crate) fn ycc_h2v2_rgb_row(y: &[u8], cb: [&[u8]; 2], cr: [&[u8]; 2], out: &mut [u8]) -> usize = h2v2_rgb or 0, wide(y) = super::fused_avx512::ycc_upsampled::<3, true, false>(y, cb, cr, out)
 }
 dispatch! {
     /// YCbCr to RGBA with chroma upsampled 2 by 2 on the way.
-    pub(crate) fn ycc_h2v2_rgba_row(y: &[u8], cb: [&[u8]; 2], cr: [&[u8]; 2], out: &mut [u8]) -> usize = h2v2_rgba or 0
+    pub(crate) fn ycc_h2v2_rgba_row(y: &[u8], cb: [&[u8]; 2], cr: [&[u8]; 2], out: &mut [u8]) -> usize = h2v2_rgba or 0, wide(y) = super::fused_avx512::ycc_upsampled::<4, true, false>(y, cb, cr, out)
 }
 dispatch! {
     /// YCbCr to RGB with chroma upsampled 2 by 1 on the way.
-    pub(crate) fn ycc_h2v1_rgb_row(y: &[u8], cb: [&[u8]; 2], cr: [&[u8]; 2], out: &mut [u8]) -> usize = h2v1_rgb or 0
+    pub(crate) fn ycc_h2v1_rgb_row(y: &[u8], cb: [&[u8]; 2], cr: [&[u8]; 2], out: &mut [u8]) -> usize = h2v1_rgb or 0, wide(y) = super::fused_avx512::ycc_upsampled::<3, false, false>(y, cb, cr, out)
 }
 dispatch! {
     /// YCbCr to RGBA with chroma upsampled 2 by 1 on the way.
-    pub(crate) fn ycc_h2v1_rgba_row(y: &[u8], cb: [&[u8]; 2], cr: [&[u8]; 2], out: &mut [u8]) -> usize = h2v1_rgba or 0
+    pub(crate) fn ycc_h2v1_rgba_row(y: &[u8], cb: [&[u8]; 2], cr: [&[u8]; 2], out: &mut [u8]) -> usize = h2v1_rgba or 0, wide(y) = super::fused_avx512::ycc_upsampled::<4, false, false>(y, cb, cr, out)
 }
 dispatch! {
     /// YCbCr to BGR with chroma upsampled 2 by 2 on the way.
-    pub(crate) fn ycc_h2v2_bgr_row(y: &[u8], cb: [&[u8]; 2], cr: [&[u8]; 2], out: &mut [u8]) -> usize = h2v2_bgr or 0
+    pub(crate) fn ycc_h2v2_bgr_row(y: &[u8], cb: [&[u8]; 2], cr: [&[u8]; 2], out: &mut [u8]) -> usize = h2v2_bgr or 0, wide(y) = super::fused_avx512::ycc_upsampled::<3, true, true>(y, cb, cr, out)
 }
 dispatch! {
     /// YCbCr to BGRA with chroma upsampled 2 by 2 on the way.
-    pub(crate) fn ycc_h2v2_bgra_row(y: &[u8], cb: [&[u8]; 2], cr: [&[u8]; 2], out: &mut [u8]) -> usize = h2v2_bgra or 0
+    pub(crate) fn ycc_h2v2_bgra_row(y: &[u8], cb: [&[u8]; 2], cr: [&[u8]; 2], out: &mut [u8]) -> usize = h2v2_bgra or 0, wide(y) = super::fused_avx512::ycc_upsampled::<4, true, true>(y, cb, cr, out)
 }
 dispatch! {
     /// YCbCr to BGR with chroma upsampled 2 by 1 on the way.
-    pub(crate) fn ycc_h2v1_bgr_row(y: &[u8], cb: [&[u8]; 2], cr: [&[u8]; 2], out: &mut [u8]) -> usize = h2v1_bgr or 0
+    pub(crate) fn ycc_h2v1_bgr_row(y: &[u8], cb: [&[u8]; 2], cr: [&[u8]; 2], out: &mut [u8]) -> usize = h2v1_bgr or 0, wide(y) = super::fused_avx512::ycc_upsampled::<3, false, true>(y, cb, cr, out)
 }
 dispatch! {
     /// YCbCr to BGRA with chroma upsampled 2 by 1 on the way.
-    pub(crate) fn ycc_h2v1_bgra_row(y: &[u8], cb: [&[u8]; 2], cr: [&[u8]; 2], out: &mut [u8]) -> usize = h2v1_bgra or 0
+    pub(crate) fn ycc_h2v1_bgra_row(y: &[u8], cb: [&[u8]; 2], cr: [&[u8]; 2], out: &mut [u8]) -> usize = h2v1_bgra or 0, wide(y) = super::fused_avx512::ycc_upsampled::<4, false, true>(y, cb, cr, out)
 }
