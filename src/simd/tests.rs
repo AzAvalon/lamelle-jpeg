@@ -70,8 +70,18 @@ fn check_colour<S: Simd<L>, const L: usize>(s: S) {
     for (cb, cr) in [(0u8, 0u8), (255, 255), (0, 255), (128, 128), (90, 200)] {
         triples.extend((0..=255u8).map(|y| [y, cb, cr]));
     }
-    // A width that is not a whole number of steps: the kernel leaves the rest.
+    // A width that is not a whole number of steps: AVX2 ends with a vector over the one before
+    // (on a pixel pair), the others leave the rest.
     let triples = &triples[..triples.len() - 7];
+    #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+    let overlaps = S::BYTE_SHUFFLE;
+    #[cfg(not(any(target_arch = "x86", target_arch = "x86_64")))]
+    let overlaps = false;
+    let whole = if overlaps && !triples.len().is_multiple_of(16 * L) {
+        triples.len() & !1
+    } else {
+        triples.len() / (16 * L) * 16 * L
+    };
     let [y, cb, cr] = [0, 1, 2].map(|i| triples.iter().map(|it| it[i]).collect::<Vec<_>>());
     let expected: Vec<[u8; 3]> = triples
         .iter()
@@ -80,7 +90,7 @@ fn check_colour<S: Simd<L>, const L: usize>(s: S) {
 
     let mut rgb = vec![0; 3 * y.len()];
     let done = super::rows::ycc::<S, L, 3, false>(s, &y, &cb, &cr, &mut rgb);
-    assert_eq!(done, y.len() / (16 * L) * 16 * L);
+    assert_eq!(done, whole);
     assert_eq!(rgb[..3 * done], expected[..done].as_flattened()[..]);
     let mut rgba = vec![0; 4 * y.len()];
     let done = super::rows::ycc::<S, L, 4, false>(s, &y, &cb, &cr, &mut rgba);
@@ -92,7 +102,7 @@ fn check_colour<S: Simd<L>, const L: usize>(s: S) {
     // blue first
     let mut bgr = vec![0; 3 * y.len()];
     let done = super::rows::ycc::<S, L, 3, true>(s, &y, &cb, &cr, &mut bgr);
-    assert_eq!(done, y.len() / (16 * L) * 16 * L);
+    assert_eq!(done, whole);
     let expected_bgr: Vec<u8> = expected[..done]
         .iter()
         .flat_map(|&[r, g, b]| [b, g, r])
@@ -111,6 +121,29 @@ fn check_colour<S: Simd<L>, const L: usize>(s: S) {
     let done = super::rows::interleave::<S, L, 3>(s, &y, &cb, &cr, &mut out);
     let expected: Vec<u8> = triples[..done].as_flattened().to_vec();
     assert_eq!(out[..3 * done], expected[..]);
+}
+
+/// The same rows of every length around the vector, the end of each done as the rest.
+#[inline(always)]
+fn check_colour_lengths<S: Simd<L>, const L: usize>(s: S) {
+    let mut random = Random(0x1E46);
+    for len in 0..=5 * 16 * L + 1 {
+        let [y, cb, cr] =
+            [(); 3].map(|()| (0..len).map(|_| random.next() as u8).collect::<Vec<u8>>());
+        let mut got = vec![0; 3 * len];
+        let done = super::rows::ycc::<S, L, 3, false>(s, &y, &cb, &cr, &mut got);
+        assert!(done <= len && len - done < 16 * L);
+        let expected: Vec<u8> = (0..done)
+            .flat_map(|x| ycc_to_rgb(y[x], cb[x], cr[x]))
+            .collect();
+        assert_eq!(got[..3 * done], expected[..], "ycc, {len}");
+        assert!(got[3 * done..].iter().all(|&it| it == 0));
+        let mut got = vec![0; 3 * len];
+        let done = super::rows::interleave::<S, L, 3>(s, &y, &cb, &cr, &mut got);
+        assert!(done <= len && len - done < 16 * L);
+        let expected: Vec<u8> = (0..done).flat_map(|x| [y[x], cb[x], cr[x]]).collect();
+        assert_eq!(got[..3 * done], expected[..], "planar, {len}");
+    }
 }
 
 /// Fancy upsampling of random rows, against libjpeg's formulas.
@@ -241,6 +274,7 @@ fn check<S: Simd<L>, const L: usize>(s: S) {
     check_12(s);
     check_wide(s);
     check_colour(s);
+    check_colour_lengths(s);
     check_fused(s);
     check_upsampling(s);
     check_transforms(s);
@@ -332,6 +366,7 @@ fn check_avx2(s: super::vector::Avx2) {
         check_12,
         check_wide,
         check_colour,
+        check_colour_lengths,
         check_fused,
         check_upsampling,
         check_transforms
