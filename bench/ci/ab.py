@@ -10,7 +10,8 @@ usage:
       artifacts `extra-<run>-<attempt>-bench-self-<runner>/` (the latest attempt of each runner).
       Prints the report (Markdown) on stdout, MARKER first; --json writes every cell's numbers.
 
-A row's `variant` is `<side>-<kernel>[.N]`: side base or pr, kernel simd, scalar or relaxed, and
+A row's `variant` is `<side>-<kernel>[.N]`: side base or pr, kernel simd (AVX2 on x86-64), avx512
+(only the runners that have it), scalar or relaxed, and
 `.N` the second, reversed pass of the round. A cell is a corpus, a scenario (which names the
 processor family) and a kernel; its numbers are the throughput of every round of each side:
 
@@ -134,12 +135,23 @@ def label(k):
     return " | ".join(k)
 
 
-def markdown(cells, missing, pixels, absent=(), sha="", run_url="", name="decoder"):
+def machines(rs):
+    """What the runs were on: scenario -> its processors."""
+    out = {}
+    for r in rs:
+        if r.get("cpu"):
+            out.setdefault(str(r.get("scenario", "")), set()).add(str(r["cpu"]))
+    return out
+
+
+def markdown(cells, missing, pixels, absent=(), sha="", run_url="", name="decoder", cpus=None):
     out = [MARKER, f"## Benchmark: this pull request against its base ({name})", ""]
     ctx = ([f"commit `{sha[:12]}`"] if sha else []) + ([f"[the run]({run_url})"] if run_url else [])
     if ctx:
         out += [", ".join(ctx), ""]
     out += [f"> {NOTE}", ""]
+    if cpus:
+        out += ["Processors: " + "; ".join(f"{k}: {', '.join(sorted(v))}" for k, v in sorted(cpus.items())) + ".", ""]
     for r in absent:
         out += [f"**{r}: no result** (the job failed or was cancelled: see the run); this report covers the others.", ""]
     ratios = [c["ratio"] for c in cells.values() if c["ratio"] > 0]
@@ -224,7 +236,7 @@ def main(argv):
     if not rs and not absent:
         sys.exit("ab.py: no record of sides base and pr")
     cells, missing, pixels = analyse(rs)
-    sys.stdout.write(markdown(cells, missing, pixels, absent, sha, run_url, name) + "\n")
+    sys.stdout.write(markdown(cells, missing, pixels, absent, sha, run_url, name, machines(rs)) + "\n")
     if out_json:
         with open(out_json, "w") as f:
             json.dump({"cells": [{"cell": list(k), **c} for k, c in cells.items()],

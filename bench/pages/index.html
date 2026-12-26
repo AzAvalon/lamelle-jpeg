@@ -16,7 +16,7 @@
   </header>
   <p class="muted">One chart per corpus: the chosen metric over the last runs of a branch, one line
     per decoder, decoding into a buffer on one core (JPEG tiles to RGB). Medians of the rounds; each run
-    on a GitHub runner. Click a point to open its commit.</p>
+    on a GitHub runner, whose processor changes from run to run: point at a value to see it. Click a point to open its commit.</p>
   <form id="filters">
     <label>Branch <select name="ref"></select></label>
     <label>Last runs <input name="n" type="number" min="2" max="500" value="30"></label>
@@ -31,7 +31,7 @@
   <div id="charts"></div>
 
   <script type="module">
-    import { METRICS, CODECS, codecOf, SERIES, seriesOf, colour, legend, loadIndex, loadRun, distinct, text, setOptions, short, el } from "./bench.js";
+    import { METRICS, CODECS, codecOf, SERIES, seriesOf, colour, legend, machineOf, loadIndex, loadRun, distinct, text, setOptions, short, el } from "./bench.js";
 
     const form = document.getElementById("filters");
     const status = document.getElementById("status");
@@ -90,17 +90,16 @@
       const present = SERIES.filter((s) => rows.some((r) => seriesOf(r) === s));
       legendDiv.replaceChildren(...legend(present));
       for (const slide of distinct(rows, "slide")) {
+        const rowAt = (run, s) => run.rows.find((r) =>
+          r.slide === slide && r.status === "ok" && seriesOf(r) === s &&
+          FILTERS.every((f) => text(r, f) === form.elements[f].value));
         const datasets = present.filter((s) => rows.some((r) => r.slide === slide && seriesOf(r) === s)).map((s) => ({
           label: s.label,
           borderColor: colour(s),
           backgroundColor: colour(s),
           spanGaps: true,
-          data: loaded.map((run) => {
-            const row = run.rows.find((r) =>
-              r.slide === slide && r.status === "ok" && seriesOf(r) === s &&
-              FILTERS.every((f) => text(r, f) === form.elements[f].value));
-            return row?.[metric] ?? null;
-          }),
+          machines: loaded.map((run) => machineOf(rowAt(run, s))),
+          data: loaded.map((run) => rowAt(run, s)?.[metric] ?? null),
         }));
         const canvas = el("canvas");
         chartsDiv.append(el("div", { class: "chart" }, el("h3", {}, slide), canvas));
@@ -118,6 +117,7 @@
                     const e = entries[items[0].dataIndex];
                     return [`${short(e.sha)} ${e.date?.slice(0, 10) ?? ""}`, e.message ?? ""];
                   },
+                  afterLabel: (item) => item.dataset.machines[item.dataIndex],
                 },
               },
             },

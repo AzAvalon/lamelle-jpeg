@@ -37,7 +37,7 @@
   <div id="apart"></div>
 
   <script type="module">
-    import { METRICS, CODECS, codecOf, SERIES, seriesOf, colour, legend, loadIndex, loadRun, distinct, text, setOptions, fmt, advantage, short, el } from "./bench.js";
+    import { METRICS, CODECS, codecOf, SERIES, seriesOf, colour, legend, machineOf, loadIndex, loadRun, distinct, text, setOptions, fmt, advantage, short, el } from "./bench.js";
     const form = document.getElementById("filters");
     const about = document.getElementById("about");
     const params = new URLSearchParams(location.search);
@@ -171,7 +171,7 @@
                 plugins: { legend: { display: false },
                   tooltip: { callbacks: { label: (c) => {
                     const r = got[c.dataIndex][1];
-                    return r?.status === "not_comparable" ? "not comparable" : `${mlabel}: ${fmt(c.raw)}`;
+                    return r?.status === "not_comparable" ? "not comparable" : [`${mlabel}: ${fmt(c.raw)}`, machineOf(r)].filter(Boolean);
                   } } } } },
             }));
           };
@@ -215,8 +215,8 @@
             return [ttd, el("td", { class: `ratio ${cls(x)}` }, x === null ? "–" : `${fmt(x)}×`)];
           }));
       });
-      const pixels = el("table", {}, el("tr", {}, ...["decoder", `${C.check} against ${C.against}`].map((c) => el("th", { class: "left" }, c))),
-        ...rowsOf.filter((r) => r[C.check]).map((r) => el("tr", {}, el("td", { class: "left" }, seriesOf(r)?.label ?? r.lib), el("td", { class: "left" }, r[C.check]))));
+      const pixels = el("table", {}, el("tr", {}, ...["decoder", "processor, instruction set", `${C.check} against ${C.against}`].map((c) => el("th", { class: "left" }, c))),
+        ...rowsOf.filter((r) => r[C.check]).map((r) => el("tr", {}, el("td", { class: "left" }, seriesOf(r)?.label ?? r.lib), el("td", { class: "left" }, machineOf(r)), el("td", { class: "left" }, r[C.check]))));
       return el("details", {}, el("summary", {}, `Numbers: ${METRICS[metric][0]}`), el("table", {}, head, ...body), pixels);
     }
 

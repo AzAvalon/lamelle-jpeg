@@ -4,6 +4,7 @@
 //!                          [--rounds 7] [--reps 5] [--scenario <name>] [--flags <text>] --out <dir>
 //!   lamelle-jpeg-bench time --decoder <id> --dir <dir> --reps <n>        (one measurement, in a child)
 //!   lamelle-jpeg-bench external <id> -reps <n> <files> | -fnv <files>   (an external decoder)
+//!   lamelle-jpeg-bench level                                        (lamelle-jpeg's instruction set)
 //!   lamelle-jpeg-bench wide --corpus <name>=<dir> ... [--rounds 7] [--reps 5]
 //!                           (images of more than 8 bits, against libjpeg-turbo: `wide.rs`)
 //!   lamelle-jpeg-bench crop [--reps 21]
@@ -34,16 +35,16 @@ use std::process::Command;
 use std::process::ExitCode;
 use std::time::Instant;
 
-#[cfg(not(target_family = "wasm"))]
-/// Runs only where `--decoders` names it: AVX-512, on a processor that has it.
+/// Runs only where lamelle-jpeg itself has its AVX-512 kernels.
 const AVX512: &str = "lamelle-jpeg-avx512";
 
 #[cfg(not(target_family = "wasm"))]
-/// The decoders: id, library, variant, the `LAMELLE_JPEG_SIMD` cap of the child (`avx2`: none but
-/// on x86).
+/// The decoders: id, library, variant, the `LAMELLE_JPEG_SIMD` cap of the child. `lamelle-jpeg` is
+/// AVX2 on x86-64, whatever the processor has above it, so that its rows compare from run to run;
+/// the cap changes nothing on another family.
 const DECODERS: [Side; 6] = [
     ("lamelle-jpeg", "lamelle-jpeg", "simd", Some("avx2")),
-    (AVX512, "lamelle-jpeg", "avx512", None),
+    (AVX512, "lamelle-jpeg", "avx512", Some("avx512")),
     (
         "lamelle-jpeg-scalar",
         "lamelle-jpeg",
@@ -57,15 +58,22 @@ const DECODERS: [Side; 6] = [
 
 fn decoder(id: &str) -> Result<Box<dyn Decode>, Error> {
     Ok(match id {
-        "lamelle-jpeg" | "lamelle-jpeg-avx512" | "lamelle-jpeg-scalar" => {
-            Box::new(Lamelle::default())
-        }
+        "lamelle-jpeg" | AVX512 | "lamelle-jpeg-scalar" => Box::new(Lamelle::default()),
         #[cfg(not(target_family = "wasm"))]
         "libjpeg-turbo" => Box::new(Turbo::new()?),
         "zune-jpeg" => Box::new(Zune),
         "petunia-jpeg" => Box::new(Petunia),
         other => return Err(format!("unknown decoder {other}").into()),
     })
+}
+
+/// The instruction set of a decoder in this process: lamelle-jpeg says it, the others do not.
+fn level_of(id: &str) -> &'static str {
+    if id.starts_with("lamelle-jpeg") {
+        lamelle_jpeg::simd_level()
+    } else {
+        "-"
+    }
 }
 
 fn arg(args: &[String], name: &str) -> Option<String> {
@@ -100,7 +108,7 @@ fn peak_mib() -> Option<f64> {
     Some(kib / 1024.0)
 }
 
-/// One measurement (the child): prints `median_ms min_ms peak_mib`.
+/// One measurement (the child): prints `median_ms min_ms peak_mib level`.
 fn time(args: &[String]) -> Result<(), Error> {
     let id = arg(args, "--decoder").ok_or("--decoder")?;
     let dir = PathBuf::from(arg(args, "--dir").ok_or("--dir")?);
@@ -127,7 +135,8 @@ fn time(args: &[String]) -> Result<(), Error> {
     times.sort_by(f64::total_cmp);
     let median = times.get(times.len() / 2).copied().unwrap_or(f64::NAN);
     let min = times.first().copied().unwrap_or(f64::NAN);
-    println!("{median} {min} {}", peak_mib().unwrap_or(f64::NAN));
+    let peak = peak_mib().unwrap_or(f64::NAN);
+    println!("{median} {min} {peak} {}", level_of(&id));
     Ok(())
 }
 
@@ -241,7 +250,8 @@ struct Cell<'a> {
 
 #[cfg(not(target_family = "wasm"))]
 /// The rounds of a corpus: each decoder (a child) and each external once per round, in turn.
-/// Returns the decoders' times and peaks, and the externals' times.
+/// Returns the decoders' times and peaks, the externals' times, and the instruction set each one
+/// says it used (`-` if it does not), the decoders first.
 #[allow(clippy::type_complexity)]
 fn measure(
     cell: &Cell,
@@ -249,12 +259,14 @@ fn measure(
     files: &[PathBuf],
     rounds: usize,
     reps: &str,
-) -> Result<(Vec<Vec<f64>>, Vec<Vec<f64>>, Vec<Vec<f64>>), Error> {
+) -> Result<(Vec<Vec<f64>>, Vec<Vec<f64>>, Vec<Vec<f64>>, Vec<String>), Error> {
     let me = std::env::current_exe()?;
     let name = cell.name;
     let mut times = vec![Vec::new(); cell.decoders.len()];
     let mut peaks = vec![Vec::new(); cell.decoders.len()];
     let mut external_times = vec![Vec::new(); cell.externals.len()];
+    let mut levels = vec!["-".to_string(); cell.decoders.len() + cell.externals.len()];
+    let (own_levels, external_levels) = levels.split_at_mut(cell.decoders.len());
     for round in 0..rounds {
         for (nth, (id, _, _, cap)) in cell.decoders.iter().enumerate() {
             let mut child = Command::new(&me);
@@ -275,6 +287,9 @@ fn measure(
                 [median, _, peak] if output.status.success() => {
                     times[nth].push(median);
                     peaks[nth].push(peak);
+                    if let Some(level) = text.split_whitespace().nth(3) {
+                        own_levels[nth] = level.into();
+                    }
                 }
                 _ => eprintln!(
                     "{name}: {id}: round {round} failed: {}",
@@ -282,7 +297,12 @@ fn measure(
                 ),
             }
         }
-        for ((id, command), times) in cell.externals.iter().zip(&mut external_times) {
+        for (((id, command), times), level) in cell
+            .externals
+            .iter()
+            .zip(&mut external_times)
+            .zip(external_levels.iter_mut())
+        {
             let output = Command::new(command)
                 .args(["-reps", reps])
                 .args(files)
@@ -293,7 +313,15 @@ fn measure(
                 .find_map(|it| it.strip_prefix("median_ms="))
                 .and_then(|it| it.parse().ok());
             match ms {
-                Some(ms) if output.status.success() => times.push(ms),
+                Some(ms) if output.status.success() => {
+                    times.push(ms);
+                    if let Some(it) = text
+                        .split_whitespace()
+                        .find_map(|it| it.strip_prefix("level="))
+                    {
+                        *level = it.into();
+                    }
+                }
                 _ => eprintln!(
                     "{name}: {id}: round {round} failed: {}",
                     String::from_utf8_lossy(&output.stderr).trim()
@@ -301,7 +329,7 @@ fn measure(
             }
         }
     }
-    Ok((times, peaks, external_times))
+    Ok((times, peaks, external_times, levels))
 }
 
 #[cfg(not(target_family = "wasm"))]
@@ -311,7 +339,10 @@ fn rows_of(
     mut times: Vec<Vec<f64>>,
     mut peaks: Vec<Vec<f64>>,
     mut external_times: Vec<Vec<f64>>,
+    levels: &[String],
 ) -> Vec<String> {
+    let cpu = cpu_model().replace('"', "");
+    let (own_levels, external_levels) = levels.split_at(cell.decoders.len());
     let (name, scenario, count, amount) = (cell.name, cell.scenario, cell.count, cell.amount);
     let reference_ms = cell
         .decoders
@@ -331,27 +362,29 @@ fn rows_of(
                   variant: &str,
                   times: &mut Vec<f64>,
                   peak: Option<f64>,
+                  level: &str,
                   check: &str| {
         let rounds_ms = rounds_of(times);
         let ms = median(times);
         let ratio = reference_ms.map_or(f64::NAN, |reference| reference / ms);
         rows.push(format!(
-            r#"{{"lib":"{lib}","decoder":"{id}","slide":"{name}","scenario":"{scenario}","storage":"mem","variant":"{variant}","threads":1,"pass":"warm","status":"ok","tiles":{count},"mpix":{amount:.3},"corpus_ms":{ms:.3},"ms_per_tile":{:.4},"mpx_per_s":{:.1},"x_vs_libjpeg_turbo":{},"rss_peak_mib":{},"rounds_ms":[{rounds_ms}],"pixels":"{check}"}}"#,
+            r#"{{"lib":"{lib}","decoder":"{id}","slide":"{name}","scenario":"{scenario}","storage":"mem","variant":"{variant}","cpu":"{cpu}","level":"{level}","threads":1,"pass":"warm","status":"ok","tiles":{count},"mpix":{amount:.3},"corpus_ms":{ms:.3},"ms_per_tile":{:.4},"mpx_per_s":{:.1},"x_vs_libjpeg_turbo":{},"rss_peak_mib":{},"rounds_ms":[{rounds_ms}],"pixels":"{check}"}}"#,
             ms / count as f64,
             amount / ms * 1e3,
             json_number(ratio),
             peak.map_or_else(|| "null".into(), json_number),
         ));
     };
-    for (((id, _), times), check) in cell
+    for ((((id, _), times), check), level) in cell
         .externals
         .iter()
         .zip(&mut external_times)
         .zip(&cell.external_checks)
+        .zip(external_levels)
     {
         if !times.is_empty() {
             let (lib, variant) = id.split_once('@').unwrap_or((id, "plain"));
-            ok(lib, id, variant, times, None, check);
+            ok(lib, id, variant, times, None, level, check);
         }
     }
     let mut failed = Vec::new();
@@ -370,6 +403,7 @@ fn rows_of(
             variant,
             &mut times[nth],
             Some(peak),
+            &own_levels[nth],
             &cell.checks[nth],
         );
     }
@@ -398,13 +432,22 @@ fn run(args: &[String]) -> Result<bool, Error> {
         .parse()?;
     let reps = arg(args, "--reps").unwrap_or_else(|| "5".into());
     let wanted = arg(args, "--decoders");
+    let has_avx512 = lamelle_jpeg::simd_level() == "avx512";
+    if !has_avx512
+        && wanted
+            .as_deref()
+            .is_some_and(|it| it.split(',').any(|w| w == AVX512))
+    {
+        eprintln!("{AVX512}: skipped, lamelle-jpeg does not use AVX-512 on this processor");
+    }
     let decoders: Vec<&Side> = DECODERS
         .iter()
         .filter(|(id, ..)| {
             wanted
                 .as_deref()
-                .map_or(*id != AVX512, |it| it.split(',').any(|w| w == *id))
+                .is_none_or(|it| it.split(',').any(|w| w == *id))
         })
+        .filter(|(id, ..)| *id != AVX512 || has_avx512)
         .collect();
     let corpora = pairs(args, "--corpus")?;
     let externals = pairs(args, "--external")?;
@@ -453,8 +496,8 @@ fn run(args: &[String]) -> Result<bool, Error> {
             externals: &externals,
             external_checks,
         };
-        let (times, peaks, external_times) = measure(&cell, &dir, &files, rounds, &reps)?;
-        rows.extend(rows_of(&cell, times, peaks, external_times));
+        let (times, peaks, external_times, levels) = measure(&cell, &dir, &files, rounds, &reps)?;
+        rows.extend(rows_of(&cell, times, peaks, external_times, &levels));
     }
     let meta = format!(
         r#"{{"arch":"{}","os":"{}","cpu":"{}","rounds":{rounds},"reps":{reps},"flags":"{}"}}"#,
@@ -494,8 +537,8 @@ fn cpu_model() -> String {
         .to_string()
 }
 
-/// This binary as an external decoder: `<id> -reps <n> <files>` prints `median_ms=<ms>` after two
-/// warm-up passes, `<id> -fnv <files>` the FNV-1a 64 of each file's RGB pixels.
+/// This binary as an external decoder: `<id> -reps <n> <files>` prints `median_ms=<ms> level=<level>`
+/// after two warm-up passes, `<id> -fnv <files>` the FNV-1a 64 of each file's RGB pixels.
 fn external(args: &[String]) -> Result<(), Error> {
     let id = args
         .get(2)
@@ -544,7 +587,7 @@ fn external(args: &[String]) -> Result<(), Error> {
     let mut times = (0..reps).map(|_| pass()).collect::<Result<Vec<_>, _>>()?;
     times.sort_by(f64::total_cmp);
     let median = times.get(times.len() / 2).copied().unwrap_or(f64::NAN);
-    println!("median_ms={median}");
+    println!("median_ms={median} level={}", level_of(id));
     Ok(())
 }
 
@@ -593,6 +636,10 @@ fn main() -> ExitCode {
     let result = match args.get(1).map(String::as_str) {
         Some("time") => time(&args).map(|()| true),
         Some("external") => external(&args).map(|()| true),
+        Some("level") => {
+            println!("{}", lamelle_jpeg::simd_level());
+            Ok(true)
+        }
         #[cfg(not(target_family = "wasm"))]
         Some("run") => run(&args),
         #[cfg(not(target_family = "wasm"))]
@@ -600,7 +647,7 @@ fn main() -> ExitCode {
         #[cfg(not(target_family = "wasm"))]
         Some("crop") => crop(&args).map(|()| true),
         _ => Err(
-            "usage: lamelle-jpeg-bench run|time|external|wide|crop ... (see bench/README.md)"
+            "usage: lamelle-jpeg-bench run|time|external|level|wide|crop ... (see bench/README.md)"
                 .into(),
         ),
     };

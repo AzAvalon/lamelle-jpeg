@@ -15,8 +15,8 @@ libraries that lamelle-jpeg is compared with out of the decoder's dependencies. 
 
 | Id | What |
 |---|---|
-| `lamelle-jpeg` | this repository, with the vector kernels chosen at run time, AVX2 at best (`LAMELLE_JPEG_SIMD=avx2`) |
-| `lamelle-jpeg-avx512` | the same with the AVX-512 kernels (feature `avx512`); on a processor without AVX-512 it measures AVX2. Only when `--decoders` names it |
+| `lamelle-jpeg` | this repository with its vector kernels: AVX2 on x86-64, NEON on arm64 |
+| `lamelle-jpeg-avx512` | the same with the AVX-512 kernels (feature `avx512`), only on a processor that lamelle-jpeg uses them on; on another, a run that names it says that it is skipped |
 | `lamelle-jpeg-scalar` | the same, capped at the scalar code (`LAMELLE_JPEG_SIMD=scalar`) |
 | `libjpeg-turbo` | libjpeg-turbo through the `turbojpeg` crate, built as lamelle builds it (the reference of the pixels) |
 | `zune-jpeg` | zune-jpeg, lamelle's pure-Rust decoder today, with lamelle's options |
@@ -27,10 +27,11 @@ The competitors are at their latest release on crates.io.
 Other builds join a run as external commands, with `--external <id>=<command>`: for example
 libjpeg-turbo's C library through a small C program, Bun's decoder, or an earlier build of
 lamelle-jpeg. A command takes `-reps <n> <files>` and prints `median_ms=<ms>` after two warm-up
-passes. With `-fnv <files>` it prints the FNV-1a 64 of each file's RGB pixels, which the run
+passes, and optionally `level=<level>`, the instruction set it ran at. With `-fnv <files>` it prints the FNV-1a 64 of each file's RGB pixels, which the run
 compares with libjpeg-turbo's. An external's id is `<lib>` or `<lib>@<variant>` (the row's `lib`
 and `variant`). `lamelle-jpeg-bench external <decoder>` makes the bench binary itself such a
-command.
+command: it runs at the best level of the processor, AVX-512 included, unless `LAMELLE_JPEG_SIMD` caps
+it.
 
 ## How it measures
 
@@ -43,7 +44,9 @@ command.
 - Before timing, every decoder's pixels are compared with libjpeg-turbo's, tile by tile. A
   difference of lamelle-jpeg fails the run; the differences of the others are recorded (`pixels`).
 - `make bench` pins the run to one core (`taskset`).
-- A row's scenario names the processor family: `rgb x86_64`, `rgb aarch64` or `rgb wasm32`.
+- A row's scenario names the processor family: `rgb x86_64`, `rgb aarch64` or `rgb wasm32`. Its `cpu`
+  is the processor, and `level` the instruction set that lamelle-jpeg says it used. GitHub's
+  processors change from run to run: some runs have rows of AVX-512, others do not.
 
 Results go to `--out`: `summary.json` (the rows that the site reads: `lib`, `slide` (the corpus),
 `scenario`, `variant`, and the metrics `ms_per_tile`, `mpx_per_s`, `x_vs_libjpeg_turbo` and
@@ -53,7 +56,8 @@ Results go to `--out`: `summary.json` (the rows that the site reads: `lib`, `sli
 
 A pull request carrying the label `bench` runs `make bench-self` (and `make bench-self-wasm`)
 instead of the comparison: lamelle-jpeg of the pull request against its base (`BASE`, the merge
-commit's first parent), no other library, on a few corpora (`BENCH_SELF_CORPORA`). Both builds are
+commit's first parent), no other library, on a few corpora (`BENCH_SELF_CORPORA`). The kernels are
+`simd` (AVX2 on x86-64) and `scalar`, and `avx512` if both builds have it on the runner. Both builds are
 externals of one `run`; each round measures base, pr, pr, base (rows `base-<kernel>`,
 `pr-<kernel>`, and `.2` for the second pass), on one runner. `bench/ci/ab.py` reports PR / base per
 corpus and kernel and flags a cell only past a noise bound; the `report` job puts it in the job
