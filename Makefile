@@ -13,10 +13,11 @@ NIGHTLY ?= $(or $(RUST_NIGHTLY),nightly)
 fmt:
 	cargo fmt --all
 
-## rustfmt, clippy on every feature set, rustdoc.
+## rustfmt, clippy on every feature set (all, the default ones, none), rustdoc.
 lint:
 	cargo fmt --all --check
 	cargo clippy -p lamelle-jpeg --all-targets --all-features -- -D warnings
+	cargo clippy -p lamelle-jpeg --all-targets -- -D warnings
 	cargo clippy -p lamelle-jpeg --all-targets --no-default-features -- -D warnings
 	RUSTDOCFLAGS="-D warnings" cargo doc -p lamelle-jpeg --no-deps --all-features
 
@@ -52,10 +53,11 @@ audit:
 pre-commit:
 	CI=1 uvx prek@0.5.12 run --all-files --show-diff-on-failure
 
-## Unit and integration tests (every feature, then without the vector kernels: no unsafe code),
-## then the doc tests.
+## Unit and integration tests (every feature, then the default ones: AVX2 at best on x86-64, then
+## without the vector kernels: no unsafe code), then the doc tests.
 test:
 	cargo nextest run -p lamelle-jpeg --all-features --no-fail-fast
+	cargo nextest run -p lamelle-jpeg --no-fail-fast
 	cargo nextest run -p lamelle-jpeg --no-default-features --no-fail-fast
 	cargo test -p lamelle-jpeg --doc --all-features
 
@@ -231,6 +233,8 @@ BENCH_SELF_OUT ?= $(CURDIR)/target/bench-self
 BENCH_SELF_ROUNDS ?= 5
 BENCH_SELF_REPS ?= 3
 BENCH_SELF_CORPORA ?= svs philips progressive
+# the level of the rows `simd` on x86-64 (avx512: on a processor that has it); no cap elsewhere
+BENCH_SELF_SIMD ?= avx2
 SELF_RUN = taskset -c $(BENCH_CPU) target/release/lamelle-jpeg-bench run --decoders none --rounds $(BENCH_SELF_ROUNDS) \
 	--reps $(BENCH_SELF_REPS) $(foreach c,$(BENCH_SELF_CORPORA),--corpus $(c)=$(CORPUS_DIR)/$(c))
 # BASE checked out in BENCH_SELF_OUT/base-src (a worktree, removed once built)
@@ -247,7 +251,7 @@ bench-self:
 	cargo build --release --locked -p lamelle-jpeg-bench
 	args=(); \
 	for k in simd scalar; do \
-		if [ $$k = scalar ]; then env="LAMELLE_JPEG_SIMD=scalar"; else env="-u LAMELLE_JPEG_SIMD"; fi; \
+		if [ $$k = scalar ]; then env="LAMELLE_JPEG_SIMD=scalar"; else env="LAMELLE_JPEG_SIMD=$(BENCH_SELF_SIMD)"; fi; \
 		for p in base: pr: pr:.2 base:.2; do \
 			side=$${p%%:*}; id="lamelle-jpeg@$$side-$$k$${p#*:}"; bin=$(BENCH_SELF_OUT)/base-target/release/lamelle-jpeg-bench; \
 			[ $$side = pr ] && bin=$(CURDIR)/target/release/lamelle-jpeg-bench; \

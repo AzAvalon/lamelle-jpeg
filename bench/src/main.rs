@@ -35,9 +35,15 @@ use std::process::ExitCode;
 use std::time::Instant;
 
 #[cfg(not(target_family = "wasm"))]
-/// The decoders: id, library, variant, the `LAMELLE_JPEG_SIMD` cap of the child.
-const DECODERS: [Side; 5] = [
-    ("lamelle-jpeg", "lamelle-jpeg", "simd", None),
+/// Runs only where `--decoders` names it: AVX-512, on a processor that has it.
+const AVX512: &str = "lamelle-jpeg-avx512";
+
+#[cfg(not(target_family = "wasm"))]
+/// The decoders: id, library, variant, the `LAMELLE_JPEG_SIMD` cap of the child (`avx2`: none but
+/// on x86).
+const DECODERS: [Side; 6] = [
+    ("lamelle-jpeg", "lamelle-jpeg", "simd", Some("avx2")),
+    (AVX512, "lamelle-jpeg", "avx512", None),
     (
         "lamelle-jpeg-scalar",
         "lamelle-jpeg",
@@ -51,7 +57,9 @@ const DECODERS: [Side; 5] = [
 
 fn decoder(id: &str) -> Result<Box<dyn Decode>, Error> {
     Ok(match id {
-        "lamelle-jpeg" | "lamelle-jpeg-scalar" => Box::new(Lamelle::default()),
+        "lamelle-jpeg" | "lamelle-jpeg-avx512" | "lamelle-jpeg-scalar" => {
+            Box::new(Lamelle::default())
+        }
         #[cfg(not(target_family = "wasm"))]
         "libjpeg-turbo" => Box::new(Turbo::new()?),
         "zune-jpeg" => Box::new(Zune),
@@ -395,7 +403,7 @@ fn run(args: &[String]) -> Result<bool, Error> {
         .filter(|(id, ..)| {
             wanted
                 .as_deref()
-                .is_none_or(|it| it.split(',').any(|w| w == *id))
+                .map_or(*id != AVX512, |it| it.split(',').any(|w| w == *id))
         })
         .collect();
     let corpora = pairs(args, "--corpus")?;

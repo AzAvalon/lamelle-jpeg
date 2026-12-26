@@ -390,7 +390,7 @@ fn avx2_kernels_are_the_scalar_code() {
 }
 
 /// Whether the AVX-512 tests run here.
-#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+#[cfg(all(feature = "avx512", any(target_arch = "x86", target_arch = "x86_64")))]
 fn avx512() -> bool {
     let has = super::isa::has_avx512();
     if !has {
@@ -401,7 +401,7 @@ fn avx512() -> bool {
 
 /// The AVX-512 8 by 8 transform, on rows of every length around its pairs, of blocks of every
 /// kind in every order.
-#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+#[cfg(all(feature = "avx512", any(target_arch = "x86", target_arch = "x86_64")))]
 #[test]
 fn avx512_transform_is_the_scalar_code() {
     if !avx512() {
@@ -431,7 +431,7 @@ fn avx512_transform_is_the_scalar_code() {
 }
 
 /// The AVX-512 conversion of [`colours`], in every format.
-#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+#[cfg(all(feature = "avx512", any(target_arch = "x86", target_arch = "x86_64")))]
 #[test]
 fn avx512_colour_is_the_scalar_code() {
     if !avx512() {
@@ -445,7 +445,7 @@ fn avx512_colour_is_the_scalar_code() {
 }
 
 /// [`avx512_colour_is_the_scalar_code`] for one pixel format.
-#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+#[cfg(all(feature = "avx512", any(target_arch = "x86", target_arch = "x86_64")))]
 fn check_avx512_colour<const BYTES: usize, const BGR: bool>(triples: &[[u8; 3]]) {
     let [y, cb, cr] = [0, 1, 2].map(|i| triples.iter().map(|it| it[i]).collect::<Vec<_>>());
     let mut got = vec![0; BYTES * triples.len()];
@@ -465,7 +465,7 @@ fn check_avx512_colour<const BYTES: usize, const BGR: bool>(triples: &[[u8; 3]])
 
 /// The AVX-512 row kernels against the scalar code, on random rows of every length around their
 /// vector, every format, with no room after.
-#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+#[cfg(all(feature = "avx512", any(target_arch = "x86", target_arch = "x86_64")))]
 #[test]
 fn avx512_rows_are_the_scalar_code() {
     if !avx512() {
@@ -493,7 +493,7 @@ fn avx512_rows_are_the_scalar_code() {
 }
 
 /// [`avx512_rows_are_the_scalar_code`] for one pixel format.
-#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+#[cfg(all(feature = "avx512", any(target_arch = "x86", target_arch = "x86_64")))]
 fn check_avx512_format<const BYTES: usize, const BGR: bool>(
     y: &[u8],
     cb: &[u8],

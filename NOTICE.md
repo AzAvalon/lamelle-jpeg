@@ -33,7 +33,7 @@ lamelle-jpeg starts from the JPEG codec of Bun:
   kernels.
 - The Highway kernels (inverse DCT, YCbCr to RGB) are replaced by Rust code with the same
   arithmetic, which is that of libjpeg-turbo: scalar code (the reference), and vector kernels
-  written with `core::arch` (module `simd`, feature `simd`).
+  written with `core::arch` (module `simd`, features `simd` and `avx512`).
 
 ## Ideas from other projects
 

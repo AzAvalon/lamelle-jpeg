@@ -69,7 +69,8 @@ panic, and fuzz targets check it.
 
 | Feature | What it adds |
 |---|---|
-| `simd` (default) | The vector kernels: SSE2, AVX2 and AVX-512 on x86-64 (chosen at run time), NEON on aarch64, `simd128` on WebAssembly. `LAMELLE_JPEG_SIMD=scalar` (or `sse2`, `avx2`) caps them. This is the only code with `unsafe`: without the feature, the crate forbids `unsafe` and gives the same pixels, more slowly. |
+| `simd` (default) | The vector kernels: SSE2 and AVX2 on x86-64 (chosen at run time), NEON on aarch64, `simd128` on WebAssembly. `LAMELLE_JPEG_SIMD=scalar` (or `sse2`) caps them; a level that the processor lacks changes nothing. This is the only code with `unsafe`: without the feature, the crate forbids `unsafe` and gives the same pixels, more slowly. |
+| `avx512` | AVX-512 kernels besides those of `simd`, for the x86-64 processors that have it (Ice Lake, Zen 4 and later). Off by default. It gives the same pixels, faster, and the processor is still checked at run time: the others keep AVX2. `LAMELLE_JPEG_SIMD=avx2` caps it. |
 | `fuzzing` | The entry points of the fuzz targets. They are not part of the API. |
 
 On WebAssembly, `-C target-feature=+relaxed-simd` (with `+simd128`) is a few percent faster where

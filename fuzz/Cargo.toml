@@ -14,7 +14,7 @@ cargo-fuzz = true
 members = ["."]
 
 [dependencies]
-lamelle-jpeg = { path = "..", features = ["fuzzing"] }
+lamelle-jpeg = { path = "..", features = ["avx512", "fuzzing"] }
 libfuzzer-sys = "0.4"
 # the differential target only: libjpeg-turbo, the reference
 turbojpeg = { version = "1", default-features = false, features = ["cmake", "require-simd"] }

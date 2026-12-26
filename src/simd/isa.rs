@@ -1,6 +1,6 @@
 //! The instruction set the kernels use: the best the processor has, chosen once, at most what
 //! `LAMELLE_JPEG_SIMD` allows, for tests: `scalar` on any processor, `sse2` on one with AVX2,
-//! `avx2` on one with AVX-512. Any other value leaves the best.
+//! `avx2` on one with AVX-512 (feature `avx512`). Any other value leaves the best.
 
 use std::sync::OnceLock;
 
@@ -12,6 +12,7 @@ pub(crate) enum Isa {
     Avx2,
     /// AVX2, and AVX-512 where a kernel has it (F, BW, DQ, VL, VBMI, VBMI2 and VNNI: Ice Lake,
     /// Zen 4 and later, which leaves out the processors that lower their clock the most).
+    #[cfg(feature = "avx512")]
     Avx512,
     Neon,
     Simd128,
@@ -23,6 +24,7 @@ impl Isa {
             "scalar" => Self::Scalar,
             "sse2" => Self::Sse2,
             "avx2" => Self::Avx2,
+            #[cfg(feature = "avx512")]
             "avx512" => Self::Avx512,
             "neon" => Self::Neon,
             "simd128" => Self::Simd128,
@@ -34,11 +36,11 @@ impl Isa {
     fn best() -> Self {
         #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
         if std::is_x86_feature_detected!("avx2") {
-            return if has_avx512() {
-                Self::Avx512
-            } else {
-                Self::Avx2
-            };
+            #[cfg(feature = "avx512")]
+            if has_avx512() {
+                return Self::Avx512;
+            }
+            return Self::Avx2;
         }
         #[cfg(all(
             any(target_arch = "x86", target_arch = "x86_64"),
@@ -57,11 +59,7 @@ impl Isa {
     /// an earlier x86 set below a later one. Another family is no cap (the order of the variants
     /// is not an order across families: `sse2` is below `neon`).
     fn caps(self, best: Self) -> bool {
-        self == Self::Scalar
-            || self == best
-            || (matches!(best, Self::Avx2 | Self::Avx512)
-                && matches!(self, Self::Sse2 | Self::Avx2)
-                && self < best)
+        self == Self::Scalar || self == best || (self < best && best < Self::Neon)
     }
 
     pub(crate) fn current() -> Self {
@@ -89,7 +87,7 @@ impl Isa {
 }
 
 /// Whether the processor has every AVX-512 extension [`Isa::Avx512`] stands for.
-#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+#[cfg(all(feature = "avx512", any(target_arch = "x86", target_arch = "x86_64")))]
 pub(super) fn has_avx512() -> bool {
     std::is_x86_feature_detected!("avx512f")
         && std::is_x86_feature_detected!("avx512bw")
@@ -114,6 +112,7 @@ pub(crate) fn available() -> Vec<&'static str> {
         ("scalar", Isa::Scalar),
         ("sse2", Isa::Sse2),
         ("avx2", Isa::Avx2),
+        #[cfg(feature = "avx512")]
         ("avx512", Isa::Avx512),
         ("neon", Isa::Neon),
         ("simd128", Isa::Simd128),
@@ -131,4 +130,21 @@ pub(crate) fn with<T>(name: &str, run: impl FnOnce() -> T) -> T {
     let result = run();
     OVERRIDE.set(None);
     result
+}
+
+#[cfg(all(
+    test,
+    not(feature = "avx512"),
+    any(target_arch = "x86", target_arch = "x86_64")
+))]
+mod tests {
+    use super::Isa;
+
+    #[test]
+    fn avx2_is_the_best_without_the_avx512_feature() {
+        if std::is_x86_feature_detected!("avx2") {
+            assert_eq!(Isa::best(), Isa::Avx2);
+        }
+        assert_eq!(Isa::named("avx512"), None);
+    }
 }
