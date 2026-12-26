@@ -428,7 +428,6 @@ fn avx512_transform_is_the_scalar_code() {
                 let mut out = super::Out {
                     samples: &mut got,
                     stride,
-                    size: 8,
                     misfit: false,
                 };
                 // SAFETY: the processor has AVX-512 (`avx512`).
@@ -643,7 +642,6 @@ fn dispatched_transform_is_the_scalar_code() {
                 let mut out = super::Out {
                     samples: &mut got,
                     stride,
-                    size,
                     misfit: false,
                 };
                 if super::inverse_transform(size, row, quant, &mut out) {

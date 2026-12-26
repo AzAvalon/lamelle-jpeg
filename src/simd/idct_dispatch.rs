@@ -16,40 +16,52 @@ use super::vector::Sse2;
 use super::vector::Wasm;
 use crate::coefficients::block::Block;
 
-/// The samples of `L` blocks, `size` a side (8, 4 or 2), in the first bytes of each row.
-type Samples<const L: usize> = [[[u8; 8]; 8]; L];
-
+/// Transforms `L` blocks to `size` samples a side (8, 4 or 2), and puts those of block `i` at the
+/// place `nths[i]`, if there is one. False for another size.
+///
+/// Each size writes its own samples. With one copy for the three sizes, the compiler may take the
+/// samples through general registers, which costs up to 6 % of a decode at half the size.
 #[inline(always)]
 fn by_size<S: Simd<L>, const L: usize, const QUARTER: bool>(
     s: S,
     size: usize,
     blocks: [&Block; L],
     quant: &Block,
-) -> Option<Samples<L>> {
-    Some(match size {
-        8 => transform::<S, L, 4, 11, 18, QUARTER>(s, &WEIGHTS_8, blocks, quant),
-        4 => transform::<S, L, 2, 12, 19, QUARTER>(s, &WEIGHTS_4, blocks, quant),
-        2 => transform::<S, L, 1, 13, 20, QUARTER>(s, &WEIGHTS_2, blocks, quant),
-        _ => return None,
-    })
+    nths: &[usize],
+    out: &mut Out<'_>,
+) -> bool {
+    match size {
+        8 => {
+            let samples = transform::<S, L, 4, 11, 18, QUARTER>(s, &WEIGHTS_8, blocks, quant);
+            out.put::<8>(nths, &samples);
+        }
+        4 => {
+            let samples = transform::<S, L, 2, 12, 19, QUARTER>(s, &WEIGHTS_4, blocks, quant);
+            out.put::<4>(nths, &samples);
+        }
+        2 => {
+            let samples = transform::<S, L, 1, 13, 20, QUARTER>(s, &WEIGHTS_2, blocks, quant);
+            out.put::<2>(nths, &samples);
+        }
+        _ => return false,
+    }
+    true
 }
 
-/// Where the samples go: blocks side by side, `size` samples a side, rows `stride` apart.
+/// Where the samples go: blocks side by side, rows `stride` apart.
 pub(crate) struct Out<'a> {
     pub(crate) samples: &'a mut [u8],
     pub(crate) stride: usize,
-    pub(crate) size: usize,
     /// Set when a block does not fit, which the code rules out.
     pub(crate) misfit: bool,
 }
 
 impl Out<'_> {
+    /// The first `N` samples of the first `N` rows of each block, at the places `nths`.
     #[inline(always)]
-    fn put(&mut self, nth: usize, rows: &[[u8; 8]; 8]) {
-        match self.size {
-            8 => self.put_square::<8>(nth, rows),
-            4 => self.put_square::<4>(nth, rows),
-            _ => self.put_square::<2>(nth, rows),
+    fn put<const N: usize>(&mut self, nths: &[usize], blocks: &[[[u8; 8]; 8]]) {
+        for (&nth, rows) in nths.iter().zip(blocks) {
+            self.put_square::<N>(nth, rows);
         }
     }
 
@@ -184,13 +196,8 @@ impl<const L: usize> Pending<L> {
             let nth = self.blocks.get(i).filter(|_| i < count).copied();
             nth.and_then(|nth| blocks.get(nth)).unwrap_or(last_block)
         });
-        let Some(samples) = by_size::<S, L, QUARTER>(s, size, refs, quant) else {
-            return false;
-        };
-        for (&nth, samples) in self.blocks.iter().zip(&samples).take(count) {
-            out.put(nth, samples);
-        }
-        true
+        let nths = self.blocks.get(..count).unwrap_or_default();
+        by_size::<S, L, QUARTER>(s, size, refs, quant, nths, out)
     }
 
     /// Adds block `nth`; returns whether `L` are waiting.
@@ -235,10 +242,13 @@ fn transform_all<S: Simd<L>, const L: usize>(
         && full.flush::<S, false>(s, size, blocks, quant, out)
 }
 
+/// One function for each size, never part of its caller: otherwise its code, and its speed, change
+/// with what else is in the caller (the AVX-512 kernel of the feature `avx512`).
 #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 #[target_feature(enable = "avx2")]
-fn avx2(s: Avx2, size: usize, blocks: &[Block], quant: &Block, out: &mut Out<'_>) -> bool {
-    transform_all(s, size, blocks, quant, out)
+#[inline(never)]
+fn avx2<const SIZE: usize>(s: Avx2, blocks: &[Block], quant: &Block, out: &mut Out<'_>) -> bool {
+    transform_all(s, SIZE, blocks, quant, out)
 }
 
 /// Transforms `blocks` into `out`. False if there is no kernel for `size` or for the processor:
@@ -267,7 +277,9 @@ pub(crate) fn inverse_transform(
                 true
             }
             // SAFETY: the processor has AVX2 (`Avx2::detect`).
-            Some(s) => unsafe { avx2(s, size, blocks, quant, out) },
+            Some(s) if size == 4 => unsafe { avx2::<4>(s, blocks, quant, out) },
+            // SAFETY: as above.
+            Some(s) => unsafe { avx2::<2>(s, blocks, quant, out) },
             None => false,
         },
         #[cfg(all(
