@@ -56,9 +56,8 @@ fn trim(size: usize, mut rows: [[u8; 8]; 8]) -> [[u8; 8]; 8] {
     rows
 }
 
-/// Every (Cb, Cr) with several Y, and every Y with several (Cb, Cr): RGB and RGBA.
-#[inline(always)]
-fn check_colour<S: Simd<L>, const L: usize>(s: S) {
+/// Every (Cb, Cr) with several Y, and every Y with several (Cb, Cr), as [Y, Cb, Cr].
+fn colours() -> Vec<[u8; 3]> {
     let mut triples = Vec::new();
     for y in [0u8, 1, 16, 77, 128, 200, 235, 254, 255] {
         // Miri runs ~100x slower: every 51st (Cb, Cr)
@@ -70,6 +69,13 @@ fn check_colour<S: Simd<L>, const L: usize>(s: S) {
     for (cb, cr) in [(0u8, 0u8), (255, 255), (0, 255), (128, 128), (90, 200)] {
         triples.extend((0..=255u8).map(|y| [y, cb, cr]));
     }
+    triples
+}
+
+/// The conversion of [`colours`]: RGB, RGBA, BGR and BGRA.
+#[inline(always)]
+fn check_colour<S: Simd<L>, const L: usize>(s: S) {
+    let triples = colours();
     // A width that is not a whole number of steps: AVX2 ends with a vector over the one before
     // (on a pixel pair), the others leave the rest.
     let triples = &triples[..triples.len() - 7];
@@ -421,6 +427,39 @@ fn avx512_transform_is_the_scalar_code() {
                 assert_eq!(got, expected, "{len} blocks");
             }
         }
+    }
+}
+
+/// The AVX-512 conversion of [`colours`], in every format.
+#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+#[test]
+fn avx512_colour_is_the_scalar_code() {
+    if !avx512() {
+        return;
+    }
+    let triples = colours();
+    check_avx512_colour::<3, false>(&triples);
+    check_avx512_colour::<4, false>(&triples);
+    check_avx512_colour::<3, true>(&triples);
+    check_avx512_colour::<4, true>(&triples);
+}
+
+/// [`avx512_colour_is_the_scalar_code`] for one pixel format.
+#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+fn check_avx512_colour<const BYTES: usize, const BGR: bool>(triples: &[[u8; 3]]) {
+    let [y, cb, cr] = [0, 1, 2].map(|i| triples.iter().map(|it| it[i]).collect::<Vec<_>>());
+    let mut got = vec![0; BYTES * triples.len()];
+    // SAFETY: the processor has AVX-512 (`avx512`).
+    let done = unsafe { super::fused_avx512::ycc::<BYTES, BGR>(&y, &cb, &cr, &mut got) };
+    assert_eq!(done, triples.len());
+    for (&[y, cb, cr], got) in triples.iter().zip(got.as_chunks::<BYTES>().0) {
+        let [r, g, b] = ycc_to_rgb(y, cb, cr);
+        let expected = if BGR { [b, g, r, 255] } else { [r, g, b, 255] };
+        assert_eq!(
+            got[..],
+            expected[..BYTES],
+            "{BYTES} bytes, blue first {BGR}: {y} {cb} {cr}"
+        );
     }
 }
 
