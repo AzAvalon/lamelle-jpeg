@@ -13,8 +13,8 @@ use core::arch::x86::*;
 #[cfg(target_arch = "x86_64")]
 use core::arch::x86_64::*;
 
-const SHIFT1: i32 = 11;
-const SHIFT2: i32 = 18;
+const SHIFT1: u32 = 11;
+const SHIFT2: u32 = 18;
 
 /// 16 weights, in both halves.
 #[inline]
@@ -82,8 +82,8 @@ fn horizontal(rows: __m512i) -> __m512i {
         weights(w57),
     );
     _mm512_packs_epi32(
-        _mm512_srai_epi32::<18>(_mm512_add_epi32(even, odd)),
-        _mm512_srai_epi32::<18>(_mm512_sub_epi32(even, odd)),
+        _mm512_srai_epi32::<SHIFT2>(_mm512_add_epi32(even, odd)),
+        _mm512_srai_epi32::<SHIFT2>(_mm512_sub_epi32(even, odd)),
     )
 }
 
@@ -111,8 +111,8 @@ fn vertical(inputs: &[__m512i; 4], pairs: &[[i16; 16]; 4], bias: __m512i) -> __m
     );
     let odd = _mm512_dpwssd_epi32(_mm512_madd_epi16(p15, weights(w15)), p37, weights(w37));
     let packed = _mm512_packs_epi32(
-        _mm512_srai_epi32::<11>(_mm512_add_epi32(even, odd)),
-        _mm512_srai_epi32::<11>(_mm512_sub_epi32(even, odd)),
+        _mm512_srai_epi32::<SHIFT1>(_mm512_add_epi32(even, odd)),
+        _mm512_srai_epi32::<SHIFT1>(_mm512_sub_epi32(even, odd)),
     );
     _mm512_permutex_epi64::<0xD8>(packed)
 }
@@ -210,14 +210,14 @@ fn quarter_horizontal(rows: __m512i) -> __m512i {
     let even = _mm512_madd_epi16(_mm512_shuffle_epi8(rows, broadcast(0, 2)), w02);
     let odd = _mm512_madd_epi16(_mm512_shuffle_epi8(rows, broadcast(1, 3)), w13);
     let first = _mm512_packs_epi32(
-        _mm512_srai_epi32::<18>(_mm512_add_epi32(even, odd)),
-        _mm512_srai_epi32::<18>(_mm512_sub_epi32(even, odd)),
+        _mm512_srai_epi32::<SHIFT2>(_mm512_add_epi32(even, odd)),
+        _mm512_srai_epi32::<SHIFT2>(_mm512_sub_epi32(even, odd)),
     );
     let even = _mm512_madd_epi16(_mm512_shuffle_epi8(rows, broadcast(4, 6)), w02);
     let odd = _mm512_madd_epi16(_mm512_shuffle_epi8(rows, broadcast(5, 7)), w13);
     let second = _mm512_packs_epi32(
-        _mm512_srai_epi32::<18>(_mm512_add_epi32(even, odd)),
-        _mm512_srai_epi32::<18>(_mm512_sub_epi32(even, odd)),
+        _mm512_srai_epi32::<SHIFT2>(_mm512_add_epi32(even, odd)),
+        _mm512_srai_epi32::<SHIFT2>(_mm512_sub_epi32(even, odd)),
     );
     to_bytes(first, second)
 }
@@ -248,14 +248,14 @@ unsafe fn quarter(
     let even = _mm512_dpwssd_epi32(bias, p02, weights(e01));
     let odd = _mm512_madd_epi16(p13, weights(o01));
     let (y01, y76) = (
-        _mm512_srai_epi32::<11>(_mm512_add_epi32(even, odd)),
-        _mm512_srai_epi32::<11>(_mm512_sub_epi32(even, odd)),
+        _mm512_srai_epi32::<SHIFT1>(_mm512_add_epi32(even, odd)),
+        _mm512_srai_epi32::<SHIFT1>(_mm512_sub_epi32(even, odd)),
     );
     let even = _mm512_dpwssd_epi32(bias, p02, weights(e23));
     let odd = _mm512_madd_epi16(p13, weights(o23));
     let (y23, y54) = (
-        _mm512_srai_epi32::<11>(_mm512_add_epi32(even, odd)),
-        _mm512_srai_epi32::<11>(_mm512_sub_epi32(even, odd)),
+        _mm512_srai_epi32::<SHIFT1>(_mm512_add_epi32(even, odd)),
+        _mm512_srai_epi32::<SHIFT1>(_mm512_sub_epi32(even, odd)),
     );
     let outer = quarter_horizontal(_mm512_packs_epi32(y01, y23));
     let inner = quarter_horizontal(_mm512_packs_epi32(y76, y54));
@@ -271,7 +271,6 @@ type Waiting = Option<(usize, [__m512i; 2])>;
 /// Transforms `blocks` of 8 by 8 into `out`.
 #[target_feature(enable = "avx512f,avx512bw,avx512vnni")]
 pub(super) fn transform_8(blocks: &[Block], quant: &Block, out: &mut Out<'_>) {
-    const { assert!(SHIFT1 == 11 && SHIFT2 == 18) };
     let steps = avx2::rows(quant);
     // the blocks whose 8 rows are within the samples
     let room = (out.stride.checked_mul(7))
