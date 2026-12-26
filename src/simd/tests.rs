@@ -425,11 +425,7 @@ fn avx512_transform_is_the_scalar_code() {
                 let mut expected = vec![0; stride * 8];
                 inverse_transform_scalar(row, quant, 8, &mut expected, stride).unwrap();
                 let mut got = vec![0; stride * 8];
-                let mut out = super::Out {
-                    samples: &mut got,
-                    stride,
-                    misfit: false,
-                };
+                let mut out = super::Out::new(&mut got, stride, 8);
                 // SAFETY: the processor has AVX-512 (`avx512`).
                 unsafe { super::idct_avx512::transform_8(row, quant, &mut out) };
                 assert!(!out.misfit);
@@ -639,11 +635,7 @@ fn dispatched_transform_is_the_scalar_code() {
                 let mut expected = vec![0; stride * size];
                 inverse_transform_scalar(row, quant, size, &mut expected, stride).unwrap();
                 let mut got = vec![0; stride * size];
-                let mut out = super::Out {
-                    samples: &mut got,
-                    stride,
-                    misfit: false,
-                };
+                let mut out = super::Out::new(&mut got, stride, size);
                 if super::inverse_transform(size, row, quant, &mut out) {
                     assert!(!out.misfit);
                     assert_eq!(got, expected, "size {size}");

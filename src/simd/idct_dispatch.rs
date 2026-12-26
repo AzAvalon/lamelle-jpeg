@@ -50,13 +50,33 @@ fn by_size<S: Simd<L>, const L: usize, const QUARTER: bool>(
 
 /// Where the samples go: blocks side by side, rows `stride` apart.
 pub(crate) struct Out<'a> {
-    pub(crate) samples: &'a mut [u8],
-    pub(crate) stride: usize,
+    pub(super) samples: &'a mut [u8],
+    pub(super) stride: usize,
+    /// The samples a side of a block.
+    size: usize,
+    /// How many blocks have all their rows within the samples: worked out once, as a check of the
+    /// rows of each block costs 2 to 3 % of a decode at half the size.
+    room: usize,
     /// Set when a block does not fit, which the code rules out.
     pub(crate) misfit: bool,
 }
 
-impl Out<'_> {
+impl<'a> Out<'a> {
+    /// `size`: the samples a side of a block.
+    pub(crate) fn new(samples: &'a mut [u8], stride: usize, size: usize) -> Self {
+        let room = (size.checked_sub(1))
+            .and_then(|it| it.checked_mul(stride))
+            .and_then(|it| samples.len().checked_sub(it))
+            .map_or(0, |it| it / size);
+        Self {
+            samples,
+            stride,
+            size,
+            room,
+            misfit: false,
+        }
+    }
+
     /// The first `N` samples of the first `N` rows of each block, at the places `nths`.
     #[inline(always)]
     fn put<const N: usize>(&mut self, nths: &[usize], blocks: &[[[u8; 8]; 8]]) {
@@ -68,10 +88,7 @@ impl Out<'_> {
     /// Whether the `N` rows of `N` samples of block `nth` are within the samples.
     #[inline(always)]
     fn fits<const N: usize>(&self, nth: usize) -> bool {
-        let end = (N - 1)
-            .checked_mul(self.stride)
-            .and_then(|it| it.checked_add(nth * N + N));
-        end.is_some_and(|end| end <= self.samples.len())
+        N == self.size && nth < self.room
     }
 
     #[inline(always)]

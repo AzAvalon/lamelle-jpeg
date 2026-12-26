@@ -46,11 +46,7 @@ pub(crate) fn inverse_transform(
     crate::fuzzing::record_coefficients(blocks, quant);
     #[cfg(feature = "simd")]
     {
-        let mut to = simd::Out {
-            samples: out,
-            stride,
-            misfit: false,
-        };
+        let mut to = simd::Out::new(out, stride, size);
         if simd::inverse_transform(size, blocks, quant, &mut to) {
             return if to.misfit {
                 Err(Error::Internal)
