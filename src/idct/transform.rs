@@ -49,7 +49,6 @@ pub(crate) fn inverse_transform(
         let mut to = simd::Out {
             samples: out,
             stride,
-            size,
             misfit: false,
         };
         if simd::inverse_transform(size, blocks, quant, &mut to) {
