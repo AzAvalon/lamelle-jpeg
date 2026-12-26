@@ -7,6 +7,16 @@ use crate::color::ycc::ycc_to_rgb;
 use crate::idct::tests::Random;
 use crate::idct::{inverse_transform_12, inverse_transform_scalar, transform_12};
 
+/// `LAMELLE_JPEG_EXPECT_ISA` names a level that this run must cover: a processor or a build without
+/// it fails here, where the other tests would pass without a word.
+#[test]
+fn covers_the_expected_isa() {
+    if let Ok(name) = std::env::var("LAMELLE_JPEG_EXPECT_ISA") {
+        let available = super::isa::available();
+        assert!(available.contains(&name.as_str()), "{name}: {available:?}");
+    }
+}
+
 /// Blocks: random of growing range, extreme values, and a few by hand.
 fn blocks() -> Vec<Block> {
     let mut random = Random(0x9E37_79B9);

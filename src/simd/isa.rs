@@ -104,8 +104,8 @@ std::thread_local! {
     static OVERRIDE: core::cell::Cell<Option<Isa>> = const { core::cell::Cell::new(None) };
 }
 
-/// For the fuzz targets: every instruction set this processor runs, by name.
-#[cfg(feature = "fuzzing")]
+/// For the fuzz targets and the tests: every instruction set this processor runs, by name.
+#[cfg(any(test, feature = "fuzzing"))]
 pub(crate) fn available() -> Vec<&'static str> {
     let best = Isa::detected();
     [
