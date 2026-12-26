@@ -3,11 +3,11 @@
 #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 use core::{hint::black_box, mem::MaybeUninit};
 
-/// Aligns the stack frame of the AVX2 function that calls it to 64 bytes, a cache line. The
-/// compiler keeps there the vectors it has no register for, and by itself aligns the frame to 16
-/// bytes only: such a vector may then cross a page, which costs many cycles at each access. Where
-/// it lands depends on what the callers and the libraries put on the stack, so the same code is
-/// fast in one program and slow in another. `make check-stack` checks the frames.
+/// Aligns the stack frame of the AVX2 or AVX-512 function that calls it to 64 bytes, a cache line.
+/// The compiler keeps there the vectors it has no register for, and by itself aligns the frame to
+/// 16 bytes only: such a vector may then cross a page, which costs many cycles at each access.
+/// Where it lands depends on what the callers and the libraries put on the stack, so the same code
+/// is fast in one program and slow in another. `make check-stack` checks the frames.
 #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 #[inline(always)]
 pub(super) fn align_frame() {
