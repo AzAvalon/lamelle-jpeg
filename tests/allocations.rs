@@ -5,16 +5,19 @@ mod common;
 use common::{split_tables, synthetic_files};
 use lamelle_jpeg::{DecodeOptions, Decoder, PixelFormat};
 use std::alloc::{GlobalAlloc, Layout, System};
-use std::sync::atomic::{AtomicUsize, Ordering};
+use std::cell::Cell;
+
+thread_local! {
+    /// Of this thread only: the test harness allocates on its own at any time.
+    static ALLOCATIONS: Cell<usize> = const { Cell::new(0) };
+}
 
 struct Counting;
-
-static ALLOCATIONS: AtomicUsize = AtomicUsize::new(0);
 
 // SAFETY: forwards to the system allocator, and counts.
 unsafe impl GlobalAlloc for Counting {
     unsafe fn alloc(&self, layout: Layout) -> *mut u8 {
-        ALLOCATIONS.fetch_add(1, Ordering::Relaxed);
+        let _ = ALLOCATIONS.try_with(|it| it.set(it.get() + 1));
         // SAFETY: the caller's contract, passed on.
         unsafe { System.alloc(layout) }
     }
@@ -40,10 +43,10 @@ fn a_second_tile_allocates_nothing() {
         decoder
             .decode_into(&image, &options, &mut out, width as usize * 3)
             .unwrap();
-        let before = ALLOCATIONS.load(Ordering::Relaxed);
+        let before = ALLOCATIONS.get();
         decoder
             .decode_into(&image, &options, &mut out, width as usize * 3)
             .unwrap();
-        assert_eq!(ALLOCATIONS.load(Ordering::Relaxed), before, "{name}");
+        assert_eq!(ALLOCATIONS.get(), before, "{name}");
     }
 }
