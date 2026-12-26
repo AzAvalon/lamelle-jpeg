@@ -5,6 +5,7 @@
 //! coefficient rows, which give 8 columns at once; pass 2 has one row per 128 bits, and broadcasts
 //! each pair of its columns to the 4 samples they add to (Bun's `InverseTransform`).
 
+use super::dispatch::align_frame;
 use super::idct::{CENTER_AND_ROUND, HALVES_8};
 use super::idct_dispatch::Out;
 use crate::coefficients::block::Block;
@@ -372,6 +373,7 @@ pub(super) unsafe fn fill(value: u8, first: *mut u8, stride: usize) {
 /// Transforms `blocks` of 8 by 8 into `out`.
 #[target_feature(enable = "avx2")]
 pub(super) fn transform_8(blocks: &[Block], quant: &Block, out: &mut Out<'_>) {
+    align_frame();
     let steps = rows(quant);
     // all but the DC coefficient; columns 4 to 7
     let ac = _mm256_setr_epi16(

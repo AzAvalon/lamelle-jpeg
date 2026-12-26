@@ -1,5 +1,7 @@
 //! Picks the inverse DCT kernel of the instruction set at hand.
 
+#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+use super::dispatch::align_frame;
 use super::idct::{WEIGHTS_2, WEIGHTS_4, WEIGHTS_8, transform};
 use super::isa::Isa;
 #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
@@ -275,6 +277,7 @@ fn transform_all<S: Simd<L>, const L: usize>(
 #[target_feature(enable = "avx2")]
 #[inline(never)]
 fn avx2<const SIZE: usize>(s: Avx2, blocks: &[Block], quant: &Block, out: &mut Out<'_>) -> bool {
+    align_frame();
     transform_all(s, SIZE, blocks, quant, out)
 }
 

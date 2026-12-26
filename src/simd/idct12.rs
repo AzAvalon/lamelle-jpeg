@@ -12,6 +12,8 @@
 //!
 //! So the samples are those of the scalar code, and of libjpeg-turbo, for every input.
 
+#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+use super::dispatch::align_frame;
 use super::idct::transpose;
 use super::idct_dispatch::{Sparsity, sparsity};
 use super::isa::Isa;
@@ -302,6 +304,7 @@ fn transform_all<S: Simd<L>, const L: usize>(
 #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 #[target_feature(enable = "avx2")]
 fn avx2(s: Avx2, blocks: &[Block], quant: &Block, out: &mut [u16], stride: usize) -> bool {
+    align_frame();
     transform_all(s, blocks, quant, out, stride)
 }
 

@@ -1,5 +1,22 @@
 //! Calls a kernel with the instruction set at hand.
 
+#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+use core::{hint::black_box, mem::MaybeUninit};
+
+/// Aligns the stack frame of the AVX2 function that calls it to 64 bytes, a cache line. The
+/// compiler keeps there the vectors it has no register for, and by itself aligns the frame to 16
+/// bytes only: such a vector may then cross a page, which costs many cycles at each access. Where
+/// it lands depends on what the callers and the libraries put on the stack, so the same code is
+/// fast in one program and slow in another. `make check-stack` checks the frames.
+#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+#[inline(always)]
+pub(super) fn align_frame() {
+    #[repr(align(64))]
+    struct Line(MaybeUninit<[u8; 64]>);
+    // The compiler must give the place to `black_box`, so it aligns the frame.
+    black_box(&Line(MaybeUninit::uninit()).0);
+}
+
 /// Defines `$name`, which calls the generic kernel `$kernel` with the vector type of the current
 /// instruction set (an AVX2 kernel through a `target_feature` function), or returns `$none`.
 /// `wide` is the call of the AVX-512 kernel (feature `avx512`), for rows of which `$first` holds a
@@ -12,6 +29,7 @@ macro_rules! dispatch {
             #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
             #[target_feature(enable = "avx2")]
             fn avx2(s: $crate::simd::vector::Avx2, $($arg: $ty),*) -> $ret {
+                $crate::simd::dispatch::align_frame();
                 $kernel(s, $($arg),*)
             }
             match $crate::simd::isa::Isa::current() {
