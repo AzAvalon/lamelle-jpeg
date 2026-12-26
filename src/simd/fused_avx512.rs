@@ -6,6 +6,7 @@
 //! permutes put the three channels back in pixel order.
 
 use super::color::last_vector;
+use super::dispatch::align_frame;
 #[cfg(target_arch = "x86")]
 use core::arch::x86::*;
 #[cfg(target_arch = "x86_64")]
@@ -171,6 +172,7 @@ pub(super) fn ycc<const BYTES: usize, const BGR: bool>(
     cr: &[u8],
     out: &mut [u8],
 ) -> usize {
+    align_frame();
     let mut done = 0;
     for x in starts(y.len().min(cb.len()).min(cr.len())) {
         let (Some(y), Some(cb), Some(cr)) = (load(y, x), load(cb, x), load(cr, x)) else {
@@ -193,6 +195,7 @@ pub(super) fn interleave<const BYTES: usize>(
     b: &[u8],
     out: &mut [u8],
 ) -> usize {
+    align_frame();
     let mut done = 0;
     for x in starts(r.len().min(g.len()).min(b.len())) {
         let (Some(r), Some(g), Some(b)) = (load(r, x), load(g, x), load(b, x)) else {
@@ -240,6 +243,7 @@ pub(super) fn ycc_upsampled<const BYTES: usize, const TWO_ROWS: bool, const BGR:
     cr: [&[u8]; 2],
     out: &mut [u8],
 ) -> usize {
+    align_frame();
     let mut done = 0;
     for x in starts(y.len()) {
         let (Some(y), Some(cb), Some(cr)) = (

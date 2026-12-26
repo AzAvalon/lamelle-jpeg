@@ -4,6 +4,7 @@
 //! then `vpaddd` do, for the pairs of them), so the same bytes. Blocks of a kind (zero outside
 //! the top-left 4 by 4, or not) wait for one another; a block left over takes the AVX2 kernel.
 
+use super::dispatch::align_frame;
 use super::idct::CENTER_AND_ROUND;
 use super::idct_avx2 as avx2;
 use super::idct_dispatch::Out;
@@ -271,6 +272,7 @@ type Waiting = Option<(usize, [__m512i; 2])>;
 /// Transforms `blocks` of 8 by 8 into `out`.
 #[target_feature(enable = "avx512f,avx512bw,avx512vnni")]
 pub(super) fn transform_8(blocks: &[Block], quant: &Block, out: &mut Out<'_>) {
+    align_frame();
     let steps = avx2::rows(quant);
     // the blocks whose 8 rows are within the samples
     let (samples, stride, room) = out.squares_8(blocks.len());

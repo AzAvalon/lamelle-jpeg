@@ -92,12 +92,12 @@ parity:
 test-baseline-cpu: check-stack
 	RUSTFLAGS="-C target-cpu=x86-64" cargo nextest run -p lamelle-jpeg --all-features --no-fail-fast
 
-## The AVX2 kernels keep no vector on the stack where it could cross a cache line. For the x86-64
-## baseline, where they are the only functions with vectors of 32 bytes: with x86-64-v3, the
-## compiler also vectorises other code, which is neither aligned nor checked.
+## The AVX2 and AVX-512 kernels keep no vector on the stack where it could cross a cache line. For
+## the x86-64 baseline, where they are the only functions with vectors of 32 bytes or more: with
+## x86-64-v3, the compiler also vectorises other code, which is neither aligned nor checked.
 check-stack:
-	RUSTFLAGS="-C target-cpu=x86-64" CARGO_PROFILE_RELEASE_LTO=off cargo build --release --locked -p lamelle-jpeg --target-dir target/check-stack
-	tools/stack-guard.py target/check-stack/release/liblamelle_jpeg.rlib
+	RUSTFLAGS="-C target-cpu=x86-64" CARGO_PROFILE_RELEASE_LTO=off cargo build --release --locked -p lamelle-jpeg --features avx512 --target-dir target/check-stack
+	tools/stack-guard.py --avx512 target/check-stack/release/liblamelle_jpeg.rlib
 
 ## The tests on i686 Linux, a 32-bit target (needs gcc-multilib).
 test-32bit:
