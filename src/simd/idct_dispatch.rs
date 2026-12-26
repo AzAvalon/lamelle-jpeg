@@ -50,8 +50,8 @@ fn by_size<S: Simd<L>, const L: usize, const QUARTER: bool>(
 
 /// Where the samples go: blocks side by side, rows `stride` apart.
 pub(crate) struct Out<'a> {
-    pub(super) samples: &'a mut [u8],
-    pub(super) stride: usize,
+    samples: &'a mut [u8],
+    stride: usize,
     /// The samples a side of a block.
     size: usize,
     /// How many blocks have all their rows within the samples: worked out once, as a check of the
@@ -75,6 +75,16 @@ impl<'a> Out<'a> {
             room,
             misfit: false,
         }
+    }
+
+    /// For the 8 by 8 kernels: the first sample, the stride, and how many of `count` blocks have
+    /// their 8 rows within the samples (a misfit if not all).
+    #[cfg(any(target_arch = "x86", target_arch = "x86_64", target_arch = "aarch64"))]
+    #[inline(always)]
+    pub(super) fn squares_8(&mut self, count: usize) -> (*mut u8, usize, usize) {
+        let room = if self.size == 8 { self.room } else { 0 };
+        self.misfit |= room < count;
+        (self.samples.as_mut_ptr(), self.stride, room)
     }
 
     /// The first `N` samples of the first `N` rows of each block, at the places `nths`.

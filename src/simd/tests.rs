@@ -645,6 +645,39 @@ fn dispatched_transform_is_the_scalar_code() {
     }
 }
 
+/// Samples of the exact size take every block; with one byte less, the last block is refused and
+/// nothing of it is written.
+#[test]
+fn transform_stays_within_the_samples() {
+    const UNTOUCHED: u8 = 0xA5;
+    let blocks = sparse_blocks();
+    let [quant, ..] = quants();
+    for size in [8, 4, 2] {
+        for count in 1..=9 {
+            for (row, gap) in blocks
+                .chunks_exact(count)
+                .take(40)
+                .zip([0, 3].into_iter().cycle())
+            {
+                let stride = size * count + gap;
+                let exact = (size - 1) * stride + count * size;
+                for (len, fit) in [(exact, count), (exact - 1, count - 1)] {
+                    let mut expected = vec![UNTOUCHED; size * stride];
+                    let (fitting, _) = row.split_at(fit);
+                    inverse_transform_scalar(fitting, &quant, size, &mut expected, stride).unwrap();
+                    // the bytes past `len` are there, to see what is written to them
+                    let mut got = vec![UNTOUCHED; size * stride];
+                    let mut out = super::Out::new(&mut got[..len], stride, size);
+                    if super::inverse_transform(size, row, &quant, &mut out) {
+                        assert_eq!(out.misfit, fit < count, "size {size}, {count} blocks");
+                        assert_eq!(got, expected, "size {size}, {count} blocks");
+                    }
+                }
+            }
+        }
+    }
+}
+
 /// The quantization steps of 12-bit images: also the largest, and negative ones (a step above
 /// 32767 turns negative, as `ISLOW_MULT_TYPE` is a `short`).
 fn quants_12() -> [Block; 5] {
