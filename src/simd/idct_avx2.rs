@@ -379,13 +379,7 @@ pub(super) fn transform_8(blocks: &[Block], quant: &Block, out: &mut Out<'_>) {
     );
     let right = _mm256_setr_epi16(0, 0, 0, 0, -1, -1, -1, -1, 0, 0, 0, 0, -1, -1, -1, -1);
     // the blocks whose 8 rows are within the samples
-    let room = (out.stride.checked_mul(7))
-        .and_then(|it| out.samples.len().checked_sub(it))
-        .map_or(0, |it| it / 8);
-    let (stride, samples) = (out.stride, out.samples.as_mut_ptr());
-    if room < blocks.len() {
-        out.misfit = true;
-    }
+    let (samples, stride, room) = out.squares_8(blocks.len());
     for (nth, block) in blocks.iter().enumerate().take(room) {
         let first = samples.wrapping_add(nth * 8);
         let r = rows(block);
