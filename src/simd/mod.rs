@@ -39,6 +39,7 @@ mod wide;
 
 pub(crate) use idct_dispatch::{Out, inverse_transform};
 pub(crate) use idct12::inverse_transform_12;
+pub(crate) use isa::Isa;
 #[cfg(feature = "fuzzing")]
 pub(crate) use isa::{available as available_isas, with as with_isa};
 pub(crate) use rows::{

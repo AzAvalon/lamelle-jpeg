@@ -31,7 +31,9 @@ export const codecOf = () => "jpeg";
 // The decoders, in legend order, each with its fixed colour (a variable of bench.css, the only
 // place colours are set): {id, label, lib, storage, variant, colour}.
 export const SERIES = [
+  // AVX2 on x86-64 (its AVX-512 is a series of its own, of the runs whose processor has it), NEON on arm64
   { id: "lamelle-jpeg", label: "lamelle-jpeg", lib: "lamelle-jpeg", storage: "mem", variant: "simd", colour: "--lamelle" },
+  { id: "lamelle-jpeg-avx512", label: "lamelle-jpeg, AVX-512", lib: "lamelle-jpeg", storage: "mem", variant: "avx512", colour: "--lamelle-avx512" },
   { id: "lamelle-jpeg-relaxed", label: "lamelle-jpeg, relaxed-simd", lib: "lamelle-jpeg", storage: "mem", variant: "relaxed", colour: "--lamelle-relaxed" },
   { id: "lamelle-jpeg-scalar", label: "lamelle-jpeg, scalar", lib: "lamelle-jpeg", storage: "mem", variant: "scalar", colour: "--lamelle-scalar" },
   { id: "libjpeg-turbo", label: "libjpeg-turbo (turbojpeg crate)", lib: "libjpeg-turbo", storage: "mem", variant: "plain", colour: "--turbo" },
@@ -44,6 +46,9 @@ export const SERIES = [
 /** The series of a row (lib, storage, variant), or undefined. */
 export const seriesOf = (row) =>
   SERIES.find((s) => s.lib === row.lib && s.storage === row.storage && s.variant === (row.variant || "plain"));
+
+/** What a row ran on: the processor, and the instruction set if the decoder says it. */
+export const machineOf = (row) => [row?.cpu, row?.level === "-" ? "" : row?.level].filter(Boolean).join(", ");
 
 /** The colour of a series, from bench.css. */
 export const colour = (s) => getComputedStyle(document.documentElement).getPropertyValue(s.colour).trim();

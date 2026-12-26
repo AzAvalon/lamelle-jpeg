@@ -4,6 +4,7 @@
 :root {
   --lamelle: #0072b2;         /* lamelle-jpeg: blue */
   --lamelle-scalar: #56b4e9;  /* lamelle-jpeg, scalar: sky blue */
+  --lamelle-avx512: #7a3db8;  /* lamelle-jpeg, AVX-512: violet */
   --lamelle-relaxed: #000000; /* lamelle-jpeg, WebAssembly relaxed-simd: black (white in dark) */
   --turbo: #e69f00;           /* libjpeg-turbo (crate): orange */
   --turbo-c: #d55e00;         /* libjpeg-turbo (C): vermilion */

@@ -32,6 +32,19 @@ impl Isa {
         })
     }
 
+    /// The value of `LAMELLE_JPEG_SIMD` for it.
+    pub(crate) const fn name(self) -> &'static str {
+        match self {
+            Self::Scalar => "scalar",
+            Self::Sse2 => "sse2",
+            Self::Avx2 => "avx2",
+            #[cfg(feature = "avx512")]
+            Self::Avx512 => "avx512",
+            Self::Neon => "neon",
+            Self::Simd128 => "simd128",
+        }
+    }
+
     /// The best that the processor has.
     fn best() -> Self {
         #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
@@ -109,17 +122,17 @@ std::thread_local! {
 pub(crate) fn available() -> Vec<&'static str> {
     let best = Isa::detected();
     [
-        ("scalar", Isa::Scalar),
-        ("sse2", Isa::Sse2),
-        ("avx2", Isa::Avx2),
+        Isa::Scalar,
+        Isa::Sse2,
+        Isa::Avx2,
         #[cfg(feature = "avx512")]
-        ("avx512", Isa::Avx512),
-        ("neon", Isa::Neon),
-        ("simd128", Isa::Simd128),
+        Isa::Avx512,
+        Isa::Neon,
+        Isa::Simd128,
     ]
     .into_iter()
-    .filter(|&(_, isa)| isa.caps(best))
-    .map(|(name, _)| name)
+    .filter(|isa| isa.caps(best))
+    .map(Isa::name)
     .collect()
 }
 

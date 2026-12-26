@@ -46,6 +46,21 @@ class Report(unittest.TestCase):
         self.assertEqual(c["verdict"], "better")
         self.assertEqual((missing, pixels), ([], []))
 
+    def test_avx512_is_a_kernel_of_its_own_and_the_processors_are_named(self):
+        with tempfile.TemporaryDirectory() as d:
+            write(d, [row("base-simd", [20.0], cpu="A"), row("pr-simd", [20.0], cpu="A"),
+                      row("base-avx512", [10.0], cpu="A"), row("pr-avx512", [10.0], cpu="A"),
+                      row("base-simd", [30.0], scenario="rgb aarch64", cpu="B"),
+                      row("pr-simd", [30.0], scenario="rgb aarch64", cpu="B")])
+            rs = ab.records([Path(d) / "results.jsonl"])
+        cells, missing, pixels = ab.analyse(rs)
+        self.assertEqual(sorted(k[1:] for k in cells),
+                         [("rgb aarch64", "simd"), ("rgb x86_64", "avx512"), ("rgb x86_64", "simd")])
+        self.assertEqual({c["ratio"] for c in cells.values()}, {1.0})
+        self.assertEqual((missing, pixels), ([], []))
+        text = ab.markdown(cells, missing, pixels, cpus=ab.machines(rs))
+        self.assertIn("Processors: rgb aarch64: B; rgb x86_64: A.", text)
+
     def test_broken_pixels_and_missing_runner(self):
         with tempfile.TemporaryDirectory() as d:
             write(Path(d) / "extra-5-1-bench-self-arm64",
