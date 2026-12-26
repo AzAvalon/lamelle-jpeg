@@ -12,23 +12,6 @@ use super::fused::ycc_upsampled;
 use super::upsample;
 use super::vector::Simd;
 
-/// Where the next vector of a row of `width` starts, `x` being that of the whole vectors: on
-/// AVX2 the last one is over the one before (the others leave the rest to the scalar code).
-#[cfg(not(target_arch = "aarch64"))]
-#[inline(always)]
-fn next_vector<S: Simd<L>, const L: usize>(width: usize, x: usize) -> Option<usize> {
-    let step = 16 * L;
-    if x + step <= width {
-        return Some(x);
-    }
-    #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
-    if S::BYTE_SHUFFLE {
-        // none once `x` is past the row
-        return last_vector(width, step, x);
-    }
-    None
-}
-
 /// `BGR`: blue first.
 #[inline(always)]
 pub(super) fn ycc<S: Simd<L>, const L: usize, const BYTES: usize, const BGR: bool>(
@@ -59,23 +42,42 @@ fn ycc_generic<S: Simd<L>, const L: usize, const BYTES: usize, const BGR: bool>(
     out: &mut [u8],
 ) -> usize {
     let (step, width) = (16 * L, y.len().min(cb.len()).min(cr.len()));
-    let (mut x, mut done) = (0, 0);
-    while let Some(from) = next_vector::<S, L>(width, x) {
-        let at: [usize; L] = core::array::from_fn(|part| from + 16 * part);
-        let (Some(y), Some(cb), Some(cr)) =
-            (load16(s, y, at), load16(s, cb, at), load16(s, cr, at))
-        else {
-            break;
-        };
-        let [r, g, b] = ycc16(s, y, cb, cr);
-        let pixels = if BGR { [b, g, r] } else { [r, g, b] };
-        if !store16::<S, L, BYTES>(s, pixels, out, at.map(|it| BYTES * it)) {
-            break;
+    let mut x = 0;
+    while x + step <= width {
+        if !ycc_vector::<S, L, BYTES, BGR>(s, [y, cb, cr], x, out) {
+            return x;
         }
-        done = from + step;
         x += step;
     }
-    done
+    // On AVX2 the last vector is over the one before; the others leave the rest to the scalar
+    // code. After the loop, so that the whole vectors cost what they did.
+    #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+    if S::BYTE_SHUFFLE
+        && let Some(last) = last_vector(width, step, x)
+        && ycc_vector::<S, L, BYTES, BGR>(s, [y, cb, cr], last, out)
+    {
+        return last + step;
+    }
+    x
+}
+
+/// The pixels of one vector, from pixel `x` on. False if a row is too short.
+#[cfg(not(target_arch = "aarch64"))]
+#[inline(always)]
+fn ycc_vector<S: Simd<L>, const L: usize, const BYTES: usize, const BGR: bool>(
+    s: S,
+    [y, cb, cr]: [&[u8]; 3],
+    x: usize,
+    out: &mut [u8],
+) -> bool {
+    let at: [usize; L] = core::array::from_fn(|part| x + 16 * part);
+    let (Some(y), Some(cb), Some(cr)) = (load16(s, y, at), load16(s, cb, at), load16(s, cr, at))
+    else {
+        return false;
+    };
+    let [r, g, b] = ycc16(s, y, cb, cr);
+    let pixels = if BGR { [b, g, r] } else { [r, g, b] };
+    store16::<S, L, BYTES>(s, pixels, out, at.map(|it| BYTES * it))
 }
 
 #[inline(always)]
