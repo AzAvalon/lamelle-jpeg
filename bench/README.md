@@ -15,7 +15,8 @@ libraries that lamelle-jpeg is compared with out of the decoder's dependencies. 
 
 | Id | What |
 |---|---|
-| `lamelle-jpeg` | this repository, with the vector kernels chosen at run time |
+| `lamelle-jpeg` | this repository, with the vector kernels chosen at run time, AVX2 at best (`LAMELLE_JPEG_SIMD=avx2`) |
+| `lamelle-jpeg-avx512` | the same with the AVX-512 kernels (feature `avx512`), on a processor that has them; only when `--decoders` names it |
 | `lamelle-jpeg-scalar` | the same, capped at the scalar code (`LAMELLE_JPEG_SIMD=scalar`) |
 | `libjpeg-turbo` | libjpeg-turbo through the `turbojpeg` crate, built as lamelle builds it (the reference of the pixels) |
 | `zune-jpeg` | zune-jpeg, lamelle's pure-Rust decoder today, with lamelle's options |
