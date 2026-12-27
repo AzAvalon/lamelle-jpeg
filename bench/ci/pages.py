@@ -7,7 +7,7 @@ fetches the runs the live site already holds, and writes the whole site again:
 
     index.html, commit.html, bench.js, bench.css    bench/pages/
     data/index.json                                 the runs, oldest first
-    data/runs/<commit>.json                         one run: commit, run, meta, rows, verify
+    data/runs/<commit>.json                         one run: commit, run, meta, rows, verify, versions
 
 A release is a run whose `ref` is its tag: every release is kept; of develop, the last
 DEVELOP_KEPT runs. The live site is the only store: a 404 on data/index.json is the first deploy,
@@ -23,6 +23,7 @@ import json
 import re
 import shutil
 import sys
+import tomllib
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -32,6 +33,12 @@ PAGES = Path(__file__).resolve().parent.parent / "pages"
 DEVELOP_KEPT = 100
 SHA = re.compile(r"^[0-9a-f]{40}$")
 ARTIFACT = re.compile(r"^extra-\d+-(\d+)-bench-(.+)$")
+
+ROOT = PAGES.parent.parent
+# the packages of Cargo.lock whose versions the pages show: the decoders compared with
+DECODERS = ("turbojpeg", "turbojpeg-sys", "zune-jpeg", "petunia-jpeg")
+# the C library a -sys package builds from the sources it carries
+BUNDLED = {("turbojpeg-sys", "1.2.0"): ("libjpeg-turbo (C)", "3.1.0")}
 
 
 def latest_attempts(root: Path) -> dict[str, Path]:
@@ -60,6 +67,21 @@ def merge_run(root: Path, commit: dict, run: dict) -> dict:
             rows += s.get("rows", [])
             verify += s.get("verify", [])
     return {"commit": commit, "run": run, "meta": meta, "rows": rows, "verify": verify}
+
+
+def versions(lock: Path) -> dict[str, str]:
+    """Name -> version of the decoders compared with, from the lock file the run was built with
+    (`--locked`); empty without one."""
+    if not lock.is_file():
+        return {}
+    found: dict[str, list[str]] = {}
+    for p in tomllib.loads(lock.read_text(encoding="utf-8")).get("package", []):
+        found.setdefault(p["name"], []).append(p["version"])
+    out = {name: ", ".join(found[name]) for name in DECODERS if name in found}
+    for (name, version), (library, bundled) in BUNDLED.items():
+        if out.get(name) == version:
+            out[library] = bundled
+    return out
 
 
 def entry_of(run: dict, arch: str) -> dict:
@@ -148,6 +170,8 @@ def main(argv: list[str] | None = None) -> int:
     if not run["rows"]:
         print("pages: no benchmark results under --artifacts: nothing deployed", file=sys.stderr)
         return 1
+
+    run["versions"] = versions(ROOT / "Cargo.lock")
 
     (a.out / "data" / "runs").mkdir(parents=True, exist_ok=True)
     for f in PAGES.iterdir():

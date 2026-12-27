@@ -41,6 +41,16 @@ class Artifacts(unittest.TestCase):
             self.assertEqual(run["meta"], {"arm64": {"arch": "arm64"}, "x86-64": {"arch": "x86-64"}})
 
 
+class Versions(unittest.TestCase):
+    def test_every_decoder_compared_with_is_in_the_lock_file(self):
+        found = pages.versions(pages.ROOT / "Cargo.lock")
+        self.assertLessEqual(set(pages.DECODERS), set(found))
+
+    def test_without_a_lock_file(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(pages.versions(Path(d) / "Cargo.lock"), {})
+
+
 class Index(unittest.TestCase):
     def test_a_rerun_replaces_its_entry(self):
         idx = pages.merge_index([entry("a"), entry("b")], dict(entry("a"), date="new"))
