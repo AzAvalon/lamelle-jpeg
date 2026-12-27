@@ -28,6 +28,7 @@
   .viz-root, :root {
     color-scheme: dark;
     --lamelle-relaxed: #ffffff;
+    --lamelle-avx512: #b48ef0;      /* lighter violet, to read on dark */
     --surface-1: #1a1a19;
     --surface-2: #232322;
     --text-primary: #f0efec;
@@ -51,7 +52,7 @@ label { display: flex; flex-direction: column; font-size: 12px; color: var(--tex
 select, input { font: inherit; padding: 2px 4px; }
 .muted { color: var(--text-secondary); }
 .error { color: #d1242f; }
-#charts { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 1rem; margin-top: 1rem; }
+#charts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(420px, 100%), 1fr)); gap: 1rem; margin-top: 1rem; }
 .chart, .card { border: 1px solid var(--border); border-radius: 6px; padding: 0.5rem 0.75rem; }
 .chart h3 { font-size: 0.95rem; margin: 0 0 0.25rem; }
 .card { margin: 1rem 0; }
@@ -85,3 +86,29 @@ fieldset label { flex-direction: row; gap: 0.25rem; color: inherit; }
 details { margin: 0.5rem 0; }
 summary { cursor: pointer; color: var(--text-secondary); }
 td.nc { color: var(--text-secondary); font-style: italic; }
+
+/* measurement setup, and notes */
+.setup { margin: 1rem 0; padding: 0.25rem 1rem; border: 1px solid var(--border); border-radius: 8px; }
+.setup:empty { display: none; }
+.setup h2 { font-size: 1rem; margin: 0.5rem 0; }
+.setup p { margin: 0.25rem 0; }
+.corpus { font-size: 12px; margin: 0 0 0.25rem; }
+.setup table { width: 100%; }
+.setup th, .setup td { text-align: left; vertical-align: top; padding: 0.25rem 0.6rem; }
+.setup th { white-space: nowrap; }
+.setup td { overflow-wrap: anywhere; }
+.setup ul { margin: 0; padding-left: 1.1rem; }
+.note { border-left: 4px solid var(--lamelle-avx512); background: var(--surface-2); padding: 0.4rem 0.75rem; }
+.chart, .mini { min-width: 0; }
+.mini canvas { max-width: 100%; }
+.chart .plot { position: relative; height: 260px; }
+.scroll { overflow-x: auto; }
+
+@media (max-width: 640px) {
+  body { margin: 0 0.75rem 2rem; }
+  form, .legend { position: static; }
+  select { max-width: calc(100vw - 3rem); }
+  .setup { padding: 0.25rem 0.5rem; }
+  .setup th, .setup td { display: block; white-space: normal; }
+  .setup th { border-bottom: 0; }
+}
