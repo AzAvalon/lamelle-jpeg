@@ -208,15 +208,18 @@ fn external_parity(command: &str, files: &[PathBuf], tiles: &[Tile]) -> Result<S
         return Ok("not checked (no -fnv)".into());
     }
     let mut reference = Turbo::new()?;
-    let mut differ = 0;
+    let (mut differ, mut failed) = (0, 0);
     for (tile, theirs) in tiles.iter().zip(theirs) {
-        if format!("{:016x}", fnv1a64(&rgb(&mut reference, tile)?)) != theirs {
+        if theirs == "failed" {
+            failed += 1;
+        } else if format!("{:016x}", fnv1a64(&rgb(&mut reference, tile)?)) != theirs {
             differ += 1;
         }
     }
-    Ok(match differ {
-        0 => "identical".into(),
-        _ => format!("{differ} of {} differ", tiles.len()),
+    Ok(match (differ, failed) {
+        (0, 0) => "identical".into(),
+        (0, _) => format!("{failed} of {} not decoded", tiles.len()),
+        _ => format!("{differ} of {} differ; {failed} not decoded", tiles.len()),
     })
 }
 
@@ -333,6 +336,28 @@ fn measure(
 }
 
 #[cfg(not(target_family = "wasm"))]
+/// The decoders that failed in a round: their times are dropped, and the reason of one that passed
+/// the check becomes `timing failed`.
+fn timing_failed<'a>(
+    ids: impl Iterator<Item = &'a str>,
+    times: &mut [Vec<f64>],
+    checks: &mut [String],
+    rounds: usize,
+) -> Vec<&'a str> {
+    let mut failed = Vec::new();
+    for ((id, times), check) in ids.zip(times).zip(checks) {
+        if times.len() < rounds {
+            times.clear();
+            if check == "identical" {
+                *check = "timing failed".into();
+            }
+            failed.push(id);
+        }
+    }
+    failed
+}
+
+#[cfg(not(target_family = "wasm"))]
 /// The summary rows of a corpus, externals first.
 fn rows_of(
     cell: &Cell,
@@ -357,6 +382,7 @@ fn rows_of(
             .join(",")
     };
     let mut rows = Vec::new();
+    let mut failed = Vec::new();
     let mut ok = |lib: &str,
                   id: &str,
                   variant: &str,
@@ -385,9 +411,13 @@ fn rows_of(
         if !times.is_empty() {
             let (lib, variant) = id.split_once('@').unwrap_or((id, "plain"));
             ok(lib, id, variant, times, None, level, check);
+        } else {
+            let (lib, variant) = id.split_once('@').unwrap_or((id, "plain"));
+            failed.push(format!(
+                r#"{{"lib":"{lib}","decoder":"{id}","slide":"{name}","scenario":"{scenario}","storage":"mem","variant":"{variant}","threads":1,"pass":"warm","status":"failed","pixels":"{check}"}}"#
+            ));
         }
     }
-    let mut failed = Vec::new();
     for (nth, (id, lib, variant, _)) in cell.decoders.iter().enumerate() {
         if times[nth].is_empty() {
             failed.push(format!(
@@ -459,7 +489,7 @@ fn run(args: &[String]) -> Result<bool, Error> {
     let mut rows = Vec::new();
     let mut identical = true;
     let mut judge = |name: &str, id: &str, check: &str| {
-        if id.split('@').next() == Some("lamelle-jpeg") && check != "identical" {
+        if id.starts_with("lamelle-jpeg") && check != "identical" {
             identical = false;
         }
         eprintln!("{name}: {id}: {check}");
@@ -486,7 +516,7 @@ fn run(args: &[String]) -> Result<bool, Error> {
             judge(name, id, &check);
             external_checks.push(check);
         }
-        let cell = Cell {
+        let mut cell = Cell {
             name,
             scenario: &scenario,
             count: tiles.len(),
@@ -496,7 +526,16 @@ fn run(args: &[String]) -> Result<bool, Error> {
             externals: &externals,
             external_checks,
         };
-        let (times, peaks, external_times, levels) = measure(&cell, &dir, &files, rounds, &reps)?;
+        let (mut times, peaks, mut external_times, levels) =
+            measure(&cell, &dir, &files, rounds, &reps)?;
+        let ids = decoders.iter().map(|it| it.0);
+        for id in timing_failed(ids, &mut times, &mut cell.checks, rounds) {
+            judge(name, id, "timing failed");
+        }
+        let ids = externals.iter().map(|it| it.0.as_str());
+        for id in timing_failed(ids, &mut external_times, &mut cell.external_checks, rounds) {
+            judge(name, id, "timing failed");
+        }
         rows.extend(rows_of(&cell, times, peaks, external_times, &levels));
     }
     let meta = format!(
@@ -654,7 +693,9 @@ fn main() -> ExitCode {
     match result {
         Ok(true) => ExitCode::SUCCESS,
         Ok(false) => {
-            eprintln!("lamelle-jpeg's pixels differ from libjpeg-turbo's: failed");
+            eprintln!(
+                "lamelle-jpeg failed the pixel check against libjpeg-turbo, or while timed: failed"
+            );
             ExitCode::FAILURE
         }
         Err(error) => {
