@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>lamelle-jpeg benchmarks: one commit</title>
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="bench.css">
   <!-- Chart.js 4.4.6 as published on npm; the hash pins the file (Subresource Integrity) -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.js"
@@ -19,13 +21,12 @@
   <p id="about" class="muted">Loading…</p>
   <form id="filters">
     <label>Commit <select name="sha"></select></label>
-    <label>Codec <select name="codec"></select></label>
     <label>Metric <select name="metric"></select></label>
-    <label>Pass <select name="pass"><option value="warm">warm</option></select></label>
+    <label>Platform <select name="platform"></select></label>
     <label>Corpus <select name="slide"></select></label>
-    <label>Threads <select name="threads"></select></label>
   </form>
 
+  <section id="setup" class="setup"></section>
   <div id="summary" class="summary"></div>
 
   <p class="muted">One card per corpus and output: the chosen metric, the median of the rounds,
@@ -37,25 +38,29 @@
   <div id="apart"></div>
 
   <script type="module">
-    import { METRICS, CODECS, codecOf, SERIES, seriesOf, colour, legend, machineOf, loadIndex, loadRun, distinct, text, setOptions, fmt, advantage, short, el } from "./bench.js";
+    import { REPO, METRICS, SERIES, PLATFORMS, seriesOf, colour, legend, platformOf, scaleOf, cpuOf, machineOf, CORPORA, shown, link, kindOf, kindLabel, showSetup, loadIndex, loadRun, distinct, setOptions, choose, fmt, advantage, short, el } from "./bench.js";
     const form = document.getElementById("filters");
     const about = document.getElementById("about");
     const params = new URLSearchParams(location.search);
     const css = (v) => getComputedStyle(document.body).getPropertyValue(v).trim();
 
-    const SCENARIOS = ["rgb"];
-    const order = (s) => SCENARIOS.indexOf(s) + 1 || 99;
+    // a scenario is a processor family, after a scale for some codecs: "1/1 x86_64", "1/4 wasm32"
+    const SCALES = ["1/1", "1/2", "1/4", "1/8", "1/16"];
+    const order = (s) => SCALES.indexOf(scaleOf({ scenario: s })) + 1 || 99;
     const geomean = (xs) => (xs.length ? Math.exp(xs.reduce((a, x) => a + Math.log(x), 0) / xs.length) : null);
     const cls = (x) => (x === null ? "" : x >= 1.05 ? "better" : x <= 0.95 ? "worse" : "");
     const charts = [];
+    let lazy;
 
     Chart.defaults.font.family = "system-ui, sans-serif";
     Chart.defaults.font.size = 12;
     Chart.defaults.animation = false;
 
-    form.elements.codec.dataset.want = params.get("codec") ?? "jpeg";
+    // the filters in the address; what the form does not have is ignored
     form.elements.metric.dataset.want = params.get("metric") ?? "";
-    form.elements.pass.value = params.get("pass") ?? "warm";
+    // `scenario`: an address of the history page's kind, "rgb aarch64"
+    form.elements.platform.dataset.want = params.get("platform") ?? platformOf({ scenario: params.get("scenario") });
+    form.elements.slide.dataset.want = params.get("slide") ?? "";
 
     // axes and grid recede: muted ink, thin grid, no frame
     function axes(yTitle) {
@@ -67,101 +72,116 @@
       };
     }
 
+    // what a mean covers: it must say what it mixes
+    function cover(rows) {
+      const list = (of) => [...new Set(rows.map(of))].filter(Boolean);
+      const corpora = list((r) => r.slide).length;
+      const scales = list(scaleOf).sort((a, b) => SCALES.indexOf(a) - SCALES.indexOf(b));
+      const platforms = list(platformOf).map((p) => PLATFORMS[p]?.label ?? p);
+      const kinds = list(kindOf);
+      return [`${corpora} ${corpora > 1 ? "corpora" : "corpus"}`,
+        scales.length ? `scale ${scales.join(", ")}` : "", platforms.join(" and "),
+        kinds.length > 1 ? kinds.map(kindLabel).join(" and ") : ""].filter(Boolean).join("; ");
+    }
+
     async function render() {
       for (const c of charts.splice(0)) c.destroy();
+      lazy?.disconnect();
       const entry = index.find((e) => e.sha === form.elements.sha.value);
       const run = await loadRun(entry);
-      // one meta per runner (bench.yml's jobs), as pages.py stores them
-      const metas = Object.values(run.meta ?? {});
       about.replaceChildren(
-        el("a", { href: run.commit.url }, short(run.commit.sha)), ` ${run.commit.message ?? ""} · `,
+        el("a", { href: link(run.commit.url) }, short(run.commit.sha)), ` ${run.commit.message ?? ""} · `,
         `${run.commit.ref} · ${run.commit.date?.slice(0, 10) ?? ""} · `,
-        el("a", { href: run.run.url }, run.run.label ?? "workflow run"),
-        ...metas.map((meta) => ` · ${meta.cpu ?? ""} (${meta.arch ?? ""}), ${meta.rounds ?? "?"} rounds of ${meta.reps ?? "?"} passes, ${meta.flags ?? ""}`),
+        el("a", { href: link(run.run.url) }, run.run.label ?? "workflow run"),
       );
-      let rows = run.rows.filter((r) => (r.status === "ok" || r.status === "not_comparable") && seriesOf(r));
-      // the codec, then its metrics (a choice kept while it is one of them)
-      const codecs = Object.keys(CODECS).filter((c) => rows.some((r) => codecOf(r) === c));
-      setOptions(form.elements.codec, codecs, Object.fromEntries(codecs.map((c) => [c, CODECS[c].label])));
-      for (const f of ["codec", "metric"]) {
-        const want = form.elements[f].dataset.want;
-        if (f === "metric") {
-          const ms = CODECS[form.elements.codec.value]?.metrics ?? [];
-          setOptions(form.elements.metric, ms, Object.fromEntries(ms.map((m) => [m, METRICS[m][0]])));
-        }
-        if (want && [...form.elements[f].options].some((o) => o.value === want)) form.elements[f].value = want;
-        delete form.elements[f].dataset.want;
-      }
-      const C = CODECS[form.elements.codec.value] ?? CODECS.jpeg;
-      rows = rows.filter((r) => CODECS[codecOf(r)] === C);
-      const metric = form.elements.metric.value, pass = form.elements.pass.value;
+      // every row, the failed ones too: they are listed below
+      let rows = run.rows.filter(seriesOf);
+
+      choose(form.elements.metric, REPO.metrics, REPO.metrics[0],
+        Object.fromEntries(REPO.metrics.map((m) => [m, METRICS[m][0]])));
+      const found = Object.keys(PLATFORMS).filter((p) => rows.some((r) => platformOf(r) === p));
+      const choices = found.length > 1 ? [...found, "all"] : found;
+      choose(form.elements.platform, choices, found[0], Object.fromEntries(
+        choices.map((p) => [p, PLATFORMS[p]?.label ?? "all platforms"])));
+      const platform = form.elements.platform.value;
+      const platforms = platform === "all" ? found : [platform];
+      rows = rows.filter((r) => platforms.includes(platformOf(r)));
+      const slideNames = ["", ...distinct(rows, "slide")];
+      choose(form.elements.slide, slideNames, "", { "": "all" });
+      if (form.elements.slide.value) rows = rows.filter((r) => r.slide === form.elements.slide.value);
+      const metric = form.elements.metric.value;
       const [mlabel] = METRICS[metric];
-      for (const f of ["slide", "threads"]) {
-        const want = form.elements[f].dataset.want;
-        setOptions(form.elements[f], ["", ...distinct(rows, f)], { "": "all" });
-        if (want !== undefined) form.elements[f].value = want;
-        delete form.elements[f].dataset.want;
-        const v = form.elements[f].value;
-        if (v !== "") rows = rows.filter((r) => text(r, f) === v);
-      }
+
       const query = new URLSearchParams(new FormData(form));
       if (params.has("data")) query.set("data", params.get("data"));
       history.replaceState(null, "", "?" + query);
 
-      // a row per series, slide, scenario, threads and pass; `ok` the measured ones only
-      const key = (s, slide, sc, th, ps) => [s.id, slide, sc, th, ps].join("|");
-      const at = new Map(rows.map((r) => [key(seriesOf(r), r.slide, r.scenario, r.threads, r.pass), r]));
+      showSetup(document.getElementById("setup"), run, platforms, el("span", {}, "This commit's ",
+        el("a", { href: link(run.run.url) }, run.run.label ?? "workflow run"), "."));
+
+      // a row per series, slide, scenario and kind (threads, pass); `ok` the measured ones only
+      const key = (s, slide, sc, kind) => [s?.id, slide, sc, kind].join("|");
+      const at = new Map(rows.map((r) => [key(seriesOf(r), r.slide, r.scenario, kindOf(r)), r]));
       const ok = (r) => (r?.status === "ok" ? r : undefined);
       const series = (id) => SERIES.find((s) => s.id === id);
+      const kinds = [...new Set(rows.map(kindOf))].sort();
+      const several = kinds.length > 1;
 
       // summary tiles: the rate of our decoder against each other decoder, and of its scalar code
-      const OTHERS = C.others, speed = C.speed, [slabel] = METRICS[speed];
-      const vs = Object.fromEntries(OTHERS.map((id) => [id, []]));
-      const s3 = { [C.scalar]: [] };
-      for (const r of rows.filter((r) => r.lib === C.ours && r.status === "ok" && r.pass === pass)) {
+      const speed = REPO.speed, [slabel] = METRICS[speed];
+      const vs = Object.fromEntries(REPO.others.map((id) => [id, []]));
+      const own = {};
+      for (const r of rows.filter((r) => r.lib === REPO.ours && r.status === "ok")) {
         const s = seriesOf(r);
-        if (s.id === C.ours) {
-          for (const other of OTHERS) {
-            const o = ok(at.get(key(series(other), r.slide, r.scenario, r.threads, r.pass)));
+        if (s.id === REPO.ours) {
+          for (const other of REPO.others) {
+            const o = ok(at.get(key(series(other), r.slide, r.scenario, kindOf(r))));
             const x = advantage(speed, r[speed], o?.[speed]);
-            if (x) vs[other].push(x);
+            if (x) vs[other].push({ x, r });
           }
         } else {
-          const fast = ok(at.get(key(series(C.ours), r.slide, r.scenario, r.threads, r.pass)));
+          const fast = ok(at.get(key(series(REPO.ours), r.slide, r.scenario, kindOf(r))));
           const x = fast ? r[speed] / fast[speed] : null;
-          if (x) (s3[s.id] ??= []).push(x);
+          if (x) (own[s.id] ??= []).push({ x, r });
         }
       }
-      // the scalar code against the vector kernels is a cost, not a contest: no better/worse colour
-      const tile = (title, x, note, judged = true) => el("div", { class: `tile ${judged ? cls(x) : ""}` },
-        el("div", { class: "big" }, x === null ? "–" : `${fmt(x)}×`), el("div", {}, title), el("div", { class: "muted" }, note));
-      const wins = (xs) => `ahead in ${xs.filter((x) => x >= 1).length} of ${xs.length} cells`;
+      // another kernel of ours against the default one is a cost or a gain, not a contest: no colour
+      const tile = (title, cells, note_, judged) => {
+        const x = geomean(cells.map((c) => c.x));
+        return el("div", { class: `tile ${judged ? cls(x) : ""}` },
+          el("div", { class: "big" }, x === null ? "–" : `${fmt(x)}×`), el("div", {}, title),
+          el("div", { class: "muted" }, `${slabel}, geometric mean: ${cover(cells.map((c) => c.r))}${note_}`));
+      };
       const tiles = [];
-      for (const other of OTHERS)
-        if (vs[other].length) tiles.push(tile(`faster than ${series(other).label}`, geomean(vs[other]), `${slabel}, geometric mean · ${wins(vs[other])}`));
-      for (const id of Object.keys(s3))
-        if (s3[id].length) tiles.push(tile(`${series(id).label} ÷ vector kernels`, geomean(s3[id]), `${slabel}, geometric mean`, false));
+      for (const other of REPO.others)
+        if (vs[other].length)
+          tiles.push(tile(`faster than ${series(other).label}`, vs[other],
+            ` · ahead in ${vs[other].filter((c) => c.x >= 1).length} of ${vs[other].length} measurements`, true));
+      for (const id of Object.keys(own))
+        tiles.push(tile(`${series(id).label} ÷ ${REPO.name}`, own[id], "", false));
       document.getElementById("summary").replaceChildren(...tiles);
 
       const slides = distinct(rows, "slide");
       const present = SERIES.filter((s) => rows.some((r) => seriesOf(r) === s));
       document.getElementById("legend").replaceChildren(...legend(present));
 
-      // per slide: a card per scenario and thread count, the series in legend order
-      const lazy = new IntersectionObserver((entries) => {
+      // per slide: a card per scenario, the series in legend order
+      lazy = new IntersectionObserver((entries) => {
         for (const e of entries) if (e.isIntersecting) { lazy.unobserve(e.target); e.target.draw(); }
       }, { rootMargin: "400px" });
       const sections = slides.map((slide) => {
-        const lines = [...new Set(rows.filter((r) => r.slide === slide && r.lib === C.ours).map((r) => `${r.scenario}|${r.threads}`))]
-          .map((s) => s.split("|")).map(([sc, th]) => [sc, Number(th)])
-          .sort((a, b) => order(a[0]) - order(b[0]) || a[0].localeCompare(b[0]) || a[1] - b[1]);
-        const here = present.filter((s) => rows.some((r) => r.slide === slide && seriesOf(r) === s));
-        const cards = lines.map(([sc, th]) => {
-          const card = el("div", { class: "mini" }, el("h3", {}, `${sc} · ${th} thread${th > 1 ? "s" : ""} · ${rows.find((r) => r.slide === slide)?.tiles ?? "?"} tiles`));
+        const ours = rows.filter((r) => r.slide === slide && r.lib === REPO.ours);
+        const lines = [...new Map(ours.map((r) => [`${r.scenario}|${kindOf(r)}`,
+          { sc: r.scenario, kind: kindOf(r), tiles: r.tiles }])).values()]
+          .sort((a, b) => order(a.sc) - order(b.sc) || a.sc.localeCompare(b.sc) || a.kind.localeCompare(b.kind));
+        const cards = lines.map(({ sc, kind, tiles: count }) => {
+          const card = el("div", { class: "mini" },
+            el("h3", {}, `${shown(sc)}${several ? ` · ${kindLabel(kind)}` : ""} · ${count ?? "?"} tile${count === 1 ? "" : "s"}`));
+          const here = present.filter((s) => at.has(key(s, slide, sc, kind)));
           const canvas = el("canvas");
           card.append(el("div", { class: "plot" }, canvas));
           card.draw = () => {
-            const got = here.map((s) => [s, at.get(key(s, slide, sc, th, pass))]);
+            const got = here.map((s) => [s, at.get(key(s, slide, sc, kind))]);
             charts.push(new Chart(canvas, {
               type: "bar",
               data: { labels: got.map(([s]) => s.label), datasets: [{ data: got.map(([, r]) => ok(r)?.[metric] ?? null),
@@ -171,7 +191,8 @@
                 plugins: { legend: { display: false },
                   tooltip: { callbacks: { label: (c) => {
                     const r = got[c.dataIndex][1];
-                    return r?.status === "not_comparable" ? "not comparable" : [`${mlabel}: ${fmt(c.raw)}`, machineOf(r)].filter(Boolean);
+                    return r?.status !== "ok" ? "not comparable"
+                      : [`${mlabel}: ${fmt(c.raw)}`, machineOf(run, r)].filter(Boolean);
                   } } } } },
             }));
           };
@@ -179,45 +200,50 @@
           return card;
         });
         return el("section", { class: "slide", id: slide }, el("h2", {}, slide),
-          el("div", { class: "minis" }, ...cards), numbers(C, slide, lines, metric, at, key, series));
+          el("p", { class: "corpus muted" }, CORPORA[slide] ?? ""), el("div", { class: "minis" }, ...cards), numbers(run, slide, lines, metric, at, key, series, several));
       });
       document.getElementById("slides").replaceChildren(...sections);
 
-      // the cells left out: why each is not comparable
-      const apart = rows.filter((r) => r.status === "not_comparable" && r.pass === pass);
+      // the measurements left out, and why
+      const apart = rows.filter((r) => r.status !== "ok");
       document.getElementById("apart").replaceChildren(...(apart.length ? [
         el("h2", {}, "Not comparable"),
-        el("p", { class: "muted" }, "The decoder failed here: left out of every ratio."),
-        el("table", {}, el("tr", {}, ...["library", "slide", "scenario", "threads", "why"].map((c) => el("th", { class: "left" }, c))),
-          ...apart.map((r) => el("tr", {}, ...[seriesOf(r).label, r.slide, r.scenario, String(r.threads), r.reason ?? ""]
+        el("p", { class: "muted" }, "No value here, for the reason the bench recorded: left out of every ratio."),
+        el("table", {}, el("tr", {}, ...["library", "slide", "scenario", "why"].map((c) => el("th", { class: "left" }, c))),
+          ...apart.map((r) => el("tr", {}, ...[seriesOf(r).label, r.slide,
+            `${shown(r.scenario)}${several ? `, ${kindLabel(kindOf(r))}` : ""}`, r.reason ?? r[REPO.check] ?? ""]
             .map((v) => el("td", { class: "left" }, v))))),
       ] : []));
     }
 
-    // the numbers of a slide, every storage and pass side by side (folded under its charts)
-    function numbers(C, slide, lines, metric, at, key, series) {
+    // the numbers of a slide, side by side (folded under its charts)
+    function numbers(run, slide, lines, metric, at, key, series, several) {
       const rowsOf = [...at.values()].filter((r) => r.slide === slide);
       // the decoders ours is compared with, when measured
-      const others = SERIES.filter((s) => s.id !== C.ours && rowsOf.some((r) => seriesOf(r) === s));
-      const cell = (s, sc, th, ps) => {
-        const r = at.get(key(s, slide, sc, th, ps));
+      const others = SERIES.filter((s) => s.id !== REPO.ours && rowsOf.some((r) => seriesOf(r) === s));
+      const cell = (s, sc, kind) => {
+        const r = at.get(key(s, slide, sc, kind));
         const v = r?.status === "ok" ? r[metric] : undefined;
-        return [v, el("td", { class: v === undefined ? "muted" : "", title: r?.[C.check] ?? "" }, v === undefined ? "–" : fmt(v))];
+        return [v, el("td", { class: v === undefined ? "muted" : "", title: r?.[REPO.check] ?? "" }, v === undefined ? "–" : fmt(v))];
       };
-      const head = el("tr", {}, el("th", { class: "left" }, "output"), el("th", {}, "threads"), el("th", {}, C.ours),
+      const head = el("tr", {}, el("th", { class: "left" }, "output"), el("th", {}, series(REPO.ours).label),
         ...others.flatMap((s) => [el("th", {}, s.label), el("th", {}, "×")]));
-      const body = lines.map(([sc, th]) => {
-        const [ours, td] = cell(series(C.ours), sc, th, "warm");
-        return el("tr", {}, el("td", { class: "left" }, sc), el("td", {}, String(th)), td,
+      const body = lines.map(({ sc, kind }) => {
+        const [ours, td] = cell(series(REPO.ours), sc, kind);
+        return el("tr", {}, el("td", { class: "left" }, several ? `${shown(sc)}, ${kindLabel(kind)}` : shown(sc)), td,
           ...others.flatMap((s) => {
-            const [theirs, ttd] = cell(s, sc, th, "warm");
+            const [theirs, ttd] = cell(s, sc, kind);
             const x = advantage(metric, ours, theirs);
             return [ttd, el("td", { class: `ratio ${cls(x)}` }, x === null ? "–" : `${fmt(x)}×`)];
           }));
       });
-      const pixels = el("table", {}, el("tr", {}, ...["decoder", "processor, instruction set", `${C.check} against ${C.against}`].map((c) => el("th", { class: "left" }, c))),
-        ...rowsOf.filter((r) => r[C.check]).map((r) => el("tr", {}, el("td", { class: "left" }, seriesOf(r)?.label ?? r.lib), el("td", { class: "left" }, machineOf(r)), el("td", { class: "left" }, r[C.check]))));
-      return el("details", {}, el("summary", {}, `Numbers: ${METRICS[metric][0]}`), el("table", {}, head, ...body), pixels);
+      const columns = ["output", "decoder", "processor, instruction set", `${REPO.check} against ${REPO.against}`];
+      const checked = el("table", {}, el("tr", {}, ...columns.map((c) => el("th", { class: "left" }, c))),
+        ...rowsOf.filter((r) => r[REPO.check]).map((r) => el("tr", {},
+          ...[shown(r.scenario), seriesOf(r)?.label ?? r.lib, machineOf(run, r), r[REPO.check]]
+            .map((v) => el("td", { class: "left" }, v)))));
+      return el("details", {}, el("summary", {}, `Numbers: ${METRICS[metric][0]}`),
+        el("div", { class: "scroll" }, el("table", {}, head, ...body)), el("div", { class: "scroll" }, checked));
     }
 
     let index = [];
@@ -225,8 +251,7 @@
       index = (await loadIndex()).reverse();
       setOptions(form.elements.sha, index.map((e) => e.sha),
         Object.fromEntries(index.map((e) => [e.sha, `${short(e.sha)} ${e.ref} ${e.date?.slice(0, 10) ?? ""} ${e.message ?? ""}`])));
-      for (const f of ["slide", "threads"]) if (params.has(f)) form.elements[f].dataset.want = params.get(f);
-      if (params.has("sha")) form.elements.sha.value = params.get("sha");
+      if (index.some((e) => e.sha === params.get("sha"))) form.elements.sha.value = params.get("sha");
       form.addEventListener("change", () => render().catch(fail));
       matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => render().catch(fail));
       await render();

@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>lamelle-jpeg benchmarks: history</title>
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="bench.css">
   <!-- Chart.js 4.4.6 as published on npm; the hash pins the file (Subresource Integrity) -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.js"
@@ -20,109 +22,138 @@
   <form id="filters">
     <label>Branch <select name="ref"></select></label>
     <label>Last runs <input name="n" type="number" min="2" max="500" value="30"></label>
-    <label>Codec <select name="codec"></select></label>
     <label>Metric <select name="metric"></select></label>
     <label>Output <select name="scenario"></select></label>
-    <label>Threads <select name="threads"></select></label>
-    <label>Pass <select name="pass"></select></label>
   </form>
+  <section id="setup" class="setup"></section>
   <p id="status" class="muted">Loading…</p>
   <div id="legend" class="legend"></div>
   <div id="charts"></div>
 
   <script type="module">
-    import { METRICS, CODECS, codecOf, SERIES, seriesOf, colour, legend, machineOf, loadIndex, loadRun, distinct, text, setOptions, short, el } from "./bench.js";
+    import { REPO, METRICS, SERIES, seriesOf, colour, legend, platformOf, cpuOf, levelOf, avx512Missing, NO_AVX512, CORPORA, shown, link, kindOf, kindLabel, showSetup, loadIndex, loadRun, distinct, setOptions, choose, short, el } from "./bench.js";
 
     const form = document.getElementById("filters");
     const status = document.getElementById("status");
     const chartsDiv = document.getElementById("charts");
     const legendDiv = document.getElementById("legend");
-    const FILTERS = ["scenario", "threads", "pass"];
     let index = [];
     let charts = [];
 
-    // the filters in the address, to share a view
+    // the filters in the address, to share a view; what the form does not have is ignored
     const params = new URLSearchParams(location.search);
     for (const [k, v] of params) {
-      const input = form.elements[k];
+      const input = form.elements.namedItem(k);
       if (input?.tagName === "INPUT") input.value = v;
       else if (input) input.dataset.want = v;
     }
 
-    function want(select, values) {
-      const w = select.dataset.want;
-      if (w !== undefined && values.map(String).includes(w)) select.value = w;
-      delete select.dataset.want;
-    }
+    // x86-64 by default, at full size where the scenario names a scale
+    const preferred = (scenarios) => {
+      const x86 = scenarios.filter((s) => platformOf({ scenario: s }) === "x86_64");
+      return x86.find((s) => s.startsWith("1/1 ")) ?? x86[0] ?? scenarios[0];
+    };
 
+    // a render that waits for its runs stops when a newer one has started
+    let turn = 0;
     async function render() {
+      const mine = ++turn;
       const ref = form.elements.ref.value;
       const n = Number(form.elements.n.value) || 30;
       const entries = index.filter((e) => e.ref === ref).slice(-n);
       status.textContent = `Loading ${entries.length} runs…`;
       const loaded = await Promise.all(entries.map(loadRun));
+      if (mine !== turn) return;
       const allRows = loaded.flatMap((r) => r.rows).filter((r) => r.status === "ok" && seriesOf(r));
 
-      // choices narrow from left to right: each filter offers what the previous ones leave
-      const codecs = Object.keys(CODECS).filter((c) => allRows.some((r) => codecOf(r) === c));
-      setOptions(form.elements.codec, codecs, Object.fromEntries(codecs.map((c) => [c, CODECS[c].label])));
-      want(form.elements.codec, codecs);
-      const codec = form.elements.codec.value;
-      let rows = allRows.filter((r) => codecOf(r) === codec);
-      const metrics = CODECS[codec]?.metrics ?? [];
-      setOptions(form.elements.metric, metrics, Object.fromEntries(metrics.map((m) => [m, METRICS[m][0]])));
-      want(form.elements.metric, metrics);
-      for (const f of FILTERS) {
-        const values = distinct(rows, f);
-        setOptions(form.elements[f], values);
-        want(form.elements[f], values);
-        rows = rows.filter((r) => text(r, f) === form.elements[f].value);
-      }
-      const metric = form.elements.metric.value;
+      choose(form.elements.metric, REPO.metrics, REPO.metrics[0],
+        Object.fromEntries(REPO.metrics.map((m) => [m, METRICS[m][0]])));
+      const scenarios = distinct(allRows, "scenario");
+      choose(form.elements.scenario, scenarios, preferred(scenarios),
+        Object.fromEntries(scenarios.map((s) => [s, shown(s)])));
+      const metric = form.elements.metric.value, scenario = form.elements.scenario.value;
+      const rows = allRows.filter((r) => r.scenario === scenario);
+      const platform = platformOf({ scenario });
       const query = new URLSearchParams(new FormData(form));
       if (params.has("data")) query.set("data", params.get("data"));
       history.replaceState(null, "", "?" + query);
+      const commitPage = (entry) => {
+        const q = new URLSearchParams({ sha: entry.sha, platform });
+        if (params.has("data")) q.set("data", params.get("data"));
+        return `commit.html?${q}`;
+      };
+
+      // AVX-512 over the runs shown: the processor is blamed only where it proves it
+      const missing = platform === "x86_64" ? loaded.filter(avx512Missing) : [];
+      const proven = missing.filter((run) => avx512Missing(run) === "cpu");
+      const cpus = [...new Set(proven.map((run) => cpuOf(run, run.rows.find((r) => r.scenario === scenario))))];
+      const note = !missing.length ? "" : `AVX-512 not measured in ${missing.length} of the ${loaded.length} runs shown.` +
+        (proven.length ? ` In ${proven.length} of them the processor (${cpus.join(", ")}) does not have ` +
+          `the AVX-512 instructions ${REPO.name} uses.` : "");
+      // the setup of the latest run shown that has this output
+      const at = loaded.findLastIndex((run) => run.rows.some((r) => r.scenario === scenario));
+      if (at >= 0) {
+        const e = entries[at];
+        showSetup(document.getElementById("setup"), loaded[at], [platform], el("span", {},
+          "The latest of the runs below: ", el("a", { href: commitPage(e) }, short(e.sha)),
+          ` of ${e.date?.slice(0, 10) ?? ""}.`), note);
+      }
 
       charts.forEach((c) => c.destroy());
       charts = [];
       chartsDiv.replaceChildren();
       const labels = entries.map((e) => short(e.sha));
+      const css = (v) => getComputedStyle(document.body).getPropertyValue(v).trim();
+      const ink = css("--text-secondary"), grid = css("--grid");
       const present = SERIES.filter((s) => rows.some((r) => seriesOf(r) === s));
       legendDiv.replaceChildren(...legend(present));
+      const kinds = [...new Set(rows.map(kindOf))].sort();
       for (const slide of distinct(rows, "slide")) {
-        const rowAt = (run, s) => run.rows.find((r) =>
-          r.slide === slide && r.status === "ok" && seriesOf(r) === s &&
-          FILTERS.every((f) => text(r, f) === form.elements[f].value));
-        const datasets = present.filter((s) => rows.some((r) => r.slide === slide && seriesOf(r) === s)).map((s) => ({
-          label: s.label,
-          borderColor: colour(s),
-          backgroundColor: colour(s),
-          spanGaps: true,
-          machines: loaded.map((run) => machineOf(rowAt(run, s))),
-          data: loaded.map((run) => rowAt(run, s)?.[metric] ?? null),
-        }));
+        const datasets = present.flatMap((s) => kinds.map((kind, k) => {
+          const found = loaded.map((run) => run.rows.find((r) =>
+            r.slide === slide && r.scenario === scenario && r.status === "ok" && seriesOf(r) === s && kindOf(r) === kind));
+          return {
+            label: kinds.length > 1 ? `${s.label} (${kindLabel(kind)})` : s.label,
+            borderColor: colour(s),
+            backgroundColor: colour(s),
+            borderDash: k ? [6, 3 * k] : [],
+            // AVX-512: no line across the runs that did not measure it
+            spanGaps: s.variant !== "avx512",
+            levels: found.map(levelOf),
+            data: found.map((r) => r?.[metric] ?? null),
+          };
+        })).filter((d) => d.data.some((v) => v !== null));
         const canvas = el("canvas");
-        chartsDiv.append(el("div", { class: "chart" }, el("h3", {}, slide), canvas));
+        chartsDiv.append(el("div", { class: "chart" }, el("h3", {}, slide),
+          el("p", { class: "corpus muted" }, CORPORA[slide] ?? ""), el("div", { class: "plot" }, canvas)));
         charts.push(new Chart(canvas, {
           type: "line",
           data: { labels, datasets },
           options: {
             animation: false,
-            scales: { y: { beginAtZero: true, title: { display: true, text: METRICS[metric][0] } } },
+            maintainAspectRatio: false,
+            scales: {
+              x: { grid: { color: grid }, ticks: { color: ink }, border: { color: grid } },
+              y: { beginAtZero: true, grid: { color: grid }, border: { color: grid }, ticks: { color: ink },
+                title: { display: true, color: ink, text: METRICS[metric][0] } },
+            },
             plugins: {
               legend: { display: false },
               tooltip: {
                 callbacks: {
                   title: (items) => {
-                    const e = entries[items[0].dataIndex];
-                    return [`${short(e.sha)} ${e.date?.slice(0, 10) ?? ""}`, e.message ?? ""];
+                    const i = items[0].dataIndex, e = entries[i];
+                    const row = loaded[i].rows.find((r) => r.slide === slide && r.scenario === scenario);
+                    return [`${short(e.sha)} ${e.date?.slice(0, 10) ?? ""}`, e.message ?? "",
+                      `Processor: ${cpuOf(loaded[i], row)}`];
                   },
-                  afterLabel: (item) => item.dataset.machines[item.dataIndex],
+                  afterLabel: (item) => item.dataset.levels[item.dataIndex],
+                  footer: (items) => platform === "x86_64" && avx512Missing(loaded[items[0].dataIndex]) === "cpu" ? NO_AVX512 : "",
                 },
               },
             },
             onClick: (_, items) => {
-              if (items.length) location.href = `commit.html?sha=${entries[items[0].index].sha}`;
+              if (items.length) location.href = commitPage(entries[items[0].index]);
             },
           },
         }));
@@ -135,8 +166,10 @@
       const refs = distinct(index, "ref");
       setOptions(form.elements.ref, refs);
       form.elements.ref.value = refs.includes("develop") ? "develop" : refs[0];
-      want(form.elements.ref, refs);
+      if (refs.includes(form.elements.ref.dataset.want)) form.elements.ref.value = form.elements.ref.dataset.want;
+      delete form.elements.ref.dataset.want;
       form.addEventListener("change", () => render().catch(fail));
+      matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => render().catch(fail));
       await render();
     } catch (e) {
       fail(e);
