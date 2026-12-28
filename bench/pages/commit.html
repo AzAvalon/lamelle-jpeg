@@ -22,23 +22,27 @@
   <form id="filters">
     <label>Commit <select name="sha"></select></label>
     <label>Metric <select name="metric"></select></label>
+    <label>Relative to <select name="rel"></select></label>
     <label>Platform <select name="platform"></select></label>
     <label>Corpus <select name="slide"></select></label>
   </form>
 
   <section id="setup" class="setup"></section>
+  <p id="relnote" class="muted"></p>
   <div id="summary" class="summary"></div>
 
   <p class="muted">One card per corpus and output: the chosen metric, the median of the rounds,
     each decoder decoding into a buffer on one core. Every decoder's output is compared with the
     reference's before it is timed (pixels against libjpeg-turbo's): ours must be identical; the others' differences are listed in the numbers. The
-    numbers are under each corpus.</p>
+    numbers are under each corpus. <strong>Relative to</strong> a decoder, each value is divided by that
+    decoder's in the same run, on the same runner: 1 is that decoder, above 1 is better (faster, or less
+    memory). <em>Raw values</em> are the numbers as measured.</p>
   <div id="legend" class="legend"></div>
   <div id="slides"></div>
   <div id="apart"></div>
 
   <script type="module">
-    import { REPO, METRICS, SERIES, PLATFORMS, seriesOf, colour, legend, platformOf, scaleOf, cpuOf, machineOf, CORPORA, shown, link, kindOf, kindLabel, showSetup, loadIndex, loadRun, distinct, setOptions, choose, fmt, advantage, short, el } from "./bench.js";
+    import { REPO, METRICS, SERIES, PLATFORMS, seriesOf, colour, legend, platformOf, scaleOf, cpuOf, machineOf, CORPORA, shown, link, kindOf, kindLabel, showSetup, loadIndex, loadRun, distinct, setOptions, choose, fmt, advantage, short, el, RAW, labelOf, choicesOf, chooseRelative, keptRelative, otherBaseline, relative, axisOf, rawText, versionOf } from "./bench.js";
     const form = document.getElementById("filters");
     const about = document.getElementById("about");
     const params = new URLSearchParams(location.search);
@@ -57,7 +61,8 @@
     Chart.defaults.animation = false;
 
     // the filters in the address; what the form does not have is ignored
-    form.elements.metric.dataset.want = params.get("metric") ?? "";
+    form.elements.metric.dataset.want = choicesOf(params).metric ?? "";
+    if (choicesOf(params).rel !== null) form.elements.rel.dataset.want = choicesOf(params).rel;
     // `scenario`: an address of the history page's kind, "rgb aarch64"
     form.elements.platform.dataset.want = params.get("platform") ?? platformOf({ scenario: params.get("scenario") });
     form.elements.slide.dataset.want = params.get("slide") ?? "";
@@ -109,12 +114,22 @@
       const slideNames = ["", ...distinct(rows, "slide")];
       choose(form.elements.slide, slideNames, "", { "": "all" });
       if (form.elements.slide.value) rows = rows.filter((r) => r.slide === form.elements.slide.value);
+      chooseRelative(form.elements.rel, run.rows, rows);
+      const rel = form.elements.rel.value;
       const metric = form.elements.metric.value;
       const [mlabel] = METRICS[metric];
+      const value = (r) => (rel === RAW ? r[metric] : relative(run, r, metric, rel).x) ?? null;
 
       const query = new URLSearchParams(new FormData(form));
       if (params.has("data")) query.set("data", params.get("data"));
+      if (!form.elements.rel.dataset.chosen) query.delete("rel");
       history.replaceState(null, "", "?" + query);
+      const q = new URLSearchParams({ metric, ...keptRelative(form.elements.rel) });
+      if (params.has("data")) q.set("data", params.get("data"));
+      document.querySelector("header a").href = `index.html?${q}`;
+      document.getElementById("relnote").textContent = rel === RAW ? ""
+        : `Times better than ${labelOf(rel)} of this run: above 1 is better. ` +
+          (versionOf(run, rel) ? `Version: ${versionOf(run, rel)}.` : "This run does not record its version.") + otherBaseline(form.elements.rel);
 
       showSetup(document.getElementById("setup"), run, platforms, el("span", {}, "This commit's ",
         el("a", { href: link(run.run.url) }, run.run.label ?? "workflow run"), "."));
@@ -150,7 +165,7 @@
         const x = geomean(cells.map((c) => c.x));
         return el("div", { class: `tile ${judged ? cls(x) : ""}` },
           el("div", { class: "big" }, x === null ? "–" : `${fmt(x)}×`), el("div", {}, title),
-          el("div", { class: "muted" }, `${slabel}, geometric mean: ${cover(cells.map((c) => c.r))}${note_}`));
+          el("div", { class: "muted" }, cells.length ? `${slabel}, geometric mean: ${cover(cells.map((c) => c.r))}${note_}` : note_));
       };
       const tiles = [];
       for (const other of REPO.others)
@@ -159,7 +174,16 @@
             ` · ahead in ${vs[other].filter((c) => c.x >= 1).length} of ${vs[other].length} measurements`, true));
       for (const id of Object.keys(own))
         tiles.push(tile(`${series(id).label} ÷ ${REPO.name}`, own[id], "", false));
-      document.getElementById("summary").replaceChildren(...tiles);
+      // relative to a decoder: a tile per other series, its speed against that decoder's
+      const ratios = SERIES.filter((s) => rel !== RAW && s.id !== rel && rows.some((r) => seriesOf(r) === s)).map((s) => {
+        const all = rows.filter((r) => r.status === "ok" && seriesOf(r) === s).map((r) => ({ r, ...relative(run, r, speed, rel) }));
+        const cells = all.filter((c) => c.x);
+        const whys = [...new Set(all.map((c) => c.why).filter(Boolean))];
+        const ahead = s.id === REPO.ours && cells.length ? ` · ahead in ${cells.filter((c) => c.x >= 1).length} of ${cells.length} measurements` : "";
+        const left = whys.length ? `${cells.length ? " · " : ""}no ratio for ${all.length - cells.length} of ${all.length} measurements: ${whys.join(", ")}` : "";
+        return tile(`${s.label}, times better than ${labelOf(rel)}`, cells, `${ahead}${left}`, s.id === REPO.ours);
+      });
+      document.getElementById("summary").replaceChildren(...(rel === RAW ? tiles : ratios));
 
       const slides = distinct(rows, "slide");
       const present = SERIES.filter((s) => rows.some((r) => seriesOf(r) === s));
@@ -180,19 +204,29 @@
           const here = present.filter((s) => at.has(key(s, slide, sc, kind)));
           const canvas = el("canvas");
           card.append(el("div", { class: "plot" }, canvas));
+          const whys = [...new Set(here.map((s) => ok(at.get(key(s, slide, sc, kind)))).filter(Boolean)
+            .map((r) => rel !== RAW && relative(run, r, metric, rel).why).filter(Boolean))];
+          for (const why of whys) card.append(el("p", { class: "corpus muted" }, `No ratio: ${why}.`));
+          // nothing to draw: the reasons stand in for the chart
+          if (rel !== RAW && !here.some((s) => ok(at.get(key(s, slide, sc, kind))) && value(at.get(key(s, slide, sc, kind))))) {
+            canvas.parentElement.remove();
+            return card;
+          }
           card.draw = () => {
             const got = here.map((s) => [s, at.get(key(s, slide, sc, kind))]);
             charts.push(new Chart(canvas, {
               type: "bar",
-              data: { labels: got.map(([s]) => s.label), datasets: [{ data: got.map(([, r]) => ok(r)?.[metric] ?? null),
+              data: { labels: got.map(([s]) => s.label), datasets: [{ data: got.map(([, r]) => (ok(r) ? value(r) : null)),
                 backgroundColor: got.map(([s]) => colour(s)), borderRadius: 4, borderSkipped: "start",
                 barPercentage: 0.75, categoryPercentage: 0.9 }] },
-              options: { maintainAspectRatio: false, scales: axes(mlabel),
+              options: { maintainAspectRatio: false, scales: axes(axisOf(metric, rel)),
                 plugins: { legend: { display: false },
                   tooltip: { callbacks: { label: (c) => {
                     const r = got[c.dataIndex][1];
-                    return r?.status !== "ok" ? "not comparable"
-                      : [`${mlabel}: ${fmt(c.raw)}`, machineOf(run, r)].filter(Boolean);
+                    if (r?.status !== "ok") return "not comparable";
+                    if (rel === RAW) return [`${mlabel}: ${fmt(c.raw)}`, machineOf(run, r)].filter(Boolean);
+                    return [`${fmt(c.raw)}× ${labelOf(rel)}`, rawText(metric, rel, r, relative(run, r, metric, rel).base),
+                      versionOf(run, rel) || `${labelOf(rel)}: version not recorded`, machineOf(run, r)].filter(Boolean);
                   } } } } },
             }));
           };
@@ -200,7 +234,7 @@
           return card;
         });
         return el("section", { class: "slide", id: slide }, el("h2", {}, slide),
-          el("p", { class: "corpus muted" }, CORPORA[slide] ?? ""), el("div", { class: "minis" }, ...cards), numbers(run, slide, lines, metric, at, key, series, several));
+          el("p", { class: "corpus muted" }, CORPORA[slide] ?? ""), el("div", { class: "minis" }, ...cards), numbers(run, slide, lines, metric, rel, at, key, series, several));
       });
       document.getElementById("slides").replaceChildren(...sections);
 
@@ -217,7 +251,7 @@
     }
 
     // the numbers of a slide, side by side (folded under its charts)
-    function numbers(run, slide, lines, metric, at, key, series, several) {
+    function numbers(run, slide, lines, metric, rel, at, key, series, several) {
       const rowsOf = [...at.values()].filter((r) => r.slide === slide);
       // the decoders ours is compared with, when measured
       const others = SERIES.filter((s) => s.id !== REPO.ours && rowsOf.some((r) => seriesOf(r) === s));
@@ -227,10 +261,22 @@
         return [v, el("td", { class: v === undefined ? "muted" : "", title: r?.[REPO.check] ?? "" }, v === undefined ? "–" : fmt(v))];
       };
       const head = el("tr", {}, el("th", { class: "left" }, "output"), el("th", {}, series(REPO.ours).label),
-        ...others.flatMap((s) => [el("th", {}, s.label), el("th", {}, "×")]));
+        ...others.flatMap((s) => [el("th", {}, s.label), ...(rel === RAW ? [el("th", {}, "×")] : [])]));
+      const whys = new Set();
+      // a value relative to the reference, the measured ones on hover; only ours is coloured
+      const ratio = (s, sc, kind) => {
+        const r = at.get(key(s, slide, sc, kind));
+        if (r?.status !== "ok") return el("td", { class: "muted", title: r?.[REPO.check] ?? "" }, "–");
+        const { x, base, why } = relative(run, r, metric, rel);
+        if (why) whys.add(why);
+        return el("td", { class: x === null ? "muted" : s.lib === REPO.ours && s.id !== rel ? `ratio ${cls(x)}` : "",
+          title: why ?? rawText(metric, rel, r, base) }, x === null ? "–" : `${fmt(x)}×`);
+      };
       const body = lines.map(({ sc, kind }) => {
+        const output = el("td", { class: "left" }, several ? `${shown(sc)}, ${kindLabel(kind)}` : shown(sc));
+        if (rel !== RAW) return el("tr", {}, output, ...[series(REPO.ours), ...others].map((s) => ratio(s, sc, kind)));
         const [ours, td] = cell(series(REPO.ours), sc, kind);
-        return el("tr", {}, el("td", { class: "left" }, several ? `${shown(sc)}, ${kindLabel(kind)}` : shown(sc)), td,
+        return el("tr", {}, output, td,
           ...others.flatMap((s) => {
             const [theirs, ttd] = cell(s, sc, kind);
             const x = advantage(metric, ours, theirs);
@@ -242,7 +288,9 @@
         ...rowsOf.filter((r) => r[REPO.check]).map((r) => el("tr", {},
           ...[shown(r.scenario), seriesOf(r)?.label ?? r.lib, machineOf(run, r), r[REPO.check]]
             .map((v) => el("td", { class: "left" }, v)))));
-      return el("details", {}, el("summary", {}, `Numbers: ${METRICS[metric][0]}`),
+      const title = rel === RAW ? METRICS[metric][0] : `${METRICS[metric][0]}, times better than ${labelOf(rel)}`;
+      return el("details", {}, el("summary", {}, `Numbers: ${title}`),
+        ...[...whys].map((why) => el("p", { class: "corpus muted" }, `No ratio where ${why}.`)),
         el("div", { class: "scroll" }, el("table", {}, head, ...body)), el("div", { class: "scroll" }, checked));
     }
 
