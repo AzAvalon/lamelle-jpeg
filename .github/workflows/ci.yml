@@ -69,7 +69,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-26.04-arm, macos-15]
+        os: [ubuntu-26.04-arm, macos-26]
     name: test ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
     steps:
