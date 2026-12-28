@@ -20,7 +20,6 @@ export const CORPORA = {
 export const METRICS = {
   mpx_per_s: ["Mpx/s", +1],
   ms_per_tile: ["ms per tile", -1],
-  x_vs_libjpeg_turbo: ["× libjpeg-turbo (speed)", +1],
   rss_peak_mib: ["peak memory (MiB)", -1],
 };
 
@@ -31,9 +30,13 @@ export const REPO = {
   ours: "lamelle-jpeg",
   speed: "mpx_per_s",
   others: ["libjpeg-turbo", "libjpeg-turbo-c", "zune-jpeg", "petunia-jpeg", "bun-jpeg"],
-  metrics: ["mpx_per_s", "ms_per_tile", "x_vs_libjpeg_turbo", "rss_peak_mib"],
+  metrics: ["mpx_per_s", "ms_per_tile", "rss_peak_mib"],
   check: "pixels",
   against: "libjpeg-turbo",
+  // what the pages open relative to (where it is measured)
+  baseline: "libjpeg-turbo",
+  // the names under which a run records a decoder's version, when not the decoder's own
+  versionsOf: { "libjpeg-turbo": ["turbojpeg", "libjpeg-turbo (C)"], "libjpeg-turbo-c": [] },
   avx512: true,
 };
 
@@ -59,9 +62,9 @@ const SETUP = {
   threads: "All decoding runs on that one CPU.",
   input: "Every file of a corpus is read into memory before the timed passes: no disk and no network is measured.",
   output: "Each tile decoded to 8-bit RGB at full size, into one buffer the caller owns and reuses.",
-  numbers: "Mpx/s: the corpus's megapixels divided by the median pass time. ms per tile: that time divided by the tiles. × libjpeg-turbo: libjpeg-turbo's time divided by the decoder's, in the same run (none on WebAssembly, where it is not run). Peak memory: the peak resident memory of the measuring process (not recorded on WebAssembly).",
+  numbers: "Mpx/s: the corpus's megapixels divided by the median pass time. ms per tile: that time divided by the tiles. Relative to a decoder: times better than it, on the same corpus, output, platform, threads and pass of the same run; its time per file divided by the decoder's (the same for the speed and the time), or its peak memory divided by the decoder's. 1 is that decoder, above 1 is better. No ratio where it has no row or failed, or where one of the two did not decode every file. Peak memory: the peak resident memory of the measuring process (not recorded on WebAssembly).",
   check: "Before timing, every decoder's pixels are compared with libjpeg-turbo's: lamelle-jpeg must be byte-identical or the run fails.",
-  limits: "Speed of repeated decoding, on one CPU, of data already in memory: not opening or reading a slide, not decoding on several threads. The runners are shared and their processor changes from run to run: compare the decoders inside one run, not one run with another. libjpeg-turbo is built from source by the turbojpeg crate's build, without the Rust flags above.",
+  limits: "Speed of repeated decoding, on one CPU, of data already in memory: not opening or reading a slide, not decoding on several threads. The runners are shared and their processor changes from run to run: compare the decoders inside one run, not the raw values of one run with another. A value relative to a decoder of the same run removes most of that difference, not all of it (processors do not speed up every decoder alike), and a new version of that decoder can move every ratio. libjpeg-turbo is built from source by the turbojpeg crate's build, without the Rust flags above.",
 };
 
 // What a row ran on. A scenario ends with the processor family: "rgb x86_64", "1/4 wasm32".
@@ -135,6 +138,17 @@ export const shown = (scenario) => String(scenario).replace("x86_64", "x86-64");
 
 /** An address from the data, only if it is an https one. */
 export const link = (url) => (/^https:\/\//i.test(url ?? "") ? url : undefined);
+
+/**
+ * Whether a row's decoder did not decode every file: then `files` says how many it did ("" when
+ * not recorded), and its ratios mean nothing.
+ */
+export function partial(row) {
+  if (!row || row.status !== "ok") return null;
+  const failed = /([1-9]\d*)(?: of \d+)? (?:refused|not decoded)/.exec(row[REPO.check] ?? "")?.[1];
+  const decoded = row.decoded ?? (failed ? row.tiles - Number(failed) : undefined);
+  return decoded !== undefined && decoded < row.tiles ? { files: `${decoded} of ${row.tiles} files` } : null;
+}
 
 /** The series of a row (lib, storage, variant), or undefined. */
 export const seriesOf = (row) =>
@@ -245,6 +259,92 @@ export function advantage(metric, ours, theirs) {
   if (!dir || !ours || !theirs) return null;
   return dir > 0 ? ours / theirs : theirs / ours;
 }
+
+// Values relative to a decoder of the same run (the pages' "Relative to"): dividing by a decoder
+// measured on the same runner takes out most of what the runner's processor adds.
+
+/** The choice that shows the values as measured; a name of no decoder. */
+export const RAW = "raw";
+
+export const labelOf = (id) => SERIES.find((s) => s.id === id)?.label ?? id;
+
+/** The choices of an address: an old link to the ratio metric opens the speed, relative. */
+export function choicesOf(params) {
+  const old = params.get("metric") === `x_vs_${REPO.against.replaceAll("-", "_")}`;
+  return {
+    metric: old ? REPO.speed : params.get("metric"),
+    rel: params.get("rel") ?? (old ? REPO.against : null),
+  };
+}
+
+/**
+ * The choice of a page that was given none: REPO.baseline where it has rows for every output of
+ * `rows`, else the first of REPO.others that does, else one that has rows for some of them.
+ */
+function automatic(rows) {
+  const outputs = [...new Set(rows.map((r) => r.scenario))];
+  const measured = (id) => (output) => rows.some((r) => r.scenario === output && seriesOf(r)?.id === id);
+  const ids = [REPO.baseline, ...REPO.others];
+  return ids.find((id) => outputs.every(measured(id))) ?? ids.find((id) => outputs.some(measured(id))) ??
+    REPO.baseline;
+}
+
+/**
+ * Fills the "Relative to" <select>: raw values and the decoders of REPO.others that `rows` have.
+ * A choice of the address or of the reader (kept in data-chosen) stays, even without a row: the
+ * page then says why there is no ratio. Until then the choice follows `shown`, the rows of the
+ * outputs on the page.
+ */
+export function chooseRelative(select, rows, shown) {
+  const want = select.dataset.want;
+  delete select.dataset.want;
+  if (want === RAW || REPO.others.includes(want)) select.dataset.chosen = want;
+  select.onchange = () => { select.dataset.chosen = select.value; };
+  const rel = select.dataset.chosen ?? automatic(shown);
+  const ids = REPO.others.filter((id) => id === rel || rows.some((r) => seriesOf(r)?.id === id));
+  setOptions(select, [RAW, ...ids],
+    Object.fromEntries([[RAW, "raw values"], ...ids.map((id) => [id, labelOf(id)])]));
+  select.value = rel;
+}
+
+/** What an address or a link keeps of the <select>: the choice made, not the automatic one. */
+export const keptRelative = (select) => (select.dataset.chosen ? { rel: select.dataset.chosen } : {});
+
+/** Why the page is not relative to REPO.baseline, "" when it is or the choice was made. */
+export const otherBaseline = (select) => (select.dataset.chosen || select.value === REPO.baseline ? ""
+  : ` ${labelOf(REPO.baseline)} is not measured for every output shown, so the page opens relative to ${labelOf(select.value)}.`);
+
+/**
+ * `row` of `run` against the decoder `rel` on `metric`, as times better (above 1: faster, or less
+ * memory), so that 1 is `rel` itself. Only against the row of `rel` with the same corpus,
+ * scenario (output and platform), threads and pass: {x, base}, or {x: null, why}.
+ */
+export function relative(run, row, metric, rel) {
+  const base = run.rows.find((r) => r.slide === row.slide && r.scenario === row.scenario &&
+    kindOf(r) === kindOf(row) && seriesOf(r)?.id === rel);
+  const no = (why) => ({ x: null, base, why });
+  if (!base) return no(`${labelOf(rel)} not measured`);
+  if (base.status !== "ok") return no(`${labelOf(rel)} failed`);
+  if (partial(base)) return no(`${labelOf(rel)} did not decode every file`);
+  if (partial(row)) return no(`${labelOf(seriesOf(row)?.id)} did not decode every file`);
+  // speed and time per file make the same ratio, and the time is stored with more digits
+  const key = metric === "rss_peak_mib" ? metric : "ms_per_tile";
+  if (!row[key] || !base[key]) return no(`${METRICS[metric][0]} not recorded`);
+  return { x: base[key] / row[key], base };
+}
+
+/** The title of a value axis. */
+export const axisOf = (metric, rel) => (rel === RAW
+  ? METRICS[metric][0]
+  : [`times better than ${labelOf(rel).replace(/ \(.*/, "")}`, "(higher is better)"]);
+
+/** The two measured values behind a ratio, as a tooltip line. */
+export const rawText = (metric, rel, row, base) =>
+  `${METRICS[metric][0]}: ${fmt(row?.[metric])}; ${labelOf(rel)}: ${fmt(base?.[metric])}`;
+
+/** The version of a decoder a run records, "" when it records none. */
+export const versionOf = (run, id) => (REPO.versionsOf[id] ?? [id])
+  .filter((name) => run.versions?.[name]).map((name) => `${name} ${run.versions[name]}`).join(", ");
 
 export const short = (sha) => sha.slice(0, 7);
 

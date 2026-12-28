@@ -18,20 +18,25 @@
   </header>
   <p class="muted">One chart per corpus: the chosen metric over the last runs of a branch, one line
     per decoder, decoding into a buffer on one core (JPEG tiles to RGB). Medians of the rounds; each run
-    on a GitHub runner, whose processor changes from run to run: point at a value to see it. Click a point to open its commit.</p>
+    on a GitHub runner, whose processor changes from run to run: point at a value to see it. Click a point to open its commit.
+    <strong>Relative to</strong> a decoder, each value is divided by that decoder's in the same run, on
+    the same runner: 1 is that decoder, above 1 is better (faster, or less memory). <em>Raw values</em> are
+    the numbers as measured.</p>
   <form id="filters">
     <label>Branch <select name="ref"></select></label>
     <label>Last runs <input name="n" type="number" min="2" max="500" value="30"></label>
     <label>Metric <select name="metric"></select></label>
+    <label>Relative to <select name="rel"></select></label>
     <label>Output <select name="scenario"></select></label>
   </form>
   <section id="setup" class="setup"></section>
   <p id="status" class="muted">Loading…</p>
+  <p id="relnote" class="muted"></p>
   <div id="legend" class="legend"></div>
   <div id="charts"></div>
 
   <script type="module">
-    import { REPO, METRICS, SERIES, seriesOf, colour, legend, platformOf, cpuOf, levelOf, avx512Missing, NO_AVX512, CORPORA, shown, link, kindOf, kindLabel, showSetup, loadIndex, loadRun, distinct, setOptions, choose, short, el } from "./bench.js";
+    import { REPO, METRICS, SERIES, seriesOf, colour, legend, platformOf, cpuOf, levelOf, avx512Missing, NO_AVX512, CORPORA, shown, link, kindOf, kindLabel, showSetup, loadIndex, loadRun, distinct, setOptions, choose, short, el, RAW, labelOf, choicesOf, chooseRelative, keptRelative, otherBaseline, relative, axisOf, rawText, versionOf, fmt } from "./bench.js";
 
     const form = document.getElementById("filters");
     const status = document.getElementById("status");
@@ -47,6 +52,7 @@
       if (input?.tagName === "INPUT") input.value = v;
       else if (input) input.dataset.want = v;
     }
+    for (const [k, v] of Object.entries(choicesOf(params))) if (v !== null) form.elements[k].dataset.want = v;
 
     // x86-64 by default, at full size where the scenario names a scale
     const preferred = (scenarios) => {
@@ -73,15 +79,30 @@
         Object.fromEntries(scenarios.map((s) => [s, shown(s)])));
       const metric = form.elements.metric.value, scenario = form.elements.scenario.value;
       const rows = allRows.filter((r) => r.scenario === scenario);
+      chooseRelative(form.elements.rel, allRows, rows);
+      const rel = form.elements.rel.value;
       const platform = platformOf({ scenario });
       const query = new URLSearchParams(new FormData(form));
       if (params.has("data")) query.set("data", params.get("data"));
+      if (!form.elements.rel.dataset.chosen) query.delete("rel");
       history.replaceState(null, "", "?" + query);
       const commitPage = (entry) => {
-        const q = new URLSearchParams({ sha: entry.sha, platform });
+        const q = new URLSearchParams({ sha: entry.sha, platform, metric, ...keptRelative(form.elements.rel) });
         if (params.has("data")) q.set("data", params.get("data"));
         return `commit.html?${q}`;
       };
+      const q = new URLSearchParams({ metric, ...keptRelative(form.elements.rel) });
+      if (params.has("data")) q.set("data", params.get("data"));
+      document.querySelector("header a").href = `commit.html?${q}`;
+      // the reference's version in the runs shown: a new one can move every ratio
+      const found = rel === RAW ? [] : loaded.map((run) => versionOf(run, rel));
+      const versions = [...new Set(found.filter(Boolean))];
+      document.getElementById("relnote").textContent = rel === RAW ? "" : [
+        `Times better than ${labelOf(rel)} of the same run: above 1 is better.`,
+        versions.length > 1 ? `Its version changed in these runs, which can move every ratio: ${versions.join("; ")}.`
+          : versions.length ? `Version: ${versions[0]}.` : "",
+        found.some((v) => !v) ? `Version not recorded in ${found.filter((v) => !v).length} of the ${found.length} runs.` : "",
+      ].filter(Boolean).join(" ") + otherBaseline(form.elements.rel);
 
       // AVX-512 over the runs shown: the processor is blamed only where it proves it
       const missing = platform === "x86_64" ? loaded.filter(avx512Missing) : [];
@@ -109,23 +130,36 @@
       legendDiv.replaceChildren(...legend(present));
       const kinds = [...new Set(rows.map(kindOf))].sort();
       for (const slide of distinct(rows, "slide")) {
+        // why there is no ratio, with the runs it holds for
+        const whys = new Map();
         const datasets = present.flatMap((s) => kinds.map((kind, k) => {
           const found = loaded.map((run) => run.rows.find((r) =>
             r.slide === slide && r.scenario === scenario && r.status === "ok" && seriesOf(r) === s && kindOf(r) === kind));
+          const against = found.map((r, i) => (r && rel !== RAW ? relative(loaded[i], r, metric, rel) : null));
+          against.forEach((a, i) => a?.why && whys.set(a.why, (whys.get(a.why) ?? new Set()).add(i)));
           return {
             label: kinds.length > 1 ? `${s.label} (${kindLabel(kind)})` : s.label,
             borderColor: colour(s),
             backgroundColor: colour(s),
             borderDash: k ? [6, 3 * k] : [],
             // AVX-512: no line across the runs that did not measure it
-            spanGaps: s.variant !== "avx512",
-            levels: found.map(levelOf),
-            data: found.map((r) => r?.[metric] ?? null),
+            spanGaps: rel === RAW && s.variant !== "avx512",
+            levels: found.map(levelOf).map((line, i) => (against[i]
+              ? [rawText(metric, rel, found[i], against[i].base), line].filter(Boolean) : line)),
+            data: rel === RAW ? found.map((r) => r?.[metric] ?? null) : against.map((a) => a?.x ?? null),
           };
         })).filter((d) => d.data.some((v) => v !== null));
         const canvas = el("canvas");
         chartsDiv.append(el("div", { class: "chart" }, el("h3", {}, slide),
           el("p", { class: "corpus muted" }, CORPORA[slide] ?? ""), el("div", { class: "plot" }, canvas)));
+        const card = canvas.closest(".chart");
+        for (const [why, runs] of whys)
+          card.append(el("p", { class: "corpus muted" }, `No ratio in ${runs.size} of the ${loaded.length} runs: ${why}.`));
+        // nothing to draw: the reasons stand in for the chart
+        if (rel !== RAW && !datasets.length) {
+          canvas.parentElement.remove();
+          continue;
+        }
         charts.push(new Chart(canvas, {
           type: "line",
           data: { labels, datasets },
@@ -135,7 +169,7 @@
             scales: {
               x: { grid: { color: grid }, ticks: { color: ink }, border: { color: grid } },
               y: { beginAtZero: true, grid: { color: grid }, border: { color: grid }, ticks: { color: ink },
-                title: { display: true, color: ink, text: METRICS[metric][0] } },
+                title: { display: true, color: ink, text: axisOf(metric, rel) } },
             },
             plugins: {
               legend: { display: false },
@@ -147,8 +181,13 @@
                     return [`${short(e.sha)} ${e.date?.slice(0, 10) ?? ""}`, e.message ?? "",
                       `Processor: ${cpuOf(loaded[i], row)}`];
                   },
+                  label: (item) => `${item.dataset.label}: ${fmt(item.raw)}${rel === RAW ? "" : "×"}`,
                   afterLabel: (item) => item.dataset.levels[item.dataIndex],
-                  footer: (items) => platform === "x86_64" && avx512Missing(loaded[items[0].dataIndex]) === "cpu" ? NO_AVX512 : "",
+                  footer: (items) => {
+                    const run = loaded[items[0].dataIndex];
+                    return [rel === RAW ? "" : versionOf(run, rel) || `${labelOf(rel)}: version not recorded`,
+                      platform === "x86_64" && avx512Missing(run) === "cpu" ? NO_AVX512 : ""].filter(Boolean);
+                  },
                 },
               },
             },
@@ -158,7 +197,9 @@
           },
         }));
       }
-      status.textContent = `${entries.length} runs of ${ref}, ${charts.length} corpora`;
+      status.textContent = `${entries.length} runs of ${ref}, ${chartsDiv.children.length} corpora`;
+      if (rel !== RAW && !charts.length)
+        document.getElementById("relnote").textContent += " Nothing to draw here: choose another decoder, or raw values, under Relative to.";
     }
 
     try {
